@@ -380,7 +380,7 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
   .modes-wrap { display: contents; }
   .modes-arrow, .modes-arrow[hidden] { display: none; }
   .modes {
-    display: grid; gap: 18px; align-content: start; position: sticky; top: 0; height: 100vh; overflow-x: hidden; overflow-y: auto;
+    display: grid; gap: 18px; align-content: start; position: sticky; top: 0; height: calc(100vh / var(--vz, 1)); overflow-x: hidden; overflow-y: auto;
     padding: 22px 18px 20px; margin: 0; max-width: none; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin;
     background: var(--side); border-right: 1px solid var(--line);
   }
@@ -420,8 +420,8 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
 .qz-opts { display: grid; gap: 8px; }
 .qz-opt { appearance: none; display: flex; gap: 10px; align-items: baseline; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   border-radius: 16px; padding: 11px 14px; cursor: pointer; font: inherit; font-family: var(--font-en); line-height: 1.45; }
-.qz-opt:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
-.qz-opt:disabled { cursor: default; }
+.qz-opt:hover:not(:disabled):not(.still) { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.qz-opt:disabled, .qz-opt.still { cursor: default; }
 .qz-opt.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 1px var(--accent); }
 .qz-opt.right { border-color: var(--ok); background: var(--ok-soft); }
 .qz-opt.wrong { border-color: var(--miss); background: color-mix(in srgb, var(--miss) 12%, var(--surface)); }
@@ -445,7 +445,7 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
 .qz-script p { margin: 0 0 .7em; }
 .qz-script p:last-child { margin-bottom: 0; }
 .qz-script span.now { background: color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 4px; }
-.qz-script.passage { max-height: min(46vh, 520px); overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.qz-script.passage { max-height: min(calc(46vh / var(--vz, 1)), 520px); overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
 .qz-memo summary, .qz-tr summary { cursor: pointer; color: var(--muted); font-size: .86rem; }
 .qz-memo textarea { width: 100%; margin-top: 6px; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface); color: var(--ink); resize: vertical; }
 .qz-tr p { margin: .5em 0 0; }
@@ -513,15 +513,26 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
 /* ---------- settings dialog ---------- */
 dialog {
   border: none; border-radius: 18px; padding: 0; background: var(--surface); color: var(--ink);
-  width: min(660px, calc(100vw - 24px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); box-shadow: var(--shadow);
+  width: min(660px, calc(100vw / var(--vz, 1) - 24px)); max-height: calc(100vh / var(--vz, 1) - 32px); max-height: calc(100dvh / var(--vz, 1) - 32px); box-shadow: var(--shadow);
 }
 dialog::backdrop { background: rgba(4, 14, 17, .5); }
-.dlg { display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+.dlg { display: flex; flex-direction: column; max-height: calc(100vh / var(--vz, 1) - 32px); max-height: calc(100dvh / var(--vz, 1) - 32px); }
 .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .dlg-head h2 { margin: 0; font-size: 1.1rem; }
 .dlg-body { padding: 16px 18px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; overflow: auto; }
 fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 legend { font-weight: 700; padding: 0 6px; }
+/* v7.7: a section title folds its section */
+.fold { display: inline-flex; align-items: center; gap: 4px; margin: 0 -4px; padding: 2px 8px 2px 4px; border: 0; border-radius: 8px;
+  background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.fold svg.i.ms { width: 20px; height: 20px; flex: none; color: var(--muted); transition: transform .15s ease; }
+.fold[aria-expanded="true"] svg.i.ms { transform: rotate(90deg); }
+.fold:hover { background: var(--surface-2); }
+.fold:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.fold-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.fold-body[hidden] { display: none; }
+fieldset.folded { padding-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .fold svg.i.ms { transition: none; } }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .row > label, .row > span { min-width: 0; }
@@ -556,6 +567,7 @@ select { width: auto; max-width: 100%; min-width: 0; }
 .voice-row select { flex: 1 1 200px; width: 100%; }
 .status-line { font-size: .86rem; }
 .status-line.ok { color: var(--ok); }
+#sheetStatus { white-space: pre-line; line-height: 1.6; }   /* v7.7: one line for each part */
 .status-line.err { color: var(--miss); }
 .steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
 .steps code, .hint code { font-family: var(--font-code); font-size: .85em; background: var(--surface-2); border-radius: 4px; padding: 0 4px; }
@@ -586,7 +598,7 @@ details.help ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px;
 .w.tw.sel { outline: 2px solid var(--rec); outline-offset: 1px; }
 .tap-note { color: var(--muted); font-size: .78rem; }
 .toast { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20;
-  width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  width: max-content; max-width: calc(100vw / var(--vz, 1) - 32px); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: .88rem; }
 .toast b { font-family: var(--font-en); }
 .toast button { appearance: none; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 3px 10px; font-size: .8rem; cursor: pointer; }
@@ -746,7 +758,7 @@ body.bs-dragging, body.bs-dragging * { cursor: grabbing !important; }
 .bs-yours .iv-ans { color: var(--miss); }
 .pill.bs-clock { font-family: var(--font-en); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); font-size: .84rem; }
 .pill.bs-clock.low { background: var(--miss-soft); color: var(--miss); }
-.wr-prompt { display: grid; gap: 8px; font-family: var(--font-en); line-height: 1.6; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); max-height: min(44vh, 420px); overflow: auto; }
+.wr-prompt { display: grid; gap: 8px; font-family: var(--font-en); line-height: 1.6; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); max-height: min(calc(44vh / var(--vz, 1)), 420px); overflow: auto; }
 .wr-prompt p { margin: 0; overflow-wrap: anywhere; }
 .wr-prompt .wr-do { font-weight: 700; }
 .wr-prompt .wr-note { color: var(--muted); font-size: .9rem; }
@@ -785,7 +797,7 @@ body {
     linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
   background-repeat: no-repeat, repeat, repeat;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--vz, 1));
 }
 /* header: the view's name big, its section in colour, the brand only on narrow screens (wide ones have it in the menu) */
 .top { align-items: flex-end; padding-top: 6px; row-gap: 10px; }
@@ -1371,7 +1383,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     </details>
   </div>
 
-  <footer>En Skill Enhancer v7.6　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
+  <footer>En Skill Enhancer v7.7　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
 </div>
 </div>
 
@@ -1382,6 +1394,15 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       <button class="btn small" id="closeSettings" type="button">閉じる</button>
     </div>
     <div class="dlg-body">
+
+      <fieldset>
+        <legend>表示</legend>
+        <div class="field">
+          <label for="optScale">表示する大きさ</label>
+          <select id="optScale"><option value="80">小さく（80%）</option><option value="90">少し小さく（90%）</option><option value="100">ふつう（100%）</option><option value="110">少し大きく（110%）</option><option value="125">大きく（125%）</option></select>
+          <span class="hint">文字・ボタン・余白をまとめて大きく（小さく）します。この端末だけの設定です。</span>
+        </div>
+      </fieldset>
 
       <fieldset>
         <legend>練習のしかた</legend>
@@ -1491,7 +1512,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
 
       <fieldset>
         <legend>単語帳（Wordbook）</legend>
-        <label class="switch"><span>わからない単語をタップして単語帳に入れる<br><span class="hint">Listen &amp; Repeat の答えの文、Academic（読む）の本文、Announcement・Academic（聞く）の解答画面のスクリプトで使えます。熟語は1語タップすると全体が選ばれます。もう一度タップすると「その語だけ」→「取り消し」の順に変わります。</span></span><input type="checkbox" role="switch" id="optWbTap"></label>
+        <label class="switch"><span>わからない単語をタップして単語帳に入れる<br><span class="hint">英文が出るところで使えます：Listen &amp; Repeat の答え、Reading の本文、Listening の解答画面のスクリプト、答えたあとの選択肢、Complete the Words、Build a Sentence の答え、Writing と Email Phrases の解説（直した文・お手本）、インタビューの結果、単語帳の例文。熟語は1語タップすると全体が選ばれます。もう一度タップすると「その語だけ」→「取り消し」の順に変わります。続けて右隣の語をタップすると1つの熟語として入り、左隣の語をタップすると別の語として入ります。</span></span><input type="checkbox" role="switch" id="optWbTap"></label>
         <p class="hint">★：覚える画面・結果・単語の一覧の ☆ を押すと、その語に ★ がつきます（S キーでも）。★ をつけた語は「★」のタブでまとめて練習できます。「★」の練習は、語の状態（未学習・復習・再復習）を変えません。</p>
         <label class="switch"><span>カードが出たら英語を読み上げる<br><span class="hint">単語帳の画面の右上のボタン（M キー）でもすぐに切り替えられます。</span></span><input type="checkbox" role="switch" id="optWbSound"></label>
         <label class="switch"><span>スペリング（タイピング）をする<br><span class="hint">オフにすると、1回が「覚える → 4択」で終わります。4択を1回で正解した語は再復習へ、まちがえた語は復習へ進みます。</span></span><input type="checkbox" role="switch" id="optWbSpell"></label>
@@ -1621,7 +1642,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     level: 5, mode: 'test', preview: false, hint: true, showJa: true, autoUp: true, upAfter: 3, autoDown: true, downAfter: 3, strict: false,
     rate: 1.0, voiceUS: '', voiceGB: '', accent: 'both', answerTime: 'auto', pauseWait: '4', autoMic: true, sheetUrl: '',
     saveToSheet: true, mistakesAll: false, hints: true, view: 'repeat', ivSeconds: 45, ivShowText: false, ivAudio: true, kokoro: false,
-    qzFeedback: 'each', qzShowScript: false, qzReplay: false, qzAcTab: 'listen', wbTap: true, wbSound: true, wbSpell: true, wbTab: 'new', cwTab: 'easy', wrTimer: true
+    qzFeedback: 'each', qzShowScript: false, qzReplay: false, qzAcTab: 'listen', wbTap: true, wbSound: true, wbSpell: true, wbTab: 'new', cwTab: 'easy', wrTimer: true, uiScale: 100
   };
   var settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
   if (settings.voice && !settings.voiceUS) settings.voiceUS = settings.voice;   // setting name from v1
@@ -1633,7 +1654,19 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
   if (['easy', 'mid', 'hard'].indexOf(settings.cwTab) < 0) settings.cwTab = 'easy';
   settings.qzAcTab = settings.view === 'passage' ? 'read' : 'listen';   // follows the view since v6.0 (Talk = listen, Passage = read)
   if (['unknown', 'new', 'review', 'star'].indexOf(settings.wbTab) < 0) settings.wbTab = 'new';
+  var UI_SCALES = [80, 90, 100, 110, 125];
+  if (UI_SCALES.indexOf(Number(settings.uiScale)) < 0) settings.uiScale = 100;
   function saveSettings() { store.set('settings', settings); }
+  // v7.7: 「表示する大きさ」 — the whole page is zoomed (CSS zoom). Positions read from the screen (getBoundingClientRect,
+  // clientX) are in zoomed pixels, while positions written to CSS are not: divide by uiZoom() when writing them.
+  function applyUiScale() {
+    var v = Number(settings.uiScale) || 100;
+    document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
+    // sizes in screen units (vh, vw) are zoomed too: the styles divide them by --vz to keep them on the screen
+    if (v === 100) document.documentElement.style.removeProperty('--vz'); else document.documentElement.style.setProperty('--vz', String(v / 100));
+  }
+  function uiZoom() { var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; }
+  applyUiScale();
 
   // ---------- environment ----------
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -2660,14 +2693,29 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       sheetState = serverVersion >= APP_VERSION ? 'ok' : 'old';
       decks = {};
       if (sheetState === 'ok') {
-        statusEl.textContent = '接続できました：' + summarizeLevels(levels) + '。この文で練習します。' +
-          (serverVersion >= IV_SERVER ? 'インタビュー問題：' + res.interviews.length + 'セット。' + (res.audio ? '' : 'インタビューの録音を使うには、コードを v3.1 に更新してください。') +
-            (res.quiz ? 'アナウンス：' + ((res.quizzes.announcement || []).length) + 'セット。アカデミック：' + ((res.quizzes.academic || []).length) + 'セット。' : 'アナウンス・アカデミックを使うには、コードを v3.2 に更新してください。') +
-            (res.complete ? 'Complete the Words：' + res.completes.length + '問。' : 'Complete the Words を使うには、コードを v4.1 に更新してください。') +
-            (res.wordbook ? (res.wordAdd ? '' : 'Wordbook で単語を打って入れるには、コードを v4.2 に更新してください。') : '単語帳を使うには、コードを v4.0 に更新してください。') +
-            (res.tasks ? 'Response：' + res.responses.length + '問。会話：' + ((res.quizzes.conversation || []).length) + 'セット。Daily Life：' + ((res.quizzes.daily || []).length) + 'セット。Build a Sentence：' + res.builds.length +
-              '問。メール：' + res.emails.length + '問。ディスカッション：' + res.discussions.length + '問。' : 'v5.0 で足した6つのタスクと単語帳の ★ を使うには、コードを v5.0 に更新してください。') +
-            (res.stats ? '' : 'ホームに記録（正答率・点数の流れ・日ごとの量）を出すには、コードを v7.0 に更新してください。') : 'インタビューを使うには、スプレッドシート側のコードを新しい版（v3）に更新してください（下の「前のコードで設定済みの場合」）。');
+        // v7.7: one line for each part (it was one long sentence)
+        var qzs = res.quizzes || {}, lines = ['接続できました。この文で練習します。', '・Listen & Repeat：' + summarizeLevels(levels)], ups = [];
+        if (serverVersion >= IV_SERVER) {
+          lines.push('・インタビュー問題：' + res.interviews.length + 'セット');
+          if (!res.audio) ups.push('インタビューの録音を使うには、コードを v3.1 に更新してください。');
+          var rd = [], ls = [], wt = [];
+          if (res.complete) rd.push('Complete the Words ' + res.completes.length + '問'); else ups.push('Complete the Words を使うには、コードを v4.1 に更新してください。');
+          if (res.tasks) {
+            rd.push('Daily Life ' + (qzs.daily || []).length + 'セット');
+            ls.push('Response ' + res.responses.length + '問', '会話 ' + (qzs.conversation || []).length + 'セット');
+            wt.push('Build a Sentence ' + res.builds.length + '問', 'メール ' + res.emails.length + '問', 'ディスカッション ' + res.discussions.length + '問');
+          } else ups.push('v5.0 で足した6つのタスクと単語帳の ★ を使うには、コードを v5.0 に更新してください。');
+          if (res.quiz) ls.push('アナウンス ' + (qzs.announcement || []).length + 'セット', 'アカデミック ' + (qzs.academic || []).length + 'セット（読む・聞く）');
+          else ups.push('アナウンス・アカデミックを使うには、コードを v3.2 に更新してください。');
+          if (Array.isArray(res.phrases)) wt.push('Email Phrases ' + res.phrases.length + '問');
+          if (rd.length) lines.push('・Reading：' + rd.join('、'));
+          if (ls.length) lines.push('・Listening：' + ls.join('、'));
+          if (wt.length) lines.push('・Writing：' + wt.join('、'));
+          if (!res.wordbook) ups.push('単語帳を使うには、コードを v4.0 に更新してください。');
+          else if (!res.wordAdd) ups.push('Wordbook で単語を打って入れるには、コードを v4.2 に更新してください。');
+          if (!res.stats) ups.push('ホームに記録（正答率・点数の流れ・日ごとの量）を出すには、コードを v7.0 に更新してください。');
+        } else ups.push('インタビューを使うには、スプレッドシート側のコードを新しい版（v3）に更新してください（下の「前のコードで設定済みの場合」）。');
+        statusEl.textContent = lines.concat(ups.map(function (x) { return '※ ' + x; })).join('\n');
         statusEl.className = 'status-line ok';
       } else {
         statusEl.textContent = '接続できました（' + summarizeLevels(levels) + '）。ただし、スプレッドシート側のコードが前の版です。IDと「間違いログ」を使うには、下の「前のコードで設定済みの場合」の手順で更新してください。';
@@ -2975,7 +3023,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     var nav = $('#modes'), cur = nav.querySelector('.mode-btn[aria-current="page"]');
     if (cur && nav.scrollWidth > nav.clientWidth + 2) {
       var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
-      if (r.left < n.left + 8 || r.right > n.right - 40) nav.scrollLeft += r.left - n.left - 48;
+      if (r.left < n.left + 8 || r.right > n.right - 40) nav.scrollLeft += (r.left - n.left) / uiZoom() - 48;
     }
     modesArrows();
   }
@@ -3668,7 +3716,8 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     s.answers.forEach(function (a) {
       var c = mk('div', 'iv-card');
       c.appendChild(mk('h3', null, 'Q' + a.n + '. '));
-      c.lastChild.appendChild(mk('span', 'iv-ans', a.question || ''));
+      var ivTap = { place: 'Interview' + (s.setId ? '（' + s.setId + '）' : ''), accent: s.accent === 'B' ? 'B' : 'A' };   // v7.7: tappable words
+      c.lastChild.appendChild(tapPara(mk('span', 'iv-ans'), a.question || '', 'ivq-' + s.id + '-' + a.n, ivTap));
       var fromRec = !!String(a.transcript || '').trim();
       var canHear = !!a.audioId || !!(iv.audioSid === s.id && iv.audio[a.n]);
       var head0 = mk('div', 'row');
@@ -3734,7 +3783,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
           say.addEventListener('click', function () { ivStopOwn(); unlockAudio(); speak(a.improved, s.accent === 'B' ? 'B' : 'A', s.setId || '').catch(function () { showNotice('ttsFailed'); }); });
           head.appendChild(say);
           c.appendChild(head);
-          c.appendChild(mk('div', 'iv-improved', a.improved));
+          c.appendChild(tapPara(mk('div', 'iv-improved'), a.improved, 'ivi-' + s.id + '-' + a.n, ivTap));
         }
       }
       box.appendChild(c);
@@ -4136,18 +4185,22 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     q.options.forEach(function (text, i) {
       if (!text) return;
       var L = QZ_LETTERS[i];
-      var b = mk('button', 'qz-opt');
-      b.type = 'button';
+      // v7.7: an answered choice that cannot be clicked is a box, not a disabled button (a disabled button swallows the
+      // taps on its words), so the words of the choices can be tapped into the wordbook
+      var still = opts.reveal && !opts.clickable && tapOn() && opts.set;
+      var b = mk(still ? 'div' : 'button', 'qz-opt' + (still ? ' still' : ''));
+      if (!still) b.type = 'button';
       b.setAttribute('data-letter', L);
       b.appendChild(mk('span', 'qz-letter', L));
-      b.appendChild(mk('span', 'qz-otext', text));
+      if (still) b.appendChild(tapText(mk('span', 'qz-otext'), text, tapKey('qo', opts.set.id + '|' + q.n + '|' + L + '|' + text), qzTapCtx(opts.set, text)));
+      else b.appendChild(mk('span', 'qz-otext', text));
       var chosen = opts.chosen === L;
       if (opts.reveal) {
         if (L === q.answer) b.classList.add('right');
         else if (chosen) b.classList.add('wrong');
         else b.classList.add('dim');
         if (chosen) b.appendChild(mk('span', 'qz-mine', 'あなたの答え'));
-        b.disabled = !opts.clickable;
+        if (!still) b.disabled = !opts.clickable;
       } else {
         if (chosen) b.classList.add('sel');
         b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
@@ -4319,7 +4372,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
           stage.appendChild(pbox);
         }
         stage.appendChild(qzStem(set, q));
-        stage.appendChild(qzOptionList(q, { chosen: qz.chosen, reveal: qz.revealed }));
+        stage.appendChild(qzOptionList(q, { chosen: qz.chosen, reveal: qz.revealed, set: set }));
         if (qz.revealed) {
           var fb = mk('div', 'qz-feedback ' + (qz.chosen === q.answer ? 'ok' : 'miss'));
           fb.appendChild(mk('b', null, qz.chosen === q.answer ? '正解です。' : '不正解です。正解は ' + q.answer + ' です。'));
@@ -4388,7 +4441,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       h.appendChild(document.createTextNode(' 設問' + (i + 1)));
       c.appendChild(h);
       c.appendChild(qzStem(set, q));
-      c.appendChild(qzOptionList(q, { chosen: chosen, reveal: true }));
+      c.appendChild(qzOptionList(q, { chosen: chosen, reveal: true, set: set }));
       if (q.explanation) {
         var ex = mk('div', 'qz-expl');
         ex.appendChild(mk('span', 'line-label', '解説'));
@@ -4452,7 +4505,9 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
   //  Words typed in the Wordbook's 新単語 tab go through the same outbox (cid starting with M → 種類「新単語」).
   //  Words in a phrase (sign up for, in person, office hours …) are selected together with one tap.
   //  Tapping a selected phrase again keeps only that word; tapping a single word again takes it back.
-  //  Right after a tap, tapping the next (or previous) word widens the selection.
+  //  Right after a tap, tapping the next word (on the right) widens the selection into a phrase.
+  //  v7.7: the word on the left becomes a word of its own (two unknown words side by side: tap left → right to join
+  //  them, right → left to keep them apart). tapPara makes a whole paragraph tappable, one sentence per block.
   // =====================================================================
   var TAP_BREAK = /[.!?;:]/;
   var TAP_EXTEND_MS = 8000;
@@ -4623,6 +4678,20 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     if (!tapOn()) { parent.appendChild(document.createTextNode(str)); return parent; }
     return tapBuilder(key, ctx).text(parent, str);
   }
+  // v7.7: a paragraph (or several) as tappable text. Each sentence is its own block, so the sentence saved with a word
+  // is the one it came from. ctx = { place, accent, voice } (the sentence is filled in here).
+  function tapPara(parent, str, keyBase, ctx) {
+    str = String(str || '');
+    if (!tapOn()) { parent.appendChild(document.createTextNode(str)); return parent; }
+    var parts = str.match(/[^.!?\n]+[.!?]*["'”’)\]]*[ \t]*|\n+|[.!?]+[ \t]*/g) || [];
+    parts.forEach(function (part, n) {
+      var sentence = part.trim();
+      if (!/[A-Za-z]/.test(sentence)) { parent.appendChild(document.createTextNode(part)); return; }
+      var c = { sentence: sentence, place: (ctx && ctx.place) || '', accent: (ctx && ctx.accent) || 'A', voice: (ctx && ctx.voice) || '0' };
+      tapText(parent, part, tapKey(keyBase, n + '|' + sentence), c);
+    });
+    return parent;
+  }
   function tapPaint(key) {
     var blk = taps[key];
     if (!blk) return;
@@ -4668,8 +4737,8 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     // widen the selection made just before with the next or previous word
     if (lastTap && lastTap.key === key && now - lastTap.at < TAP_EXTEND_MS) {
       var s = blk.sel.filter(function (x) { return x.cid === lastTap.cid; })[0];
-      if (s && s.b - s.a < 7 && ((i === s.b + 1 && !blk.toks[s.b].brk) || (i === s.a - 1 && !blk.toks[i].brk))) {
-        if (i > s.b) s.b = i; else s.a = i;
+      if (s && s.b - s.a < 7 && i === s.b + 1 && !blk.toks[s.b].brk) {
+        s.b = i;
         var m2 = null;
         tapPhraseList().forEach(function (p) {
           if (!m2 && p.toks.length === s.b - s.a + 1 && p.toks.every(function (t, j) { return tapTokMatch(t, blk.toks[s.a + j].n); })) m2 = p;
@@ -4690,7 +4759,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     lastTap = { key: key, cid: sel.cid, at: now };
     tapSend(blk, sel);
     tapPaint(key);
-    toast('単語帳に入れました：' + tapLabel(blk, sel) + (m ? '（熟語）' : '') + '。続けて隣の語をタップすると広げられます。',
+    toast('単語帳に入れました：' + tapLabel(blk, sel) + (m ? '（熟語）' : '') + '。続けて右隣の語をタップすると熟語に広げられます（左の語は別の語として入ります）。',
       { label: '取り消す', fn: function () { tapUndo(key, sel.cid, false); } });
   }
   function tapUndo(key, cid, viaTap) {
@@ -5428,6 +5497,10 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     return b;
   }
   // the sentence where the word was met, with the word marked
+  // v7.7: the words of the example can be tapped into the wordbook (an unknown word in the example of another word)
+  function wbExText(w, cls) {
+    return tapPara(mk('span', cls || null), w.ex, 'wbx-' + w.id, { place: '単語帳の例文（' + w.en + '）', accent: tapAccentOf(w.id) });
+  }
   function wbContext(w) {
     var box = mk('div', 'wb-ctx');
     box.appendChild(mk('span', 'lbl', '出会った文' + (w.place ? '（' + w.place + '）' : '') + '　'));
@@ -5534,7 +5607,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       if (w.ex) {
         var ex = mk('div', 'wb-ex');
         ex.appendChild(mk('span', 'lbl', '例'));
-        ex.appendChild(mk('span', null, w.ex));
+        ex.appendChild(wbExText(w));
         ex.appendChild(wbSayBtn('例文', w.ex, w));
         card.appendChild(ex);
       }
@@ -5579,7 +5652,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       if (r2.answered) {
         var fb = mk('div', 'qz-feedback ' + (right ? 'ok' : 'miss'));
         fb.appendChild(mk('b', null, right ? '正解です。' : 'ちがいます。この語はあとでもう一度出ます。'));
-        if (w2.ex) fb.appendChild(mk('span', 'wb-ex', w2.ex));
+        if (w2.ex) fb.appendChild(wbExText(w2, 'wb-ex'));
         stage.appendChild(fb);
         ctl.appendChild(ivButton('次へ <span class="kbd">Enter</span>', 'primary', wbAfterChoice, 'wbNext'));
       } else {
@@ -5636,7 +5709,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
             fb3.appendChild(yours);
           }
         } else fb3.appendChild(mk('b', null, '正解です。'));
-        if (w3.ex) fb3.appendChild(mk('span', 'wb-ex', w3.ex));
+        if (w3.ex) fb3.appendChild(wbExText(w3, 'wb-ex'));
         stage.appendChild(fb3);
       }
       setTimeout(function () { var b = document.getElementById('wbInput'); if (b && settings.view === 'wordbook') { b.focus(); if (r3.typedOk !== true && r3.retype) b.select(); } }, 30);
@@ -6851,6 +6924,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     renderResponse();
   }
   function rsTapCtx(it) { return { sentence: it.text, place: 'Choose a Response', accent: it.accent === 'B' ? 'B' : 'A', voice: voiceCodeOf(it.id) || '0' }; }
+  function rsOptCtx(it, text) { var c = rsTapCtx(it); c.sentence = text; return c; }   // the choice is the sentence saved with the word
   function rsOptions(it, chosen, reveal) {
     var list = mk('div', 'qz-opts');
     list.setAttribute('role', 'group');
@@ -6858,17 +6932,20 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     it.options.forEach(function (text, i) {
       if (!text) return;
       var L = QZ_LETTERS[i];
-      var b = mk('button', 'qz-opt');
-      b.type = 'button';
+      // v7.7: once answered, a box (not a disabled button) so the words of the choices can be tapped into the wordbook
+      var still = reveal && tapOn();
+      var b = mk(still ? 'div' : 'button', 'qz-opt' + (still ? ' still' : ''));
+      if (!still) b.type = 'button';
       b.setAttribute('data-letter', L);
       b.appendChild(mk('span', 'qz-letter', L));
-      b.appendChild(mk('span', 'qz-otext', text));
+      if (still) b.appendChild(tapText(mk('span', 'qz-otext'), text, tapKey('ro', it.id + '|' + L + '|' + text), rsOptCtx(it, text)));
+      else b.appendChild(mk('span', 'qz-otext', text));
       if (reveal) {
         if (L === it.answer) b.classList.add('right');
         else if (chosen === L) b.classList.add('wrong');
         else b.classList.add('dim');
         if (chosen === L) b.appendChild(mk('span', 'qz-mine', 'あなたの答え'));
-        b.disabled = true;
+        if (!still) b.disabled = true;
       } else {
         if (chosen === L) b.classList.add('sel');
         b.setAttribute('aria-pressed', chosen === L ? 'true' : 'false');
@@ -7271,13 +7348,14 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       d.ghost = d.el.cloneNode(true);
       d.ghost.className = 'bs-ghost';
       d.ghost.removeAttribute('id');
-      d.ghost.style.width = r.width + 'px';
+      d.z = uiZoom();   // v7.7: 「表示する大きさ」: the screen is in zoomed pixels, CSS is not
+      d.ghost.style.width = (r.width / d.z) + 'px';
       document.body.appendChild(d.ghost);
       d.el.classList.add('dragging');
       document.body.classList.add('bs-dragging');
     }
     e.preventDefault();
-    d.ghost.style.transform = 'translate(' + (e.clientX - d.dx) + 'px,' + (e.clientY - d.dy) + 'px)';
+    d.ghost.style.transform = 'translate(' + ((e.clientX - d.dx) / d.z) + 'px,' + ((e.clientY - d.dy) / d.z) + 'px)';
     var t = bsDropTarget(e.clientX, e.clientY);
     var over = t ? t.el : null;
     if (over !== d.over) {
@@ -7869,9 +7947,10 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     if (pos < answer.length) box.appendChild(document.createTextNode(answer.slice(pos)));
     return box;
   }
-  function wrBlock(c, label, text, cls) {
+  function wrBlock(c, label, text, cls, tap) {
     c.appendChild(mk('div', 'line-label', label));
-    c.appendChild(mk('div', 'wr-text ' + (cls || ''), text));
+    if (tap) c.appendChild(tapPara(mk('div', 'wr-text ' + (cls || '')), text, tap.key, tap.ctx));   // v7.7: tappable words
+    else c.appendChild(mk('div', 'wr-text ' + (cls || ''), text));
   }
   // ---------- v7.0: the balance of the content (語数の配分) ----------
   // The scorer (v1.7) splits the answer into parts and counts their words: 「イントロ 25｜指示1 24｜指示2 26｜指示3 25｜結び 20」
@@ -8107,12 +8186,13 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
         });
         f.appendChild(ol);
       } else if (s.answer) f.appendChild(mk('div', 'hint', '直したほうがよい所は見つかりませんでした。'));
-      if (s.corrected) wrBlock(f, '直した全文（あなたの文をもとに、まちがいだけを直したもの）', s.corrected, 'fixed');
+      var wrTap = { place: WR_NAME[kind] || 'Writing' };
+      if (s.corrected) wrBlock(f, '直した全文（あなたの文をもとに、まちがいだけを直したもの）', s.corrected, 'fixed', { key: 'wrc-' + s.id, ctx: wrTap });
       box.appendChild(f);
       if (s.model) {
         var m = mk('div', 'iv-card');
         m.appendChild(mk('h3', null, '模範解答（5点の例）'));
-        m.appendChild(mk('div', 'wr-text model', s.model));
+        m.appendChild(tapPara(mk('div', 'wr-text model'), s.model, 'wrm-' + s.id, wrTap));
         m.appendChild(mk('div', 'hint', taskWordCount(s.model) + '語。同じ問題への、高い点数がつく書き方の例です。'));
         box.appendChild(m);
       }
@@ -8120,7 +8200,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     if (s.prompt) {
       var pr = mk('details', 'iv-card wr-q');
       pr.appendChild(mk('summary', null, '問題を見る'));
-      pr.appendChild(mk('div', 'wr-text', s.prompt));
+      pr.appendChild(tapPara(mk('div', 'wr-text'), s.prompt, 'wrp-' + s.id, { place: WR_NAME[kind] || 'Writing' }));
       box.appendChild(pr);
     }
     box.appendChild(mk('div', 'id-line', '受付ID ' + s.id + (s.setId ? ' ・ 問題ID ' + s.setId : '') + (done && s.threadId ? ' ・ スレッドID ' + s.threadId : '')));
@@ -8644,17 +8724,19 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
       });
       hide.appendChild(ol);
     }
+    // v7.7: words in the model sentences can be tapped into the wordbook
+    var tctx = { place: 'Email Phrases' };
     if (it.corrected && epNorm(it.corrected) !== epNorm(it.answer)) {
       hide.appendChild(mk('div', 'line-label', 'まちがいを直した文'));
-      hide.appendChild(mk('div', 'wr-text fixed', it.corrected));
+      hide.appendChild(tapPara(mk('div', 'wr-text fixed'), it.corrected, 'epc-' + b.id + '-' + n, tctx));
     }
     if (it.levelup) {
       hide.appendChild(mk('div', 'line-label', 'レベルアップ'));
-      hide.appendChild(mk('div', 'wr-text ep-up', it.levelup));
+      hide.appendChild(tapPara(mk('div', 'wr-text ep-up'), it.levelup, 'epu-' + b.id + '-' + n, tctx));
     }
     if (it.alt) {
       hide.appendChild(mk('div', 'line-label', 'ほかの言い方'));
-      hide.appendChild(mk('div', 'wr-text ep-alt', it.alt));
+      hide.appendChild(tapPara(mk('div', 'wr-text ep-alt'), it.alt, 'epa-' + b.id + '-' + n, tctx));
     }
     c.appendChild(hide);
     if (it.point) c.appendChild(mk('p', 'ep-point', it.point));
@@ -9293,6 +9375,8 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     tip.appendChild(mk('b', null, value));
     tip.appendChild(mk('span', null, label));
     tip.hidden = false;
+    var z = uiZoom();   // v7.7: x, y come from the screen (zoomed pixels); CSS wants the card's own pixels
+    x /= z; y /= z;
     var cw = card.clientWidth, tw = tip.offsetWidth;
     tip.style.left = Math.max(tw / 2 + 4, Math.min(cw - tw / 2 - 4, x)) + 'px';
     tip.style.top = y + 'px';
@@ -9960,6 +10044,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     $('#optWbTap').checked = settings.wbTap !== false;
     $('#optWbSound').checked = settings.wbSound !== false;
     $('#optWbSpell').checked = settings.wbSpell !== false;
+    $('#optScale').value = String(settings.uiScale || 100);
     $('#optWrTimer').checked = settings.wrTimer !== false;
     if (document.activeElement !== $('#sheetUrl')) $('#sheetUrl').value = settings.sheetUrl || '';
   }
@@ -10009,6 +10094,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     onChange('#optWbTap', function (t) { settings.wbTap = t.checked; });
     onChange('#optWrTimer', function (t) { settings.wrTimer = t.checked; });
     onChange('#optWbSound', function (t) { settings.wbSound = t.checked; if (!t.checked) stopSpeech(); });
+    onChange('#optScale', function (t) { settings.uiScale = Number(t.value) || 100; applyUiScale(); modesArrows(); });
     onChange('#optWbSpell', function (t) { settings.wbSpell = t.checked; if (settings.view === 'wordbook' && !wbRunning() && wb.state !== 'done') renderWordbook(); });
     onChange('#optHints', function (t) { settings.hints = t.checked; if (t.checked) hintBroken = false; renderHintState(); });
     $('#hintInstall').addEventListener('click', installHints);
@@ -10054,9 +10140,45 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     checkHints();
     if (typeof D.dialog.showModal === 'function') D.dialog.showModal(); else D.dialog.setAttribute('open', '');
     if (focusSheet) {
+      settingsUnfold($('#sheetSection'));
       $('#sheetSection').scrollIntoView({ block: 'start' });
       if (!settings.sheetUrl) $('#setupHelp').open = true;
     }
+  }
+  // v7.7: each section of the settings folds with its title (remembered on this device; all open at first)
+  function settingsFolds() {
+    var shut = store.get('settingsFold', {});
+    if (!shut || typeof shut !== 'object') shut = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#settings .dlg-body > fieldset'), function (fs, i) {
+      var lg = fs.querySelector('legend');
+      if (!lg || lg.parentNode !== fs || lg.querySelector('.fold')) return;
+      var name = lg.textContent.trim();
+      var body = mk('div', 'fold-body');
+      body.id = 'fold' + i;
+      while (lg.nextSibling) body.appendChild(lg.nextSibling);
+      fs.appendChild(body);
+      var btn = mk('button', 'fold');
+      btn.type = 'button';
+      btn.setAttribute('aria-controls', body.id);
+      btn.innerHTML = '<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg>';
+      btn.appendChild(mk('span', 'fold-name', name));
+      lg.textContent = '';
+      lg.appendChild(btn);
+      fs.__fold = function (open, keep) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        body.hidden = !open;
+        fs.classList.toggle('folded', !open);
+        if (keep) return;
+        if (open) delete shut[name]; else shut[name] = 1;
+        store.set('settingsFold', shut);
+      };
+      fs.__fold(!shut[name], true);
+      btn.addEventListener('click', function () { fs.__fold(btn.getAttribute('aria-expanded') !== 'true'); });
+    });
+  }
+  function settingsUnfold(el) {   // the section around el opens (when the app sends you to it)
+    var fs = el && el.closest ? el.closest('#settings fieldset') : null;
+    if (fs && fs.__fold && fs.classList.contains('folded')) fs.__fold(true);
   }
   function closeSettings() {
     if (typeof D.dialog.close === 'function') D.dialog.close(); else D.dialog.removeAttribute('open');
@@ -10074,6 +10196,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
     D.primary.addEventListener('click', onPrimary);
     D.replayBtn.addEventListener('click', onReplay);
     D.retryBtn.addEventListener('click', onRetry);
+    settingsFolds();
     $('#openSettings').addEventListener('click', function () { openSettings(false); });
     D.sheetChip.addEventListener('click', function () { openSettings(true); });
     $('#closeSettings').addEventListener('click', closeSettings);

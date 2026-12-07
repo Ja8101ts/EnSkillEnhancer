@@ -1096,13 +1096,23 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
 @media (hover: none) { .wb-del.sm { width: 32px; height: 32px; } }
 .btn.fc-del { color: var(--muted); }
 .btn.fc-del:hover { color: var(--miss); }
-.fc-hidden-note { font-size: .74rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 1px 10px; }
+.fc-card .fc-parts { text-align: center; }
+.fc-card .fc-part { padding: 1px 3px; border-radius: 6px; }
+.fc-card .fc-part[aria-pressed="true"] { opacity: .42; font-weight: 600; }
+.fc-part-tip { font-size: .76rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 2px 12px; text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .fc-card .fc-part::before { content: attr(data-n); display: inline-block; font-size: .5em; font-weight: 700; color: var(--muted);
+    vertical-align: super; margin-right: 2px; text-decoration: none; }
+}
 .fc-parts { display: inline; }
 .fc-part { appearance: none; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px dotted color-mix(in srgb, var(--muted) 70%, transparent);
   padding: 2px 1px; margin: 0; cursor: pointer; border-radius: 4px; line-height: 1.6; }
 .fc-part:hover { background: var(--surface-2); color: var(--ink); }
 .fc-part:focus-visible { outline: 2px solid var(--sec); outline-offset: 1px; }
-.fc-part[aria-pressed="true"] { text-decoration: line-through; opacity: .5; border-bottom-style: dashed; }
+.fc-part { position: relative; }
+.fc-part[aria-pressed="true"] { opacity: .5; border-bottom-style: dashed; }
+/* the strike is drawn as a line (a line-through misses some Japanese fonts) */
+.fc-part[aria-pressed="true"]::after { content: ""; position: absolute; left: 1px; right: 1px; top: 52%; border-top: 2px solid currentColor; border-radius: 1px; pointer-events: none; }
 .fc-sep { padding: 0 1px; }
 .fc-mark-tip { margin: -4px 0 10px; font-size: .8rem; }
 .fc-mark-tip svg.i.ms { width: 16px; height: 16px; vertical-align: -3px; }
@@ -1160,7 +1170,8 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
 @media (prefers-reduced-motion: reduce) { .fc-card.in, .fc-card.turn { animation: none; } }
 @media (max-width: 560px) {
   .fc-card { min-height: 200px; padding: 26px 14px 18px; }
-  .fc-answers .btn { min-height: 64px; }
+  .fc-answers .btn { min-height: 64px; white-space: nowrap; padding-inline: 10px; }
+  .fc-answers .btn .kbd { display: none; }   /* no arrow keys on a phone: 覚えてた・覚えてない stay on one line */
   .fc-note { font-size: .8rem; }
 }
 </style>
@@ -1500,7 +1511,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v8.3　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
+  <footer>En Skill Enhancer v8.4　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
 </div>
 </div>
 
@@ -1660,7 +1671,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
           <select id="optFcRound"><option value="50">50枚</option><option value="100">100枚</option><option value="200">200枚</option></select>
           <span class="hint">「ノンストップ」は、1日の新しいカードの数を気にせず、まだめくっていないカードをどんどんめくります（今日の復習が先に出ます）。1回ぶん終わると結果が出て、「次の100枚」ですぐ続けられます。</span>
         </div>
-        <p class="hint">結果の「この回のカード」で、意味の「；」「、」で区切られた1つ1つを押すと、その意味をカードに出さないようにできます（もう一度押すと戻ります。1つは必ず残ります）。単語帳の意味はそのままです。<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-11q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h158q0-13 8.63-21.5 8.62-8.5 21.37-8.5h204q12.75 0 21.38 8.62Q612-822.75 612-810h158q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-11v570q0 24.75-17.62 42.37Q723.75-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.63q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm166 0q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM261-750v570-570Z"/></svg> を押すと、その語を単語帳から消します（もう使わない語のため。シート「単語帳」の行は残り、「使わない（消した日時）」の列を空にすると戻ります）。</p>
+        <p class="hint">カードの裏と、結果の「この回のカード」で、意味の「；」「、」で区切られた1つ1つを押すと、その意味をカードに出さないようにできます（パソコンでは裏で数字キー 1〜9 でも。もう一度押すと戻ります。1つは必ず残ります）。単語帳の意味はそのままです。<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-11q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h158q0-13 8.63-21.5 8.62-8.5 21.37-8.5h204q12.75 0 21.38 8.62Q612-822.75 612-810h158q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-11v570q0 24.75-17.62 42.37Q723.75-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.63q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm166 0q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM261-750v570-570Z"/></svg> を押すと、その語を単語帳から消します（もう使わない語のため。シート「単語帳」の行は残り、「使わない（消した日時）」の列を空にすると戻ります）。</p>
         <p class="hint">意味のついた単語とフレーズが、すべてカードになります（Wordbook・Phrasebook で覚えた語が先に出ます）。ボタンは「覚えてた」「覚えてない」の2つだけです。表が出てから裏を見るまでの時間と、どちらを押したかで、アプリが6段階で判定して、次に出す日を決めます（すぐ思い出せたカードほど、間があきます）。速さの基準は、この端末で最近「覚えてた」を押したときの時間です。読み上げは、上の「カードが出たら英語を読み上げる」と「単語の読み上げ」に従います。結果はシート「単語帳」のカードの列と「フラッシュカードの記録」に入ります。</p>
       </fieldset>
 
@@ -6613,7 +6624,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   //  Keys: Space opens the back, → 覚えてた, ← 覚えてない, M sound.
   //  v8.3: ノンストップ: today's reviews, then the cards not turned over yet with no limit a day, in rounds of 100
   //  (setting: 50 / 100 / 200; a card not remembered comes back once in the round, then tomorrow).
-  //  On the result, each part of a meaning cut at 「；」「、」 can be hidden on the cards (not all of them; the meaning
+  //  On the back of a card (keys 1–9 too) and on the result, each part of a meaning cut at 「；」「、」 can be hidden on the cards (not all of them; the meaning
   //  itself stays in the wordbook), and 🗑 takes a word out of the wordbook (also on the back of a card).
   // =====================================================================
   var FC_NEW_CHOICES = [0, 5, 10, 20, 30, 50];
@@ -7017,12 +7028,22 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     stage.appendChild(p);
   }
   // (spans: the front of the card is a button)
-  function fcFace(w, side, cls) {
+  // live: the back of the card, where each part of the meaning can be pressed (hidden ones struck out)
+  function fcFace(w, side, cls, live) {
     var box = mk('span', 'fc-face ' + (cls || ''));
     if (side === 'en') {
       var en = mk('span', 'fc-en', w.en);
       en.lang = 'en';
       box.appendChild(en);
+    } else if (live && wb.canMark && wbMeaningParts(w.ja).length > 1) {
+      box.appendChild(fcPartsSpan(w, 'fc-ja fc-parts', function (i, focus) {
+        var nb = fcFace(w, side, cls, true);
+        if (box.parentNode) box.parentNode.replaceChild(nb, box);
+        var again = nb.querySelectorAll('.fc-part')[i];
+        if (again && focus) again.focus();
+        var tip = document.getElementById('fcPartTip');
+        if (tip) tip.remove();
+      }));
     } else box.appendChild(mk('span', 'fc-ja', wbShownJa(w)));   // v8.3: without the hidden parts
     return box;
   }
@@ -7082,16 +7103,15 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
         card.appendChild(mk('span', 'fc-tap', 'タップ（Space）で裏を見る'));
         card.addEventListener('click', fcReveal);
       } else {
-        var qf = fcFace(w, qSide, 'q small');
+        var qf = fcFace(w, qSide, 'q small', true);
         card.appendChild(qf);
         card.appendChild(mk('hr', 'fc-line'));
-        card.appendChild(fcFace(w, aSide, 'a'));
-        var nh = wbHiddenOf(w).length;
-        if (nh) {
-          var hn = mk('span', 'fc-hidden-note', '隠している意味 ' + nh + 'つ');
-          hn.id = 'fcHiddenNote';
-          hn.title = '結果の「この回のカード」で、意味を押すと戻せます';
-          card.appendChild(hn);
+        card.appendChild(fcFace(w, aSide, 'a', true));
+        var nParts = wb.canMark ? wbMeaningParts(w.ja).length : 0;
+        if (nParts > 1 && !store.get('fcPartUsed', false)) {   // until the first time a part is hidden
+          var pt = mk('span', 'fc-part-tip', '意味を押すと、次からカードに出さないようにできます（もう一度押すと戻ります）');
+          pt.id = 'fcPartTip';
+          card.appendChild(pt);
         }
         if (w.ex) {
           var ex = mk('div', 'wb-ex fc-ex');
@@ -7124,7 +7144,8 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
         ctl.appendChild(row);
       }
       var keys = mk('p', 'hint kbd-note fc-keys');
-      keys.innerHTML = back ? '<span class="kbd">→</span> 覚えてた　<span class="kbd">←</span> 覚えてない　<span class="kbd">M</span> 音'
+      keys.innerHTML = back ? '<span class="kbd">→</span> 覚えてた　<span class="kbd">←</span> 覚えてない　' +
+        (nParts > 1 ? '<span class="kbd">1</span>〜<span class="kbd">' + Math.min(9, nParts) + '</span> 意味を隠す／戻す　' : '') + '<span class="kbd">M</span> 音'
         : '<span class="kbd">Space</span> 裏を見る　<span class="kbd">M</span> 音';
       stage.appendChild(keys);
       ctl.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>ここで終える', 'small', fcQuit, 'fcQuit'));
@@ -7302,9 +7323,11 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     box.appendChild(c);
   }
   // v8.3: the meaning of a row on the result, each part a button that hides it on the cards (or shows it again)
-  function fcPartsLine(w) {
+  // v8.3: the parts of a meaning as buttons that hide them on the cards or show them again (hidden ones struck out).
+  // A meaning with one part, or a sheet older than v8.3: plain text. redraw(i) draws them again after part i was pressed.
+  function fcPartsSpan(w, cls, redraw) {
     var parts = wbMeaningParts(w.ja);
-    var j = mk('span', 'j fc-parts');
+    var j = mk('span', cls);
     if (parts.length < 2 || !wb.canMark) { j.textContent = w.ja || ''; return j; }
     var hide = wbHiddenOf(w);
     parts.forEach(function (p, i) {
@@ -7314,19 +7337,33 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       b.type = 'button';
       b.setAttribute('aria-pressed', String(off));
       b.setAttribute('data-part', p.t);
+      b.setAttribute('data-n', String(i + 1));
       b.title = off ? '押すと、この意味をまたカードに出します' : '押すと、この意味をカードに出しません';
       b.setAttribute('aria-label', (off ? 'カードで隠している意味：' : '意味：') + p.t + (off ? '（押すとカードに出します）' : '（押すとカードで隠します）'));
       b.addEventListener('click', function (e) {
         e.preventDefault();
-        var now = wbHiddenOf(w);
-        var next = off ? now.filter(function (t) { return t !== p.t; }) : now.concat([p.t]);
-        if (!wbSetHide(w, next)) { toast('意味は1つ残してください（全部は隠せません）。'); return; }
-        var nj = fcPartsLine(w);
-        j.parentNode.replaceChild(nj, j);
-        var again = nj.querySelectorAll('.fc-part')[i];
-        if (again) again.focus();
+        if (fcTogglePart(w, i)) redraw(i, b === document.activeElement || e.detail === 0);
       });
       j.appendChild(b);
+    });
+    return j;
+  }
+  // part i of the meaning: hidden ⇄ shown (false when it would hide them all)
+  function fcTogglePart(w, i) {
+    var parts = wbMeaningParts(w.ja);
+    if (!wb.canMark || parts.length < 2 || !parts[i]) return false;
+    var t = parts[i].t, now = wbHiddenOf(w);
+    var next = now.indexOf(t) >= 0 ? now.filter(function (x) { return x !== t; }) : now.concat([t]);
+    if (!wbSetHide(w, next)) { toast('意味は1つ残してください（全部は隠せません）。'); return false; }
+    store.set('fcPartUsed', true);
+    return true;
+  }
+  function fcPartsLine(w) {   // on the result
+    var j = fcPartsSpan(w, 'j fc-parts', function (i) {
+      var nj = fcPartsLine(w);
+      j.parentNode.replaceChild(nj, j);
+      var again = nj.querySelectorAll('.fc-part')[i];
+      if (again) again.focus();
     });
     return j;
   }
@@ -7345,6 +7382,10 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       if (key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) fcAnswer(true); return true; }
       if (key === 'ArrowLeft') { e.preventDefault(); if (!e.repeat) fcAnswer(false); return true; }
       if (space) { e.preventDefault(); return true; }   // the card is open already
+      if (/^[1-9]$/.test(key)) {   // v8.3: part n of the meaning: hidden ⇄ shown
+        var pb = document.querySelector('#fcCard .fc-part[data-n="' + key + '"]');
+        if (pb) { e.preventDefault(); if (!e.repeat) pb.click(); return true; }
+      }
       return false;
     }
     if (/^(BUTTON|A|SUMMARY)$/.test(tag)) return false;

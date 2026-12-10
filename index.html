@@ -1463,6 +1463,37 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   #todayMeter .bars { display: none; }   /* narrow phones: the number is enough, the buttons stay on screen */
 }
 
+/* v10.1: the account (settings) and the documents (terms, privacy policy, contact) */
+.acct { display: grid; gap: 10px; }
+.acct p { margin: 0; }
+.acct-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.acct-who b { font-size: 1rem; }
+.acct-who span { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.acct-row { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.acct-birth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acct-lbl { font-weight: 700; font-size: .9rem; }
+.acct-check { display: flex; align-items: flex-start; gap: 8px; font-size: .9rem; line-height: 1.5; cursor: pointer; }
+.acct-check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.acct-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.acct-parent, .acct-delete { display: grid; gap: 8px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); }
+.acct-parent { border-color: var(--marker); }
+.acct-delete { border-color: color-mix(in srgb, var(--miss) 55%, var(--line)); }
+.acct .btn.danger { color: var(--miss); border-color: color-mix(in srgb, var(--miss) 60%, var(--line)); }
+.acct-note { color: var(--ok); font-weight: 700; font-size: .9rem; }
+.acct-err { color: var(--miss); font-weight: 700; font-size: .9rem; }
+.acct-links a, .foot-links a { color: var(--link); }
+.linkish { justify-self: start; background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; }
+.foot-links { display: inline-block; margin-left: 12px; }
+.legal { display: grid; gap: 10px; line-height: 1.75; font-size: .93rem; }
+.legal h3 { margin: 10px 0 0; font-size: 1rem; }
+.legal p, .legal ul { margin: 0; }
+.legal ul { padding-left: 1.3em; display: grid; gap: 4px; }
+.legal a { color: var(--link); overflow-wrap: anywhere; }
+.doc-date { color: var(--muted); font-size: .82rem; }
+.doc-mail { font-size: 1.15rem; font-weight: 700; }
+@media (max-width: 520px) { .foot-links { display: block; margin: 6px 0 0; } }
+@media (max-width: 520px) { .acct-lbl { flex-basis: 100%; } }
+
 </style>
 </head>
 <body>
@@ -1800,7 +1831,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v10.0　英文の読み上げと音声認識はブラウザの機能を使ってるよ</footer>
+  <footer>En Skill Enhancer v10.1　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#contact">問い合わせ</a></span></footer>
 </div>
 </div>
 
@@ -1811,6 +1842,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       <button class="btn small" id="closeSettings" type="button">閉じる</button>
     </div>
     <div class="dlg-body">
+
+      <fieldset id="acctSection">
+        <legend>アカウント</legend>
+        <div class="acct" id="acctBox" aria-live="polite"></div>
+      </fieldset>
 
       <fieldset>
         <legend>表示</legend>
@@ -2031,6 +2067,118 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     </div>
   </div>
 </dialog>
+
+<!-- v10.1: the terms, the privacy policy and the contact page (opened from the settings, the footer, or index.html#terms / #privacy / #contact).
+     The date in data-version must be the same as LEGAL_VERSION in account_module.js: changing it asks every account to agree again. -->
+<dialog id="docDialog" aria-labelledby="docTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="docTitle">利用規約</h2>
+      <button class="btn small" id="closeDoc" type="button">閉じる</button>
+    </div>
+    <div class="dlg-body doc-body">
+
+      <article class="legal" data-doc="terms" data-title="利用規約" data-version="2026-12-10" hidden>
+        <p class="doc-date">2026年12月10日 制定</p>
+        <p>この規約は、En Skill Enhancer（以下「本アプリ」）を使うときの約束です。本アプリを使う人（以下「利用者」）は、この規約に同意したうえで使ってください。</p>
+        <h3>1. 本アプリについて</h3>
+        <p>本アプリは、TOEFL iBT の練習のための無料のウェブアプリです。運営者は TC（最終管理者）で、デザインは神が担当しています。</p>
+        <h3>2. 使える人</h3>
+        <ul>
+          <li>だれでも使えます。</li>
+          <li>13歳未満の人は、保護者の同意を得てから使ってください。アカウントを作るときに、保護者の同意を確認します。</li>
+          <li>AI の機能（これから追加します）は、18歳以上の人だけが使えます。</li>
+        </ul>
+        <h3>3. アカウント</h3>
+        <ul>
+          <li>Google アカウントでログインできます。ログインしなくても、これまでどおり練習はできます。</li>
+          <li>自分の Google アカウントだけを使い、ほかの人のアカウントを使わないでください。</li>
+          <li>アカウントはいつでも削除できます（設定の「アカウント」）。</li>
+        </ul>
+        <h3>4. してはいけないこと</h3>
+        <ul>
+          <li>法令や公序良俗に反すること</li>
+          <li>本アプリやサーバーに不正にアクセスすること、ふつうの使い方をこえる負荷をかけること</li>
+          <li>ほかの人になりすますこと</li>
+          <li>本アプリの問題や文章を、許可なく売ったり、ほかの場所で配ったりすること</li>
+          <li>そのほか、運営者やほかの利用者に迷惑をかけること</li>
+        </ul>
+        <h3>5. AI の機能について（これから追加します）</h3>
+        <p>AI の機能は、利用者が自分で契約した AI のサービス（Anthropic の Claude など）を、利用者自身の設定でつないで使います。その料金や使い方は、利用者とそのサービスの会社との約束に従います。AI による採点や訂正は目安で、正しさを保証するものではありません。</p>
+        <h3>6. TOEFL との関係</h3>
+        <p>本アプリは、ETS や TOEFL の公式のものではなく、ETS とは関係がありません。TOEFL と TOEFL iBT は ETS の登録商標です。本アプリの点数やバンドは練習用の目安で、公式の点数ではありません。</p>
+        <h3>7. 保証と責任</h3>
+        <p>運営者は、本アプリが正しく動くよう努めますが、内容の正確さ、いつでも使えること、記録が消えないことは保証できません。本アプリを使ったことで利用者に損害が生じても、運営者に故意または重大な過失がある場合を除き、運営者は責任を負いません。</p>
+        <h3>8. 内容の変更・提供の停止</h3>
+        <p>運営者は、本アプリの内容を変えたり、提供をやめたりすることがあります。大きな変更や停止は、できるだけ前もって本アプリでお知らせします。</p>
+        <h3>9. この規約の変更</h3>
+        <p>この規約を変えるときは、本アプリでお知らせします。アカウントを持っている人には、次にログインしたときに、もう一度同意をお願いすることがあります。</p>
+        <h3>10. 問い合わせ・準拠法</h3>
+        <p>この規約についての問い合わせは、「問い合わせ」のメールアドレスへお願いします。この規約は日本の法律に従って解釈します。</p>
+      </article>
+
+      <article class="legal" data-doc="privacy" data-title="プライバシーポリシー" data-version="2026-12-10" hidden>
+        <p class="doc-date">2026年12月10日 制定</p>
+        <p>En Skill Enhancer（以下「本アプリ」）が、利用者の情報をどのように集め、使い、守るかをお知らせします。</p>
+        <h3>1. 運営者と連絡先</h3>
+        <p>運営者：TC（最終管理者）<br>連絡先：<a href="mailto:ja9602ts@gmail.com">ja9602ts@gmail.com</a></p>
+        <h3>2. 集める情報</h3>
+        <ul>
+          <li><b>Google でログインしたとき</b>：Google アカウントのメールアドレス、名前、プロフィール写真のアドレス、アカウントごとの番号（Google から Firebase Authentication に渡されるもの）。</li>
+          <li><b>アカウントを作るとき</b>：生まれた年と月、規約とこのポリシーに同意した日、13歳未満の人は保護者が同意したという記録。</li>
+          <li><b>この端末の中に保存するもの</b>：練習の記録と設定は、利用者のブラウザの中に保存します。ログインしていてもいなくても、これは運営者には送られません。</li>
+          <li><b>スプレッドシートにつないだとき</b>：設定でつないだ Google スプレッドシートに、練習の記録と答えを送ります。</li>
+          <li><b>音声</b>：本アプリは声を録音・保存しません。音声認識はブラウザの機能を使います（Google Chrome では Google のサーバーで処理されます）。</li>
+        </ul>
+        <p>練習の記録をサーバーに保存する機能や AI の機能を足すときは、このポリシーを更新してお知らせします。</p>
+        <h3>3. 使う目的</h3>
+        <ul>
+          <li>ログインと、本人であることの確認</li>
+          <li>年齢に合わせて機能を分けるため（13歳未満の保護者の同意、AI の機能は18歳以上）</li>
+          <li>練習の記録を保存して、あとで見られるようにするため</li>
+          <li>問い合わせへの返事、不正な使い方を防ぐため</li>
+        </ul>
+        <h3>4. ほかの人に渡すこと</h3>
+        <p>法令にもとづく場合などを除き、本人の同意なしに、集めた情報をほかの人や会社に渡しません。</p>
+        <h3>5. 使っている外部のサービス</h3>
+        <ul>
+          <li><b>Firebase（Google LLC、アメリカ）</b>：ログイン（Authentication）と、アカウントの情報の保存（Cloud Firestore。保存する場所は東京）。</li>
+          <li><b>ページの公開（GitHub Pages：GitHub, Inc.、アメリカ。これから Cloudflare Pages：Cloudflare, Inc.、アメリカ に移ります）</b>：ページを開くとき、IP アドレスなどが記録されることがあります。</li>
+          <li><b>Google Fonts（Google LLC）</b>：文字の形を読み込むとき、IP アドレスなどが Google に送られます。</li>
+        </ul>
+        <p>それぞれの会社は、自分のプライバシーポリシーに従って情報を扱います。本アプリは広告を出さず、Google アナリティクスなどの分析のための追跡も使いません。</p>
+        <h3>6. 情報を守るために</h3>
+        <ul>
+          <li>通信はすべて暗号化（HTTPS）します。</li>
+          <li>サーバーのアカウントの情報は、本人だけが読み書きできるように制限しています。</li>
+          <li>運営者がサーバーの情報を見るのは、問い合わせへの返事や不正への対応など、必要なときだけです。</li>
+        </ul>
+        <h3>7. 保存する期間と削除</h3>
+        <p>アカウントの情報は、アカウントを削除するまで保存します。アカウントを削除すると、サーバーにあるアカウントの情報（生まれた年月・同意の記録）と、ログインのアカウントを消します。この端末の中の記録は、削除のときに「この端末の記録と設定も消す」を選ぶと消えます。スプレッドシートの記録は、利用者が自分で消せます。</p>
+        <h3>8. 13歳未満の人</h3>
+        <p>13歳未満の人がアカウントを作るときは、保護者の同意が必要です。保護者は、子どもの情報の確認や削除を、下の連絡先から求めることができます。</p>
+        <h3>9. 情報の確認・訂正・削除などの求め</h3>
+        <p>自分の情報の確認・訂正・削除・利用の停止などを求めるときは、連絡先のメールアドレスへご連絡ください。本人であることを確かめるため、アカウントに使っている Google のメールアドレスから送ってください。</p>
+        <h3>10. このポリシーの変更</h3>
+        <p>このポリシーを変えるときは、本アプリでお知らせします。大切な変更のときは、次にログインしたときに、もう一度同意をお願いすることがあります。</p>
+      </article>
+
+      <article class="legal" data-doc="contact" data-title="問い合わせ" hidden>
+        <p>使い方の質問、不具合、アカウントや情報の削除のお願いなどは、下のメールアドレスへ送ってください。</p>
+        <p class="doc-mail"><a href="mailto:ja9602ts@gmail.com?subject=En%20Skill%20Enhancer%20%E3%81%AE%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">ja9602ts@gmail.com</a></p>
+        <ul>
+          <li>アカウントや情報のことは、アカウントに使っている Google のメールアドレスから送ってください（本人であることを確かめるため）。</li>
+          <li>不具合のときは、使っている端末とブラウザ（例：Windows の Chrome、iPhone の Safari）と、何をしたらどうなったかを書いてください。</li>
+          <li>返事まで、数日かかることがあります。</li>
+        </ul>
+        <p>運営：TC（最終管理者）／デザイン：神</p>
+        <p>アカウントは、設定の「アカウント」から、自分でいつでも削除できます。</p>
+      </article>
+
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -11355,6 +11503,415 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   });
 
   // =====================================================================
+  //  v10.1 Account (Firebase, moving step 2): log in with Google, the age and the consent, log out, delete the account.
+  //  The Firebase SDK (gstatic, ES modules) is loaded only when needed: when the user presses "Google でログイン",
+  //  or at the start when this device was logged in last time. The server keeps only users/{uid}:
+  //  { v: 1, birth: 'YYYY-MM', parent: bool (a parent agreed: under 13), terms: LEGAL_VERSION, agreedAt, createdAt }.
+  //  Practice records stay on this device (and in the sheet) as before; moving them is step 3.
+  // =====================================================================
+  var FIREBASE_CONFIG = {"apiKey": "AIzaSyCSE4ZQw3DJ5EGCWFLumJKNWPkiBsUDRoE", "authDomain": "en-skill-enhancer.firebaseapp.com", "projectId": "en-skill-enhancer", "storageBucket": "en-skill-enhancer.firebasestorage.app", "messagingSenderId": "1070389982044", "appId": "1:1070389982044:web:9c5f565dccb4d234400799"};   // build.py puts firebase_config.json here (null: not set up yet)
+  var FB_URL = 'https://www.gstatic.com/firebasejs/13.1.0/';
+  var LEGAL_VERSION = '2026-12-10';   // the date of the terms and the privacy policy (legal_docs.html): a new date asks everyone to agree again
+  var AGE_PARENT = 13, AGE_AI = 18;
+  var acct = {
+    state: FIREBASE_CONFIG ? 'idle' : 'off',   // off / idle (SDK not loaded) / loading / out / need / parent / in / error
+    fb: null, user: null, prof: null, busy: '', err: '', note: '', form: { y: '', m: '', ok: false, parentOk: false }, del: null, wiping: false
+  };
+  var acctImport = (function () { try { return new Function('u', 'return import(u);'); } catch (e) { return null; } })();
+
+  function acctLoad() {
+    if (acct.fb) return acct.fb;
+    if (!FIREBASE_CONFIG || !acctImport) return Promise.reject({ code: 'app/unsupported' });
+    acct.fb = Promise.all([acctImport(FB_URL + 'firebase-app.js'), acctImport(FB_URL + 'firebase-auth.js'), acctImport(FB_URL + 'firebase-firestore.js')])
+      .then(function (m) {
+        var app = m[0].initializeApp(FIREBASE_CONFIG);
+        var fb = { A: m[1], F: m[2], auth: m[1].getAuth(app), db: m[2].getFirestore(app) };
+        try { fb.auth.languageCode = 'ja'; } catch (e) { /* ignore */ }
+        return new Promise(function (resolve) {
+          var first = true;
+          m[1].onAuthStateChanged(fb.auth, function (u) {
+            if (first) { first = false; resolve(fb); }
+            acctUser(u);
+          });
+        });
+      });
+    acct.fb.catch(function () {
+      acct.fb = null;
+      acct.state = 'error'; acct.err = 'app/load';
+      acctRender();
+    });
+    return acct.fb;
+  }
+  function acctErr(e) { return String((e && e.code) || (e && e.message) || e || 'unknown'); }
+  function acctUser(u) {
+    if (acct.wiping) return;   // the account was deleted with this device's data: the page reloads now
+    acct.user = u || null;
+    acct.del = null;
+    if (!u) {
+      acct.prof = null;
+      if (acct.state !== 'error') acct.state = 'out';
+      store.set('acctOn', false);
+      acctRender();
+      return;
+    }
+    store.set('acctOn', true);
+    acct.state = 'loading';
+    acctRender();
+    acctLoad().then(function (fb) {
+      return fb.F.getDoc(fb.F.doc(fb.db, 'users', u.uid));
+    }).then(function (snap) {
+      if (acct.user !== u) return;
+      acct.prof = snap.exists() ? snap.data() : null;
+      acctAfterProfile();
+    }).catch(function (e) {
+      if (acct.user !== u) return;
+      acct.state = 'error'; acct.err = acctErr(e);
+      acctRender();
+    });
+  }
+  function acctAfterProfile() {
+    var p = acct.prof;
+    if (p && p.terms === LEGAL_VERSION && /^\d{4}-\d{2}$/.test(String(p.birth || ''))) acct.state = 'in';
+    else {
+      acct.state = 'need';
+      var b = p && /^(\d{4})-(\d{2})$/.exec(String(p.birth || ''));
+      acct.form = { y: b ? b[1] : '', m: b ? String(Number(b[2])) : '', ok: false, parentOk: false };
+    }
+    acctRender();
+  }
+  // age in full years from 'YYYY-MM' (the day is not known: in the birth month the birthday counts as not yet come)
+  function acctAge(birth) {
+    var b = /^(\d{4})-(\d{2})$/.exec(String(birth || ''));
+    if (!b) return null;
+    var d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1;
+    return y - Number(b[1]) - (m <= Number(b[2]) ? 1 : 0);
+  }
+  function acctBirthOf(form) {
+    return form.y && form.m ? form.y + '-' + String(form.m).padStart(2, '0') : '';
+  }
+  function acctCanUseAI() { return acct.state === 'in' && acctAge(acct.prof && acct.prof.birth) >= AGE_AI; }   // for step 5
+
+  function acctSignIn() {
+    acct.busy = 'signin'; acct.err = ''; acct.note = '';
+    acctRender();
+    acctLoad().then(function (fb) {
+      var pv = new fb.A.GoogleAuthProvider();
+      pv.setCustomParameters({ prompt: 'select_account' });
+      return fb.A.signInWithPopup(fb.auth, pv);
+    }).then(function () {
+      acct.busy = '';
+      acctRender();   // onAuthStateChanged reads the account
+    }).catch(function (e) {
+      acct.busy = '';
+      var c = acctErr(e);
+      if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request' && c !== 'auth/user-cancelled') acct.err = c;
+      if (acct.state === 'idle' || acct.state === 'loading') acct.state = 'out';
+      acctRender();
+    });
+  }
+  function acctSignOut() {
+    acct.busy = 'signout'; acct.err = ''; acct.note = '';
+    acctRender();
+    acctLoad().then(function (fb) { return fb.A.signOut(fb.auth); }).then(function () {
+      acct.busy = '';
+      acct.note = 'ログアウトしたよ。';
+      acctRender();
+    }).catch(function (e) { acct.busy = ''; acct.err = acctErr(e); acctRender(); });
+  }
+  // registration (and agreeing again to new terms); under 13 a parent agrees first
+  function acctRegister() {
+    var birth = acctBirthOf(acct.form);
+    var age = acctAge(birth);
+    if (age === null || age < 0 || !acct.form.ok) return;
+    if (age < AGE_PARENT && acct.state !== 'parent') { acct.state = 'parent'; acct.form.parentOk = false; acctRender(); return; }
+    if (age < AGE_PARENT && !acct.form.parentOk) return;
+    var u = acct.user;
+    acct.busy = 'save'; acct.err = '';
+    acctRender();
+    acctLoad().then(function (fb) {
+      var data = { v: 1, birth: birth, parent: age < AGE_PARENT, terms: LEGAL_VERSION, agreedAt: fb.F.serverTimestamp(),
+        createdAt: acct.prof && acct.prof.createdAt ? acct.prof.createdAt : fb.F.serverTimestamp() };
+      return fb.F.setDoc(fb.F.doc(fb.db, 'users', u.uid), data).then(function () { return data; });
+    }).then(function (data) {
+      if (acct.user !== u) return;
+      acct.busy = '';
+      acct.prof = data;
+      acct.note = '登録したよ。';
+      acct.state = 'in';
+      acctRender();
+    }).catch(function (e) {
+      acct.busy = ''; acct.err = acctErr(e);
+      acctRender();
+    });
+  }
+  // a child's registration that the parent did not agree to: the new login is removed again (nothing was saved)
+  function acctCancelParent() {
+    var u = acct.user;
+    acct.busy = 'cancel'; acct.err = '';
+    acctRender();
+    acctLoad().then(function (fb) {
+      if (acct.prof) return fb.A.signOut(fb.auth);   // an older account: just log out
+      return fb.A.deleteUser(u).catch(function () { return fb.A.signOut(fb.auth); });
+    }).then(function () {
+      acct.busy = '';
+      acct.note = '登録をやめたよ。保護者の人といっしょに、もう一度ログインしてね。';
+      acct.state = 'out';
+      acctRender();
+    }).catch(function (e) { acct.busy = ''; acct.err = acctErr(e); acctRender(); });
+  }
+  // delete: the account's data on the server, then the login itself (Firebase asks for a fresh login when it was long ago)
+  function acctDelete() {
+    var u = acct.user, wipe = !!(acct.del && acct.del.wipe);
+    acct.busy = 'delete'; acct.err = '';
+    acctRender();
+    var fb;
+    acctLoad().then(function (f) {
+      fb = f;
+      return fb.F.deleteDoc(fb.F.doc(fb.db, 'users', u.uid));
+    }).then(function () {
+      return fb.A.deleteUser(u).catch(function (e) {
+        if (acctErr(e) !== 'auth/requires-recent-login') throw e;
+        var pv = new fb.A.GoogleAuthProvider();
+        pv.setCustomParameters({ prompt: 'select_account' });
+        return fb.A.reauthenticateWithPopup(u, pv).then(function () { return fb.A.deleteUser(u); });
+      });
+    }).then(function () {
+      acct.busy = ''; acct.del = null; acct.prof = null;
+      store.set('acctOn', false);
+      if (wipe) {
+        acct.wiping = true;
+        try {
+          Object.keys(localStorage).forEach(function (k) { if (k.indexOf(KEY) === 0 || k.indexOf(OLD_KEY) === 0) localStorage.removeItem(k); });
+        } catch (e) { /* ignore */ }
+        location.reload();
+        return;
+      }
+      acct.state = 'out';
+      acct.note = 'アカウントを削除したよ。';
+      acctRender();
+    }).catch(function (e) {
+      acct.busy = ''; acct.err = acctErr(e);
+      acct.del = null;
+      acct.note = '削除を最後までできなかったよ。もう一度「アカウントを削除」を押してね。';
+      if (acct.user) { acct.prof = null; acctAfterProfile(); } else acctRender();
+    });
+  }
+
+  function acctErrText(c) {
+    if (c === 'app/load') return 'ログインの準備（Firebase の読み込み）ができなかった。インターネット接続を確認して、ページを読み込み直してね。';
+    if (c === 'app/unsupported') return 'このブラウザではログインが使えないよ。新しい Chrome・Safari・Edge で開いてね。';
+    if (c === 'auth/popup-blocked') return 'ログインの小さな画面（ポップアップ）がブロックされたよ。ブラウザでこのページのポップアップを許可してから、もう一度押してね。';
+    if (c === 'auth/unauthorized-domain') return 'このページのアドレスは、まだログインに使えないよ（運営者へ：Firebase の Authentication →「設定」→「承認済みドメイン」に、このページのドメインを足してね）。';
+    if (c === 'auth/network-request-failed' || c === 'unavailable') return 'インターネットにつながっていないみたい。つながってから、もう一度ためしてね。';
+    if (c === 'permission-denied') return 'サーバーの準備がまだみたい（運営者へ：Firestore の「ルール」を公開してね）。';
+    if (c === 'auth/requires-recent-login') return '安全のため、もう一度ログインしてから削除してね。';
+    return 'うまくいかなかった（' + c + '）。少し待ってから、もう一度ためしてね。';
+  }
+  function acctLinks() {
+    var p = mk('p', 'hint acct-links');
+    [['#terms', '利用規約'], ['#privacy', 'プライバシーポリシー'], ['#contact', '問い合わせ']].forEach(function (x, i) {
+      if (i) p.appendChild(document.createTextNode('・'));
+      var a = mk('a', null, x[1]);
+      a.href = x[0];
+      p.appendChild(a);
+    });
+    return p;
+  }
+  function acctBtn(html, cls, fn, id) {
+    var b = mk('button', 'btn small' + (cls ? ' ' + cls : ''));
+    b.type = 'button';
+    b.innerHTML = html;
+    if (id) b.id = id;
+    if (acct.busy) b.disabled = true;
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function acctWho(box) {
+    var u = acct.user || {};
+    var who = mk('div', 'acct-who');
+    who.appendChild(mk('b', null, u.displayName || 'Google アカウント'));
+    if (u.email) who.appendChild(mk('span', null, u.email));
+    box.appendChild(who);
+  }
+  function acctBirthFields(box) {
+    var row = mk('div', 'acct-birth');
+    var lab = mk('span', 'acct-lbl', '生まれた年と月');
+    row.appendChild(lab);
+    var ys = mk('select');
+    ys.id = 'acctYear';
+    ys.setAttribute('aria-label', '生まれた年');
+    var yNow = new Date().getFullYear();
+    ys.appendChild(new Option('年', ''));
+    for (var y = yNow - 3; y >= yNow - 90; y--) ys.appendChild(new Option(y + '年', String(y)));
+    ys.value = acct.form.y;
+    var ms = mk('select');
+    ms.id = 'acctMonth';
+    ms.setAttribute('aria-label', '生まれた月');
+    ms.appendChild(new Option('月', ''));
+    for (var m = 1; m <= 12; m++) ms.appendChild(new Option(m + '月', String(m)));
+    ms.value = acct.form.m;
+    ys.addEventListener('change', function () { acct.form.y = ys.value; acctRender(); });
+    ms.addEventListener('change', function () { acct.form.m = ms.value; acctRender(); });
+    row.appendChild(ys);
+    row.appendChild(ms);
+    box.appendChild(row);
+  }
+  function acctCheck(box, id, text, key) {
+    var lab = mk('label', 'acct-check');
+    var cb = mk('input');
+    cb.type = 'checkbox';
+    cb.id = id;
+    cb.checked = !!acct.form[key];
+    cb.addEventListener('change', function () { acct.form[key] = cb.checked; acctRender(); });
+    lab.appendChild(cb);
+    lab.appendChild(mk('span', null, text));
+    box.appendChild(lab);
+  }
+  function acctRender() {
+    var box = document.getElementById('acctBox');
+    if (!box) return;
+    box.innerHTML = '';
+    box.dataset.state = acct.state;
+    var st = acct.state;
+    if (st === 'off') {
+      box.appendChild(mk('p', null, 'ログインの機能は準備中だよ（運営者が Firebase の設定をすると使えるようになるよ）。ログインしなくても、練習はこれまでどおりできるよ。'));
+      box.appendChild(acctLinks());
+    } else if (st === 'idle' || st === 'out') {
+      box.appendChild(mk('p', null, 'Google アカウントでログインできるよ。ログインしなくても、練習はこれまでどおりできるよ（記録をサーバーに保存する機能は、これから足すよ）。'));
+      var row = mk('div', 'row acct-row');
+      row.appendChild(acctBtn(acct.busy === 'signin' ? 'ログインしてる…' : 'Google でログイン', 'primary', acctSignIn, 'acctSignIn'));
+      box.appendChild(row);
+      box.appendChild(acctLinks());
+    } else if (st === 'loading') {
+      box.appendChild(mk('p', 'hint', 'アカウントを確かめてる…'));
+    } else if (st === 'need' || st === 'parent') {
+      acctWho(box);
+      var again = !!(acct.prof && acct.prof.terms);
+      box.appendChild(mk('p', null, again ? '利用規約とプライバシーポリシーが新しくなったよ。読んで、同意してね。'
+        : 'はじめてのログインだね。登録のために、生まれた年と月を教えてね（年齢で使える機能が変わるよ：13歳未満は保護者の同意がいる・AI の機能は18歳から）。'));
+      acctBirthFields(box);
+      box.appendChild(acctLinks());
+      acctCheck(box, 'acctAgree', '利用規約とプライバシーポリシーを読んで、同意します', 'ok');
+      var age = acctAge(acctBirthOf(acct.form));
+      if (st === 'parent' && age !== null && age < AGE_PARENT) {
+        var pb = mk('div', 'acct-parent');
+        pb.appendChild(mk('b', null, 'ここからは、保護者の人に読んでもらってね'));
+        pb.appendChild(mk('p', null, 'この子は13歳未満なので、アカウントを作るには保護者の同意が必要です。アプリが保存するのは、Google アカウントの情報（メールアドレス・名前など）と、生まれた年月・同意の記録です。くわしくは上の「プライバシーポリシー」をご覧ください。同意しない場合は「やめる」を押すと、このログインは取り消されます。'));
+        acctCheck(pb, 'acctParent', '私はこの子の保護者です。利用規約とプライバシーポリシーを読み、この子がこのアプリを使うことに同意します', 'parentOk');
+        var prow = mk('div', 'row acct-row');
+        var go = acctBtn(acct.busy === 'save' ? '登録してる…' : '同意して登録する', 'primary', acctRegister, 'acctParentGo');
+        go.disabled = !!acct.busy || !acct.form.parentOk || !acct.form.ok;
+        prow.appendChild(go);
+        prow.appendChild(acctBtn('やめる', '', acctCancelParent, 'acctParentNo'));
+        pb.appendChild(prow);
+        box.appendChild(pb);
+      } else {
+        var row2 = mk('div', 'row acct-row');
+        var reg = acctBtn(acct.busy === 'save' ? '登録してる…' : (again ? '同意する' : '登録する'), 'primary', acctRegister, 'acctRegister');
+        reg.disabled = !!acct.busy || !acct.form.ok || age === null || age < 0;
+        row2.appendChild(reg);
+        row2.appendChild(acctBtn('ログアウト', '', acctSignOut, 'acctSignOut'));
+        box.appendChild(row2);
+        if (age !== null && age >= 0) box.appendChild(mk('p', 'hint', age < AGE_PARENT ? '13歳未満だね。「登録する」のあと、保護者の人に同意してもらうよ。'
+          : age < AGE_AI ? 'AI の機能（これから足すよ）は18歳から使えるよ。' : 'AI の機能（これから足すよ）も使えるよ。'));
+      }
+      if (st === 'need' && acct.user && !acct.busy) {
+        var dl = mk('button', 'linkish', 'アカウントを削除する');
+        dl.type = 'button';
+        dl.id = 'acctDeleteOpen';
+        dl.addEventListener('click', function () { acct.del = { wipe: false }; acctRender(); });
+        if (!acct.del) box.appendChild(dl);
+      }
+    } else if (st === 'in') {
+      acctWho(box);
+      var p = acct.prof || {};
+      var b = /^(\d{4})-(\d{2})$/.exec(String(p.birth || ''));
+      var ageIn = acctAge(p.birth);
+      var facts = mk('div', 'acct-facts');
+      if (b) facts.appendChild(mk('span', 'pill', '生まれ ' + b[1] + '年' + Number(b[2]) + '月'));
+      facts.appendChild(mk('span', 'pill', ageIn >= AGE_AI ? 'AI の機能：使える（これから足すよ）' : 'AI の機能：18歳から'));
+      if (p.parent) facts.appendChild(mk('span', 'pill', '保護者の同意あり'));
+      box.appendChild(facts);
+      var row3 = mk('div', 'row acct-row');
+      row3.appendChild(acctBtn(acct.busy === 'signout' ? 'ログアウトしてる…' : 'ログアウト', '', acctSignOut, 'acctSignOut'));
+      if (!acct.del) row3.appendChild(acctBtn('アカウントを削除…', 'danger', function () { acct.del = { wipe: false }; acct.note = ''; acctRender(); }, 'acctDeleteOpen'));
+      box.appendChild(row3);
+      box.appendChild(acctLinks());
+    } else if (st === 'error') {
+      var again2 = mk('div', 'row acct-row');
+      again2.appendChild(acctBtn('もう一度ためす', '', function () {
+        acct.err = '';
+        if (acct.user) acctUser(acct.user);
+        else { acct.state = 'idle'; acctSignIn(); }
+      }, 'acctRetry'));
+      box.appendChild(again2);
+    }
+    if (acct.del && acct.user) {
+      var dz = mk('div', 'acct-delete');
+      dz.appendChild(mk('b', null, 'アカウントを削除する'));
+      dz.appendChild(mk('p', null, 'サーバーにある登録の情報（生まれた年月・同意の記録）と、ログインのアカウントを消すよ。元には戻せないよ。'));
+      var lab = mk('label', 'acct-check');
+      var cb = mk('input');
+      cb.type = 'checkbox';
+      cb.id = 'acctWipe';
+      cb.checked = !!acct.del.wipe;
+      cb.addEventListener('change', function () { acct.del.wipe = cb.checked; });
+      lab.appendChild(cb);
+      lab.appendChild(mk('span', null, 'この端末の記録と設定も消す（スプレッドシートの記録は消えないよ）'));
+      dz.appendChild(lab);
+      var drow = mk('div', 'row acct-row');
+      drow.appendChild(acctBtn(acct.busy === 'delete' ? '削除してる…' : '削除する', 'danger', acctDelete, 'acctDeleteGo'));
+      drow.appendChild(acctBtn('やめる', '', function () { acct.del = null; acctRender(); }, 'acctDeleteNo'));
+      dz.appendChild(drow);
+      box.appendChild(dz);
+    }
+    if (acct.note) box.appendChild(mk('p', 'acct-note', acct.note));
+    if (acct.err) box.appendChild(mk('p', 'acct-err', acctErrText(acct.err)));
+  }
+
+  // ---------- the terms, the privacy policy, the contact page (legal_docs.html) ----------
+  var DOCS = ['terms', 'privacy', 'contact'];
+  function docOpen(name) {
+    var d = document.getElementById('docDialog');
+    if (!d || DOCS.indexOf(name) < 0) return;
+    var found = null;
+    Array.prototype.forEach.call(d.querySelectorAll('article.legal'), function (a) {
+      var on = a.getAttribute('data-doc') === name;
+      a.hidden = !on;
+      if (on) found = a;
+    });
+    $('#docTitle').textContent = found.getAttribute('data-title');
+    if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+    d.querySelector('.dlg-body').scrollTop = 0;
+  }
+  function docClearHash() {
+    if (DOCS.indexOf(String(location.hash || '').replace(/^#/, '')) >= 0 && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function docClose() {
+    var d = document.getElementById('docDialog');
+    if (d && d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+    docClearHash();
+  }
+  function docFromHash() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    if (DOCS.indexOf(h) >= 0) docOpen(h);
+  }
+  function docBoot() {
+    var d = document.getElementById('docDialog');
+    if (!d) return;
+    $('#closeDoc').addEventListener('click', docClose);
+    d.addEventListener('click', function (e) { if (e.target === d) docClose(); });
+    d.addEventListener('close', docClearHash);   // also Esc
+    window.addEventListener('hashchange', docFromHash);
+    docFromHash();
+  }
+  function docIsOpen() { var d = document.getElementById('docDialog'); return !!(d && d.open); }
+  function acctBoot() {
+    acctRender();
+    if (FIREBASE_CONFIG && store.get('acctOn', false)) acctLoad().catch(function () { /* shown in the box */ });
+  }
+
+  // =====================================================================
   //  Rendering
   // =====================================================================
   var NOTICES = {
@@ -12041,7 +12598,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     $('#repeatEnd').addEventListener('click', function () { home.at = 0; setView('hub-speaking'); });
 
     document.addEventListener('keydown', function (e) {
-      if (D.dialog.open) return;
+      if (D.dialog.open || docIsOpen()) return;
       if (wbIsView() && wbPadKey(e)) return;   // v7.3: the number pad, also on a button or in the typing box
       if (fcIsView()) { fcKey(e); return; }      // v8.1: Space, → and ← work also while a button has the focus
       var tag = (e.target && e.target.tagName) || '';
@@ -12104,6 +12661,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       connectSheet(settings.sheetUrl, true);
     }
     renderAll();
+    docBoot();    // v10.1: #terms / #privacy / #contact
+    acctBoot();   // v10.1: the account (Firebase is loaded only if this device was logged in)
   }
 
   boot();

@@ -1475,7 +1475,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 .acct-check { display: flex; align-items: flex-start; gap: 8px; font-size: .9rem; line-height: 1.5; cursor: pointer; }
 .acct-check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
 .acct-facts { display: flex; flex-wrap: wrap; gap: 6px; }
-.acct-parent, .acct-delete { display: grid; gap: 8px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); }
+.acct-parent, .acct-delete, .acct-admin { display: grid; gap: 8px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); }
+.acct-admin { border-style: dashed; }
+.acct-admin .hint { margin: 0; }
 .acct-parent { border-color: var(--marker); }
 .acct-delete { border-color: color-mix(in srgb, var(--miss) 55%, var(--line)); }
 .acct .btn.danger { color: var(--miss); border-color: color-mix(in srgb, var(--miss) 60%, var(--line)); }
@@ -1831,7 +1833,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v10.2　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#contact">問い合わせ</a></span></footer>
+  <footer>En Skill Enhancer v10.3　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#contact">問い合わせ</a></span></footer>
 </div>
 </div>
 
@@ -2119,7 +2121,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       </article>
 
       <article class="legal" data-doc="privacy" data-title="プライバシーポリシー" data-version="2026-12-10-2" hidden>
-        <p class="doc-date">2026年12月10日 制定（同日 改定：ログインしている人の練習の記録と設定を、アカウントに保存するようにしました）</p>
+        <p class="doc-date">2026年12月10日 制定（同日 改定：ログインしている人の練習の記録と設定を、アカウントに保存するようにしました。問題をサーバーから読み込むことを書き足しました）</p>
         <p>En Skill Enhancer（以下「本アプリ」）が、利用者の情報をどのように集め、使い、守るかをお知らせします。</p>
         <h3>1. 運営者と連絡先</h3>
         <p>運営者：TC（最終管理者）<br>連絡先：<a href="mailto:ja9602ts@gmail.com">ja9602ts@gmail.com</a></p>
@@ -2145,7 +2147,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <p>法令にもとづく場合などを除き、本人の同意なしに、集めた情報をほかの人や会社に渡しません。</p>
         <h3>5. 使っている外部のサービス</h3>
         <ul>
-          <li><b>Firebase（Google LLC、アメリカ）</b>：ログイン（Authentication）と、アカウントの情報・練習の記録・設定の保存（Cloud Firestore。保存する場所は東京）。</li>
+          <li><b>Firebase（Google LLC、アメリカ）</b>：ログイン（Authentication）と、アカウントの情報・練習の記録・設定の保存（Cloud Firestore。保存する場所は東京）。スプレッドシートにつないでいないときは、練習の問題も Cloud Firestore から読み込みます（ログインしていなくても。このとき IP アドレスなどが Google に送られます）。</li>
           <li><b>ページの公開（GitHub Pages：GitHub, Inc.、アメリカ。これから Cloudflare Pages：Cloudflare, Inc.、アメリカ に移ります）</b>：ページを開くとき、IP アドレスなどが記録されることがあります。</li>
           <li><b>Google Fonts（Google LLC）</b>：文字の形を読み込むとき、IP アドレスなどが Google に送られます。</li>
         </ul>
@@ -2535,7 +2537,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   var lastPicked = {};
 
   function bank() {
-    if (settings.sheetUrl && sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.levels) return sheetCache.levels;
+    var c = src();   // v10.3: the sheet's sentences, or (without a sheet) the app's problems on the server
+    if (c && c.levels && (c === sheetCache || Object.keys(c.levels).length)) return c.levels;
     return BUILTIN;
   }
   function allLevels() {
@@ -3350,6 +3353,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       sheetCache = { url: u, levels: levels, interviews: res.interviews, version: res.version, quiz: res.quiz, quizzes: res.quizzes, wordbook: res.wordbook, complete: res.complete, completes: res.completes,
         tasks: res.tasks, responses: res.responses, builds: res.builds, emails: res.emails, discussions: res.discussions, stats: !!res.stats, forms: !!res.forms, cards: !!res.cards, phrases: Array.isArray(res.phrases) ? res.phrases : null, fetchedAt: Date.now() };
       store.set('sheetCache', sheetCache);
+      srv.freshAt = sheetCache.fetchedAt;   // v10.3: read in this visit (the administrator's app copies the problems to the server)
+      srvPublishSoon();
       sheetState = serverVersion >= APP_VERSION ? 'ok' : 'old';
       decks = {};
       if (sheetState === 'ok') {
@@ -3417,10 +3422,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     sheetState = 'none'; serverVersion = 0; decks = {}; current = null;
     $('#sheetUrl').value = '';
     var statusEl = $('#sheetStatus');
-    statusEl.textContent = '接続をやめたよ。アプリに入っているサンプル文で練習するよ。';
+    statusEl.textContent = '接続をやめたよ。' + (srvCan() ? 'アプリの問題で練習するよ。' : 'アプリに入っているサンプル文で練習するよ。');
     statusEl.className = 'status-line';
     if (state === 'result') setState('idle');
     renderAll();
+    srvLoad(false);   // v10.3
   }
 
   var flushing = false;
@@ -4311,9 +4317,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   if (!qzDone || typeof qzDone !== 'object') qzDone = {};
 
   function qzIsView() { return !!QZ_KIND_OF[settings.view]; }
-  function qzServer() { return !!(sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.quiz) && (!QZ_NEW[qz.kind] || taskServer()); }
+  function qzServer() { var c = src(); return !!(c && c.quiz) && (!QZ_NEW[qz.kind] || taskServer()); }
   function qzSets(kind) {
-    var all = (sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.quizzes) || {};
+    var c = src(), all = (c && c.quizzes) || {};
     return Array.isArray(all[kind]) ? all[kind] : [];
   }
   // Academic: the tab at the top (聞く／読む) shows only the sets whose B column matches
@@ -4324,7 +4330,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     return sets.filter(function (x) { return (x.mode === 'read') === read; });
   }
   function qzGate() {
-    if (!settings.sheetUrl) return 'noSheet';
+    if (!settings.sheetUrl) return srvGate(qzVisibleSets().length);   // v10.3: the app's problems
     var v = ivServerVersion();
     if (!v) return sheetState === 'loading' ? 'loading' : 'sheetErr';
     if (!qzServer()) return 'old';
@@ -4516,9 +4522,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       return { set: r.setId || '', n: r.n || 0, ch: r.chosen || '', ans: r.answer || '', ok: !!r.correct, sec: r.seconds || 0 };
     }));
     qz.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - qz.startedAt) / 1000) };
-    qzPending = qzPending.concat(recs).slice(-500);
-    store.set('qzPending', qzPending);
-    qz.saveState = settings.saveToSheet === false ? 'off' : 'sending';
+    if (settings.sheetUrl) {   // v10.3: without a sheet the results go only to the account
+      qzPending = qzPending.concat(recs).slice(-500);
+      store.set('qzPending', qzPending);
+    }
+    qz.saveState = !settings.sheetUrl || settings.saveToSheet === false ? 'off' : 'sending';
     qzSetState('done');
     qzFlush();
     var box = document.getElementById('quizView');
@@ -4563,7 +4571,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       return { title: (k === 'announcement' ? 'Announcement' : 'Academic') + ' は、スプレッドシートにつないで使うよ',
         body: ['設定の「Googleスプレッドシート連携」でスプレッドシートにつなぐよ。', 'シート「' + (k === 'announcement' ? 'アナウンス問題' : 'アカデミック問題') + '」に問題を入れるよ（サンプルはない）。'], ordered: true };
     },
-    loading: function () { return { title: 'スプレッドシートを読み込んでる…', body: [] }; },
+    loading: function () { return { title: settings.sheetUrl ? 'スプレッドシートを読み込んでる…' : '問題を読み込んでる…', body: [] }; },
+    srvNone: function () { return srvGateInfo('srvNone'); },
+    srvErr: function () { return srvGateInfo('srvErr'); },
     sheetErr: function () { return { title: 'スプレッドシートに接続できなかった', body: ['インターネット接続と、設定のURLを確認してね。'] }; },
     old: function (k) {
       if (QZ_NEW[k]) return taskGateInfo('old', k);
@@ -4704,6 +4714,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
           ctl.appendChild(seedBtn);
         }
         if (why === 'noSets' || why === 'sheetErr') ctl.appendChild(ivButton('シートを読み込み直す', why === 'noSets' && !QZ_NEW[qz.kind] ? 'primary' : '', function () { connectSheet(settings.sheetUrl, true); }, 'qzReload'));
+        if (why === 'srvErr') ctl.appendChild(ivButton('読み込み直す', 'primary', function () { srvLoad(true); }, 'qzSrvReload'));
         break;
       }
       case 'ready': {
@@ -7742,11 +7753,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   var cwDone = store.get('cwDone', {});
   if (!cwDone || typeof cwDone !== 'object') cwDone = {};
 
-  function cwServer() { return !!(sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.complete); }
-  function cwAll() { return cwServer() && Array.isArray(sheetCache.completes) ? sheetCache.completes : []; }
+  function cwServer() { var c = src(); return !!(c && c.complete); }   // v10.3: the sheet's or the app's problems
+  function cwAll() { var c = src(); return cwServer() && Array.isArray(c.completes) ? c.completes : []; }
   function cwSets() { return cwAll().filter(function (x) { return x.level === settings.cwTab; }); }
   function cwGate() {
-    if (!settings.sheetUrl) return 'noSheet';
+    if (!settings.sheetUrl) return srvGate(cwSets().length);
     var v = ivServerVersion();
     if (!v) return sheetState === 'loading' ? 'loading' : 'sheetErr';
     if (!cwServer()) return 'old';
@@ -7853,12 +7864,12 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     store.set('cwDone', cwDone);
     acctRecord('complete', 1, answers.length, right, [set.id], [{ set: set.id || '', lv: set.level || '', right: right, total: answers.length, sec: secs,   // v10.2
       a: answers.map(function (a) { return { n: a.n, w: a.word || '', ty: a.typed || '', ok: !!a.ok }; }) }]);
-    cwPending = cwPending.concat([{
+    if (settings.sheetUrl) cwPending = cwPending.concat([{   // v10.3: without a sheet only to the account
       id: cw.attempt, time: now, setId: set.id, level: set.level, title: set.title, right: right, total: answers.length, seconds: secs,
       answers: answers.map(function (a) { return { n: a.n, keep: a.keep, word: a.word, typed: a.typed, ok: a.ok }; })
     }]).slice(-200);
     store.set('cwPending', cwPending);
-    cw.saveState = settings.saveToSheet === false ? 'off' : 'sending';
+    cw.saveState = !settings.sheetUrl || settings.saveToSheet === false ? 'off' : 'sending';
     cw.state = 'done';
     renderComplete();
     cwFlush();
@@ -8004,6 +8015,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     noSheet: { title: 'Complete the Words は、スプレッドシートにつないで使うよ',
       body: ['設定の「Googleスプレッドシート連携」でスプレッドシートにつなぐよ。', 'シート「Complete the Words問題」に問題を入れるよ（サンプル9問をボタンで入れられる）。'], ordered: true },
     loading: { title: 'スプレッドシートを読み込んでる…', body: [] },
+    srvNone: srvGateInfo('srvNone'),
+    srvErr: srvGateInfo('srvErr'),
     sheetErr: { title: 'スプレッドシートに接続できなかった', body: ['インターネット接続と、設定のURLを確認してね。'] },
     old: { title: 'スプレッドシート側のコードを新しい版（v4.1）に更新してね',
       body: ['設定 →「スプレッドシートとつなぐ手順」の「コードをコピー」でコードを写すよ。', 'Apps Script のコードを全部消して貼り付け、保存するよ。',
@@ -8091,6 +8104,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
           break;
         }
         var g = CW_GATES[why];
+        if (why === 'loading' && !settings.sheetUrl) g = { title: '問題を読み込んでる…', body: [] };
         box.appendChild(mk('h3', null, g.title));
         if (g.body.length) {
           var list = mk(g.ordered ? 'ol' : 'ul');
@@ -8102,6 +8116,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         if (why === 'noSheet' || why === 'sheetErr') ctl.appendChild(ivButton('スプレッドシートにつなぐ', 'primary', function () { openSettings(true); }));
         if (why === 'old') ctl.appendChild(ivButton('コードを表示する（設定）', 'primary', function () { openSettings(true); $('#setupHelp').open = true; }));
         if (why === 'sheetErr') ctl.appendChild(ivButton('シートを読み込み直す', '', function () { connectSheet(settings.sheetUrl, true); }));
+        if (why === 'srvErr') ctl.appendChild(ivButton('読み込み直す', 'primary', function () { srvLoad(true); }, 'cwSrvReload'));
         break;
       }
       case 'ready': {
@@ -8139,8 +8154,10 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
           stage.appendChild(pend);
         }
         ctl.appendChild(ivButton(ICONS.play + '始める <span class="kbd">Space</span>', 'primary', function () { cwStart(false); }, 'cwPrimary'));
-        ctl.appendChild(ivButton('AIへの頼み方をコピー', '', cwCopyTemplate, 'cwTemplate'));
-        ctl.appendChild(ivButton('シートを読み込み直す', '', function () { connectSheet(settings.sheetUrl, true); }, 'cwReload'));
+        if (settings.sheetUrl) {   // v10.3: the app's problems have no sheet to put more in
+          ctl.appendChild(ivButton('AIへの頼み方をコピー', '', cwCopyTemplate, 'cwTemplate'));
+          ctl.appendChild(ivButton('シートを読み込み直す', '', function () { connectSheet(settings.sheetUrl, true); }, 'cwReload'));
+        }
         break;
       }
       case 'solve': {
@@ -8288,14 +8305,15 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     phrase: { name: 'Email Phrases', sheet: 'Email Phrases問題', n: 30, need: 'v7.1',
       how: ['1行に1問（2行目から）。A列のIDは空欄か「A」でOK。', 'B列＝相手（例：教授、友だち）、C列＝丁寧さ（フォーマル／カジュアル）、D列＝言いたいこと（日本語の1文）、E列＝場面（なくてもOK）、F列＝種類（お願い・お礼 など。なくてもOK）。'] }
   };
-  function taskServer() { return !!(sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.tasks); }
+  function taskServer() { var c = src(); return !!(c && c.tasks); }   // v10.3: the sheet's or the app's problems
   function taskList(key) {
-    var c = sheetCache;
-    return (c && c.url === settings.sheetUrl && Array.isArray(c[key])) ? c[key] : [];
+    var c = src();
+    if (c && c === srv.data && SRV_AI[key]) return [];   // scored by AI: still with a sheet
+    return (c && Array.isArray(c[key])) ? c[key] : [];
   }
   // why a task cannot start yet: '' when it can
-  function taskGate(count) {
-    if (!settings.sheetUrl) return 'noSheet';
+  function taskGate(count, ai) {
+    if (!settings.sheetUrl) return ai ? 'noSheet' : srvGate(count);
     var v = ivServerVersion();
     if (!v) return sheetState === 'loading' ? 'loading' : 'sheetErr';
     if (!taskServer()) return 'old';
@@ -8306,7 +8324,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var t = TASK_INFO[kind];
     if (why === 'noSheet') return { title: t.name + ' は、スプレッドシートにつないで使うよ',
       body: ['設定の「Googleスプレッドシート連携」でスプレッドシートにつなぐよ。', 'シート「' + t.sheet + '」に問題を入れるよ（サンプル ' + t.n + ' 問を入れることもできる）。'], ordered: true };
-    if (why === 'loading') return { title: 'スプレッドシートを読み込んでる…', body: [] };
+    if (why === 'loading') return { title: settings.sheetUrl ? 'スプレッドシートを読み込んでる…' : '問題を読み込んでる…', body: [] };
+    if (why === 'srvNone' || why === 'srvErr') return srvGateInfo(why);
     if (why === 'sheetErr') return { title: 'スプレッドシートに接続できなかった', body: ['インターネット接続と、設定のURLを確認してね。'] };
     if (why === 'old') return { title: 'スプレッドシート側のコードを新しい版（' + (t.need || 'v5.0') + '）に更新してね',
       body: ['設定 →「スプレッドシートとつなぐ手順」の「コードをコピー」でコードを写すよ。', 'Apps Script のコードを全部消して貼り付け、保存するよ。',
@@ -8347,6 +8366,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       ctl.appendChild(seed);
     }
     if (why === 'noSets' || why === 'sheetErr') ctl.appendChild(ivButton('シートを読み込み直す', '', function () { connectSheet(settings.sheetUrl, true); }, prefix + 'Reload'));
+    if (why === 'srvErr') ctl.appendChild(ivButton('読み込み直す', 'primary', function () { srvLoad(true); }, prefix + 'SrvReload'));
     return why === 'loading' ? '' : '準備が必要だよ';
   }
   function taskClock(sec) {
@@ -8476,9 +8496,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       return { set: r.setId || '', ch: r.chosen || '', ans: r.answer || '', ok: !!r.correct, sec: r.seconds || 0 };
     }));
     rs.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - rs.startedAt) / 1000) };
-    qzPending = qzPending.concat(recs).slice(-500);
-    store.set('qzPending', qzPending);
-    rs.saveState = settings.saveToSheet === false ? 'off' : 'sending';
+    if (settings.sheetUrl) {   // v10.3: without a sheet only to the account
+      qzPending = qzPending.concat(recs).slice(-500);
+      store.set('qzPending', qzPending);
+    }
+    rs.saveState = !settings.sheetUrl || settings.saveToSheet === false ? 'off' : 'sending';
     rs.state = 'done';
     renderResponse();
     qzFlush();
@@ -8892,9 +8914,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       return { set: r.setId || '', yours: r.yours || '', ok: !!r.correct, sec: r.seconds || 0 };
     }));
     bs.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - bs.startedAt) / 1000), timedOut: bs.timedOut };
-    bsPending = bsPending.concat(recs).slice(-300);
-    store.set('bsPending', bsPending);
-    bs.saveState = settings.saveToSheet === false ? 'off' : 'sending';
+    if (settings.sheetUrl) {   // v10.3: without a sheet only to the account
+      bsPending = bsPending.concat(recs).slice(-300);
+      store.set('bsPending', bsPending);
+    }
+    bs.saveState = !settings.sheetUrl || settings.saveToSheet === false ? 'off' : 'sending';
     bs.state = 'done';
     renderBuild();
     bsFlush();
@@ -9266,7 +9290,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 
   function wrIsView() { return !!WR_KIND_OF[settings.view]; }
   function wrSets(kind) { return taskList(WR_LIST[kind || wr.kind]); }
-  function wrGate() { return taskGate(wrSets().length); }
+  function wrGate() { return taskGate(wrSets().length, true); }   // scored by AI: a sheet (v10.3)
   function wrRunning() { return wr.state === 'write'; }
   function wrTimed() { return settings.wrTimer !== false; }
   function wrTitle(set, kind) { return (kind || wr.kind) === 'email' ? (set.title || set.subject || set.id) : (set.course || set.id); }
@@ -10609,6 +10633,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   }
 
   // ---------- the problems of a task, and which of them are done ----------
+  // v10.3: problems can come for this task (the sheet, or without a sheet the app's problems: not the tasks scored by AI)
+  function homeHasSrc(v) { return !!settings.sheetUrl || (srvOn() && ['interview', 'email', 'discuss', 'phrase'].indexOf(v) < 0); }
   function homeItems(v) {
     switch (v) {
       case 'complete': return cwAll();
@@ -10622,7 +10648,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       case 'email': return taskList('emails');
       case 'discuss': return taskList('discussions');
       case 'phrase': return taskList('phrases');
-      case 'interview': return ivSets();
+      case 'interview': return settings.sheetUrl ? ivSets() : [];
       case 'repeat': {
         var out = [];
         allLevels().forEach(function (n) { out = out.concat(allItemsFor(n)); });
@@ -10732,7 +10758,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       box.appendChild(p);
     };
     if (!settings.sheetUrl) {
-      note('スプレッドシートにつなぐと、問題と、解いた記録がここに出るよ。', ivButton('設定を開く', 'small', function () { openSettings(true); }, 'homeOpenSettings'));
+      var inAcct = typeof acctReady === 'function' && acctReady();
+      if (!srvOn() && !inAcct) note('スプレッドシートにつなぐと、問題と、解いた記録がここに出るよ。', ivButton('設定を開く', 'small', function () { openSettings(true); }, 'homeOpenSettings'));
+      else if (!inAcct) note('ログインすると、解いた記録がここに出るよ。', ivButton('設定を開く', 'small', function () { openSettings(false); }, 'homeOpenSettings'));   // v10.3
+      else if (home.err && !home.data) note('記録を読み込めなかった。', ivButton('読み込み直す', 'small', function () { home.err = false; homeLoad(true); homeRenderCurrent(); }, 'homeReload'));
+      else if (home.loading && !home.data) note('記録を読み込んでる…');
       return;
     }
     if (homeOffline() && !home.data) note('スプレッドシートにつながってないよ。この端末で解いた分の進み具合だけを出してるよ。');
@@ -10797,7 +10827,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       top.appendChild(ic);
       c.appendChild(top);
       c.appendChild(mk('span', 'hc-name', taskName(r.v)));
-      c.appendChild(mk('span', 'hc-total', r.total ? '合計 ' + r.total + unit : settings.sheetUrl ? 'まだ問題がないよ' : 'スプレッドシートにつなぐと使えるよ'));
+      c.appendChild(mk('span', 'hc-total', r.total ? '合計 ' + r.total + unit : homeHasSrc(r.v) ? 'まだ問題がないよ' : 'スプレッドシートにつなぐと使えるよ'));
       c.appendChild(homeMeter(p2, '進捗 ' + r.done + '/' + r.total));
       var foot = mk('span', 'hc-foot');
       foot.appendChild(mk('span', null, '進捗 ' + r.done + '/' + r.total));
@@ -11113,7 +11143,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         var tx = mk('span', 'hm-task-tx');
         tx.appendChild(mk('b', null, taskName(r.v)));
         var pt = homePerfText(r.perf);
-        tx.appendChild(mk('small', null, (r.total ? r.done + ' / ' + r.total + (r.v === 'repeat' ? '文' : '問') : settings.sheetUrl ? 'まだ問題がないよ' : 'シートにつなぐと出るよ') + (pt ? '・' + pt : '')));
+        tx.appendChild(mk('small', null, (r.total ? r.done + ' / ' + r.total + (r.v === 'repeat' ? '文' : '問') : homeHasSrc(r.v) ? 'まだ問題がないよ' : 'シートにつなぐと出るよ') + (pt ? '・' + pt : '')));
         b.appendChild(tx);
         if (nig[r.v]) b.appendChild(mk('span', 'hm-nigate sm', 'ニガテ'));
         b.addEventListener('click', function () { setView(r.v); });
@@ -11870,6 +11900,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       box.appendChild(mk('p', 'hint acct-sync', waiting ? 'アカウントに送っていない記録が ' + waiting + '回分あるよ（つながったら送るよ）。'
         : '練習の記録（Listen & Repeat・Complete the Words・選ぶ問題・Build a Sentence）と設定は、このアカウントにも保存してるよ。'));
       acctMoveBox(box);
+      srvAdminBox(box);   // v10.3: only the administrator's account
       box.appendChild(acctLinks());
     } else if (st === 'error') {
       var again2 = mk('div', 'row acct-row');
@@ -12211,6 +12242,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // the account became usable (logged in and registered): settings, the waiting records, the home
   function acctOnIn() {
     store.set('acctUid', acct.user.uid);
+    srvPublishSoon();   // v10.3: the administrator's app copies the sheet's problems to the server
     acctPullSettings();
     acctFlush();
     acctReadSum(true).then(function () { acctRender(); if (typeof homeIsView === 'function' && homeIsView()) { home.at = 0; homeLoad(true); } }).catch(function () { /* the home says it */ });
@@ -12246,6 +12278,329 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function acctDataBoot() {
     window.addEventListener('online', function () { acctFlush(); acctPushSettings(); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { acctFlush(); acctPushSettings(); } });
+  }
+
+  // =====================================================================
+  //  v10.3 (moving to Firebase, step 4): the app's problems on the server (Firestore "content")
+  //  The administrator's app copies the problems of the sheet to the server: only the problems
+  //  (what the sheet sends as action=sentences, each item cut down to its problem fields), never answers,
+  //  records or the wordbook. People without a sheet practice with them (the tasks scored by AI still need a sheet).
+  //  content/meta = { v, at, parts: { name: { h, n, c } } }; content/{name}(-k) = { v, h, k, z (gzip, base64) | j (JSON) }
+  // =====================================================================
+  var ADMIN_UID = 'p4WrYPZxneWPobAsRMJ3aJd4hqK2';
+  var SRV_CHECK_MS = 6 * 3600000;                  // look at the server's list at most every 6 hours
+  var SRV_PARTS = ['levels', 'interviews', 'announcement', 'academic', 'conversation', 'daily', 'completes', 'responses', 'builds', 'emails', 'discussions', 'phrases'];
+  var SRV_QUIZ = { announcement: 1, academic: 1, conversation: 1, daily: 1 };
+  var SRV_AI = { emails: 1, discussions: 1, phrases: 1 };   // scored by AI: still with the sheet (step 5)
+  var SRV_NAMES = { levels: 'Listen & Repeat の文', interviews: 'インタビュー', announcement: 'アナウンス', academic: 'アカデミック', conversation: '会話',
+    daily: 'Daily Life', completes: 'Complete the Words', responses: 'Response', builds: 'Build a Sentence', emails: 'メール', discussions: 'ディスカッション', phrases: 'Email Phrases' };
+  var SRV_KEEP = {
+    interviews: ['id', 'accent', 'topic', 'intro', 'questions', 'note'],
+    quiz: ['id', 'accent', 'mode', 'title', 'text', 'translation', 'questions', 'note', 'turns', 'voices'],
+    question: ['n', 'q', 'options', 'answer', 'explanation'],
+    completes: ['id', 'accent', 'level', 'title', 'text', 'translation'],
+    responses: ['id', 'accent', 'text', 'translation', 'options', 'answer', 'explanation'],
+    builds: ['id', 'accent', 'prompt', 'chunks', 'end', 'tiles', 'distractors', 'alts', 'sentence', 'translation', 'explanation'],
+    emails: ['id', 'accent', 'title', 'scenario', 'to', 'subject', 'points', 'translation'],
+    discussions: ['id', 'accent', 'course', 'professor', 'question', 'posts', 'translation'],
+    phrases: ['id', 'to', 'register', 'intent', 'scene', 'type']
+  };
+  var srv = { data: null, state: 'none', busy: false, freshAt: 0, triedAt: 0, pub: { state: '', at: 0, n: 0, drop: [], err: '', busy: false }, pubTimer: null };
+  (function () {
+    var d = store.get('srvContent', null);
+    if (d && typeof d === 'object' && d.levels && typeof d.levels === 'object' && d.parts) { srv.data = d; srv.state = 'ok'; }
+  })();
+
+  // the server's problems are used only without a sheet, on a page served over http(s) with Firebase set up
+  function srvCan() { return !!FIREBASE_CONFIG && /^https?:$/.test(location.protocol); }
+  function srvOn() { return !settings.sheetUrl && !!srv.data && srvCan(); }
+  // the problems in use: the sheet's, the server's, or none
+  function src() {
+    if (settings.sheetUrl) return (sheetCache && sheetCache.url === settings.sheetUrl) ? sheetCache : null;
+    return srvOn() ? srv.data : null;
+  }
+  // why a task cannot start without a sheet ('' = it can)
+  function srvGate(count) {
+    if (!srvOn()) return srv.state === 'loading' ? 'loading' : srv.state === 'err' && srvCan() ? 'srvErr' : 'noSheet';
+    return count ? '' : 'srvNone';
+  }
+  function srvGateInfo(why) {
+    if (why === 'srvErr') return { title: '問題を読み込めなかった', body: ['インターネット接続を確認して、「読み込み直す」を押してね。'] };
+    return { title: 'この問題は、まだないよ', body: ['問題が入るまで、ほかの練習をしててね。'] };
+  }
+  function srvEmpty() {
+    return { src: 'server', version: 3, quiz: true, complete: true, tasks: true, wordbook: false, stats: false, forms: false, cards: false,
+      levels: {}, interviews: [], quizzes: { announcement: [], academic: [], conversation: [], daily: [] }, completes: [], responses: [], builds: [],
+      emails: [], discussions: [], phrases: [], parts: {}, at: 0, checkedAt: 0 };
+  }
+
+  // ---------- only the problems ----------
+  function srvPick(list, keys) {
+    return (Array.isArray(list) ? list : []).filter(function (x) { return x && typeof x === 'object' && !Array.isArray(x); }).map(function (x) {
+      var o = {};
+      keys.forEach(function (k) { if (x[k] !== undefined && x[k] !== null) o[k] = x[k]; });
+      return o;
+    });
+  }
+  function srvPartsOf(c) {
+    var lv = {}, q = c.quizzes || {};
+    Object.keys(c.levels || {}).forEach(function (k) {
+      if (!/^\d{1,2}$/.test(k) || !Array.isArray(c.levels[k])) return;
+      lv[k] = c.levels[k].filter(Array.isArray).map(function (r) {
+        return [0, 1, 2].map(function (i) { return r[i] == null ? '' : String(r[i]); });
+      });
+    });
+    var quiz = function (list) {
+      return srvPick(list, SRV_KEEP.quiz).map(function (s) { s.questions = srvPick(s.questions, SRV_KEEP.question); return s; });
+    };
+    return {
+      levels: lv, interviews: srvPick(c.interviews, SRV_KEEP.interviews),
+      announcement: quiz(q.announcement), academic: quiz(q.academic), conversation: quiz(q.conversation), daily: quiz(q.daily),
+      completes: srvPick(c.completes, SRV_KEEP.completes), responses: srvPick(c.responses, SRV_KEEP.responses), builds: srvPick(c.builds, SRV_KEEP.builds),
+      emails: srvPick(c.emails, SRV_KEEP.emails), discussions: srvPick(c.discussions, SRV_KEEP.discussions), phrases: srvPick(c.phrases, SRV_KEEP.phrases)
+    };
+  }
+  function srvCount(name, v) {
+    if (name !== 'levels') return Array.isArray(v) ? v.length : 0;
+    return Object.keys(v || {}).reduce(function (a, k) { return a + v[k].length; }, 0);
+  }
+  function srvPut(d, name, v) {
+    if (SRV_QUIZ[name]) d.quizzes[name] = Array.isArray(v) ? v : [];
+    else if (name === 'levels') d.levels = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    else d[name] = Array.isArray(v) ? v : [];
+  }
+  // a short fingerprint of a part (cyrb53 and the length): a changed part has a new one
+  function srvHash(s) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + '.' + s.length.toString(36);
+  }
+
+  // ---------- gzip + base64 (the browser's own CompressionStream) ----------
+  function srvZip(text) {
+    if (typeof CompressionStream !== 'function') return Promise.resolve(null);
+    return new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function (buf) {
+      var u = new Uint8Array(buf), s = '';
+      for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+      return btoa(s);
+    }).catch(function () { return null; });
+  }
+  function srvUnzip(b64) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('NO_GZIP'));
+    var s = atob(b64), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  // pieces small enough for one document (about 1 MB): base64 is 1 byte a letter, JSON up to 3 bytes a letter
+  function srvSlices(s, size) {
+    var out = [], i = 0;
+    while (i < s.length) {
+      var j = Math.min(s.length, i + size);
+      if (j < s.length) { var c = s.charCodeAt(j - 1); if (c >= 0xD800 && c <= 0xDBFF) j--; }   // keep a surrogate pair together
+      out.push(s.slice(i, j));
+      i = j;
+    }
+    return out.length ? out : [''];
+  }
+
+  // ---------- reading (anyone, without logging in): Firestore's REST API ----------
+  function srvVal(v) {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('booleanValue' in v) return !!v.booleanValue;
+    if ('timestampValue' in v) return Date.parse(v.timestampValue) || 0;
+    if ('mapValue' in v) {
+      var o = {}, f = v.mapValue.fields || {};
+      Object.keys(f).forEach(function (k) { o[k] = srvVal(f[k]); });
+      return o;
+    }
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(srvVal);
+    return null;
+  }
+  function srvGet(id) {
+    var url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(FIREBASE_CONFIG.projectId) + '/databases/(default)/documents/content/'
+      + id + '?key=' + encodeURIComponent(FIREBASE_CONFIG.apiKey || '');
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404 || r.status === 403) return null;   // not there (or the rules do not let it be read yet)
+      if (!r.ok) throw new Error('HTTP' + r.status);
+      return r.json().then(function (j) { return srvVal({ mapValue: { fields: (j && j.fields) || {} } }); });
+    });
+  }
+  function srvGetPart(name, m) {
+    var ids = [name];
+    for (var k = 1; k < (m.n || 1); k++) ids.push(name + '-' + k);
+    return Promise.all(ids.map(srvGet)).then(function (docs) {
+      if (docs.some(function (x) { return !x || x.h !== m.h; })) throw new Error('PART_CHANGED');   // the server was changing it just now
+      var zipped = typeof docs[0].z === 'string';
+      var text = docs.map(function (x) { return (zipped ? x.z : x.j) || ''; }).join('');
+      return (zipped ? srvUnzip(text) : Promise.resolve(text)).then(JSON.parse);
+    });
+  }
+  function srvRedraw() { if (typeof renderAll === 'function') renderAll(); }
+  // checks the server (at most every 6 hours unless forced) and takes only the parts that changed
+  function srvLoad(force) {
+    if (!srvCan() || settings.sheetUrl || srv.busy) return Promise.resolve(false);
+    var d = srv.data;
+    if (!force && d && Date.now() - (d.checkedAt || 0) < SRV_CHECK_MS) return Promise.resolve(false);
+    if (!force && !d && Date.now() - srv.triedAt < 600000) return Promise.resolve(false);   // nothing yet: once in 10 minutes
+    srv.triedAt = Date.now();
+    srv.busy = true;
+    if (!d) { srv.state = 'loading'; srvRedraw(); }
+    var before = srv.state;   // what the screen shows now
+    return srvGet('meta').then(function (meta) {
+      if (!meta || !meta.parts || typeof meta.parts !== 'object') {   // nothing on the server (yet)
+        if (d) { d.checkedAt = Date.now(); store.set('srvContent', d); }
+        srv.state = d ? 'ok' : 'none';
+        return false;
+      }
+      var old = (d && d.parts) || {};
+      var need = SRV_PARTS.filter(function (p) { return meta.parts[p] && meta.parts[p].h && old[p] !== meta.parts[p].h; });
+      return Promise.all(need.map(function (p) { return srvGetPart(p, meta.parts[p]); })).then(function (got) {
+        var next = d ? JSON.parse(JSON.stringify(d)) : srvEmpty();
+        need.forEach(function (p, i) { srvPut(next, p, got[i]); });
+        next.parts = {};
+        SRV_PARTS.forEach(function (p) {
+          if (meta.parts[p] && meta.parts[p].h) next.parts[p] = meta.parts[p].h;
+          else srvPut(next, p, null);   // the server no longer has it
+        });
+        var gone = Object.keys(old).some(function (p) { return !next.parts[p]; });
+        next.at = Number(meta.at) || 0;
+        next.checkedAt = Date.now();
+        srv.data = next;
+        srv.state = 'ok';
+        store.set('srvContent', next);
+        return need.length > 0 || gone;
+      });
+    }).catch(function () {
+      srv.state = d ? 'ok' : 'err';
+      return false;
+    }).then(function (changed) {
+      srv.busy = false;
+      if (changed) {
+        decks = {};
+        if (srvOn() && itemsFor(settings.level).length === 0) {
+          var first = allLevels().filter(function (n) { return itemsFor(n).length; })[0];
+          if (first) settings.level = first;
+        }
+      }
+      if (changed || srv.state !== before) srvRedraw();
+      return changed;
+    });
+  }
+
+  // ---------- writing (the administrator's app only; firestore.rules lets no one else write) ----------
+  function srvIsAdmin() { return typeof acctReady === 'function' && acctReady() && !!acct.user && acct.user.uid === ADMIN_UID; }
+  // after the sheet was read in this visit, or after logging in: a moment later, quietly
+  function srvPublishSoon() {
+    if (!srvIsAdmin()) return;
+    clearTimeout(srv.pubTimer);
+    srv.pubTimer = setTimeout(function () { srvPublish(false); }, 1200);
+  }
+  // the button 「今すぐ上げる」: reads the sheet again, then uploads even when many problems went away
+  function srvPublishNow() {
+    if (!srvIsAdmin() || srv.pub.busy) return;
+    if (!settings.sheetUrl) { srv.pub.state = 'noSheet'; acctRender(); return; }
+    srv.pub.busy = true; srv.pub.state = 'busy'; acctRender();
+    connectSheet(settings.sheetUrl, true).then(function (ok) {
+      clearTimeout(srv.pubTimer);
+      srv.pub.busy = false;
+      if (!ok) { srv.pub.state = 'sheetErr'; acctRender(); return; }
+      srvPublish(true);
+    });
+  }
+  function srvPublish(force) {
+    if (!srvIsAdmin() || srv.pub.busy) return Promise.resolve(false);
+    var c = sheetCache;
+    if (!settings.sheetUrl || !c || c.url !== settings.sheetUrl || !c.levels || c.fetchedAt !== srv.freshAt) {
+      if (force) { srv.pub.state = settings.sheetUrl ? 'sheetErr' : 'noSheet'; acctRender(); }
+      return Promise.resolve(false);
+    }
+    var parts = srvPartsOf(c);
+    var plan = SRV_PARTS.map(function (p) { var text = JSON.stringify(parts[p]); return { p: p, text: text, h: srvHash(text), c: srvCount(p, parts[p]) }; });
+    srv.pub.busy = true; srv.pub.state = 'busy'; acctRender();
+    return acctLoad().then(function (fb) {
+      var F = fb.F, db = fb.db;
+      return F.getDoc(F.doc(db, 'content', 'meta')).then(function (snap) {
+        var meta = snap.exists() ? snap.data() : null;
+        var old = (meta && meta.parts) || {};
+        var changed = plan.filter(function (x) { return !old[x.p] || old[x.p].h !== x.h; });
+        if (!changed.length) return { up: 0 };
+        // the automatic upload does not take many problems away at once (a sheet emptied by mistake)
+        var drop = plan.filter(function (x) { var o = old[x.p]; return o && o.c >= 10 && x.c < o.c / 2; });
+        if (drop.length && !force) return { up: 0, drop: drop.map(function (x) { return x.p; }) };
+        return Promise.all(changed.map(function (x) { return srvZip(x.text).then(function (z) { x.z = z; }); })).then(function () {
+          var batch = F.writeBatch(db), list = {};
+          plan.forEach(function (x) { if (old[x.p] && old[x.p].h === x.h) list[x.p] = { h: x.h, n: old[x.p].n || 1, c: x.c }; });
+          changed.forEach(function (x) {
+            var field = x.z ? 'z' : 'j';
+            var pieces = srvSlices(x.z || x.text, x.z ? 900000 : 300000);
+            pieces.forEach(function (piece, k) {
+              var body = { v: 1, h: x.h, k: k };
+              body[field] = piece;
+              batch.set(F.doc(db, 'content', k ? x.p + '-' + k : x.p), body);
+            });
+            for (var k = pieces.length; k < ((old[x.p] && old[x.p].n) || 1); k++) batch.delete(F.doc(db, 'content', x.p + '-' + k));
+            list[x.p] = { h: x.h, n: pieces.length, c: x.c };
+          });
+          batch.set(F.doc(db, 'content', 'meta'), { v: 1, parts: list, at: F.serverTimestamp() });
+          return batch.commit().then(function () { return { up: changed.length }; });
+        });
+      });
+    }).then(function (r) {
+      srv.pub.at = Date.now();
+      srv.pub.n = r.up;
+      srv.pub.drop = r.drop || [];
+      srv.pub.state = r.drop ? 'drop' : r.up ? 'done' : 'same';
+      return r.up > 0;
+    }, function (e) {
+      srv.pub.state = 'err';
+      srv.pub.err = acctErr(e);
+      return false;
+    }).then(function (up) {
+      srv.pub.busy = false;
+      acctRender();
+      return up;
+    });
+  }
+  function srvClock(t) { var d = new Date(t); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function srvPubText() {
+    var p = srv.pub;
+    switch (p.state) {
+      case 'busy': return 'サーバーに問題を上げてる…';
+      case 'same': return 'サーバーの問題は、シートと同じだよ（' + srvClock(p.at) + ' に確かめた）。';
+      case 'done': return 'シートの問題をサーバーに上げたよ（変わった ' + p.n + ' 種類・' + srvClock(p.at) + '）。';
+      case 'drop': return '問題の数が大きく減っている（' + p.drop.map(function (x) { return SRV_NAMES[x]; }).join('・') + '）ので、自動では上げなかったよ。シートを確かめて、よければ「今すぐ上げる」を押してね。';
+      case 'noSheet': return 'スプレッドシートにつながっていないので、上げられないよ。';
+      case 'sheetErr': return 'シートを読み込めなかったので、上げられなかったよ。';
+      case 'err': return 'サーバーに上げられなかった（' + p.err + '）。';
+    }
+    return 'シートを読み込むたびに、変わった問題だけを自動でサーバーに上げるよ（回答や記録は上げない）。';
+  }
+  // in the account box, only for the administrator
+  function srvAdminBox(box) {
+    if (!srvIsAdmin()) return;
+    var w = mk('div', 'acct-admin');
+    w.appendChild(mk('b', null, '問題の公開（管理者だけに見えるよ）'));
+    var line = mk('p', 'hint' + (srv.pub.state === 'err' || srv.pub.state === 'drop' || srv.pub.state === 'sheetErr' ? ' acct-err' : ''), srvPubText());
+    line.id = 'srvPubLine';
+    w.appendChild(line);
+    var row = mk('div', 'row acct-row');
+    row.appendChild(acctBtn(srv.pub.busy ? '上げてる…' : '今すぐ上げる', '', srvPublishNow, 'srvPubNow'));
+    w.appendChild(row);
+    box.appendChild(w);
+  }
+  function srvBoot() {
+    window.addEventListener('online', function () { if (srv.state === 'err') srvLoad(true); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') srvLoad(false); });
+    srvLoad(false);
   }
 
   // =====================================================================
@@ -12315,7 +12670,12 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function renderSheetChip() {
     var chip = D.sheetChip;
     chip.classList.remove('ok', 'err', 'busy');
-    if (!settings.sheetUrl) { D.sheetChipText.textContent = 'サンプル文'; return; }
+    if (!settings.sheetUrl) {   // v10.3: the app's problems on the server
+      if (srvOn()) { chip.classList.add('ok'); D.sheetChipText.textContent = 'アプリの問題'; }
+      else if (srv.state === 'loading') { chip.classList.add('busy'); D.sheetChipText.textContent = '問題を読み込み中'; }
+      else D.sheetChipText.textContent = 'サンプル文';
+      return;
+    }
     if (sheetState === 'loading') { chip.classList.add('busy'); D.sheetChipText.textContent = 'シートを読み込み中'; return; }
     if (sheetState === 'err') { chip.classList.add('err'); D.sheetChipText.textContent = 'シート：接続エラー'; return; }
     if (sheetState === 'offline') { chip.classList.add('err'); D.sheetChipText.textContent = 'シート（前回の文）'; return; }
@@ -13001,6 +13361,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     renderAll();
     docBoot();    // v10.1: #terms / #privacy / #contact
     acctBoot();   // v10.1: the account (Firebase is loaded only if this device was logged in)
+    srvBoot();    // v10.3: without a sheet, the app's problems on the server
   }
 
   boot();

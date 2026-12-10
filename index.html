@@ -1831,7 +1831,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v10.1　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#contact">問い合わせ</a></span></footer>
+  <footer>En Skill Enhancer v10.2　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#contact">問い合わせ</a></span></footer>
 </div>
 </div>
 
@@ -2078,8 +2078,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     </div>
     <div class="dlg-body doc-body">
 
-      <article class="legal" data-doc="terms" data-title="利用規約" data-version="2026-12-10" hidden>
-        <p class="doc-date">2026年12月10日 制定</p>
+      <article class="legal" data-doc="terms" data-title="利用規約" data-version="2026-12-10-2" hidden>
+        <p class="doc-date">2026年12月10日 制定（同日 改定：ログインしている人の練習の記録と設定を、アカウントに保存するようにしました）</p>
         <p>この規約は、En Skill Enhancer（以下「本アプリ」）を使うときの約束です。本アプリを使う人（以下「利用者」）は、この規約に同意したうえで使ってください。</p>
         <h3>1. 本アプリについて</h3>
         <p>本アプリは、TOEFL iBT の練習のための無料のウェブアプリです。運営者は TC（最終管理者）で、デザインは神が担当しています。</p>
@@ -2092,6 +2092,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <h3>3. アカウント</h3>
         <ul>
           <li>Google アカウントでログインできます。ログインしなくても、これまでどおり練習はできます。</li>
+          <li>ログインすると、一部の練習の記録と設定をアカウントに保存します（くわしくはプライバシーポリシーをご覧ください）。</li>
           <li>自分の Google アカウントだけを使い、ほかの人のアカウントを使わないでください。</li>
           <li>アカウントはいつでも削除できます（設定の「アカウント」）。</li>
         </ul>
@@ -2117,8 +2118,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <p>この規約についての問い合わせは、「問い合わせ」のメールアドレスへお願いします。この規約は日本の法律に従って解釈します。</p>
       </article>
 
-      <article class="legal" data-doc="privacy" data-title="プライバシーポリシー" data-version="2026-12-10" hidden>
-        <p class="doc-date">2026年12月10日 制定</p>
+      <article class="legal" data-doc="privacy" data-title="プライバシーポリシー" data-version="2026-12-10-2" hidden>
+        <p class="doc-date">2026年12月10日 制定（同日 改定：ログインしている人の練習の記録と設定を、アカウントに保存するようにしました）</p>
         <p>En Skill Enhancer（以下「本アプリ」）が、利用者の情報をどのように集め、使い、守るかをお知らせします。</p>
         <h3>1. 運営者と連絡先</h3>
         <p>運営者：TC（最終管理者）<br>連絡先：<a href="mailto:ja9602ts@gmail.com">ja9602ts@gmail.com</a></p>
@@ -2126,23 +2127,25 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <ul>
           <li><b>Google でログインしたとき</b>：Google アカウントのメールアドレス、名前、プロフィール写真のアドレス、アカウントごとの番号（Google から Firebase Authentication に渡されるもの）。</li>
           <li><b>アカウントを作るとき</b>：生まれた年と月、規約とこのポリシーに同意した日、13歳未満の人は保護者が同意したという記録。</li>
-          <li><b>この端末の中に保存するもの</b>：練習の記録と設定は、利用者のブラウザの中に保存します。ログインしていてもいなくても、これは運営者には送られません。</li>
+          <li><b>ログインしているときの練習の記録と設定</b>：Listen &amp; Repeat・Complete the Words・選ぶ問題（Choose a Response・Conversation・Announcement・Academic・Daily Life）・Build a Sentence の答えと結果（いつ・どの問題か・選んだ答えや聞き取られた文・正解かどうか）、ホームに出す数、練習の設定。アカウント（Cloud Firestore）に保存して、ほかの端末でも使えるようにします。</li>
+          <li><b>この端末の中に保存するもの</b>：練習の記録と設定は、利用者のブラウザの中にも保存します。ログインしていないときは、ここにだけ保存し、運営者には送られません。</li>
           <li><b>スプレッドシートにつないだとき</b>：設定でつないだ Google スプレッドシートに、練習の記録と答えを送ります。</li>
           <li><b>音声</b>：本アプリは声を録音・保存しません。音声認識はブラウザの機能を使います（Google Chrome では Google のサーバーで処理されます）。</li>
         </ul>
-        <p>練習の記録をサーバーに保存する機能や AI の機能を足すときは、このポリシーを更新してお知らせします。</p>
+        <p>単語帳や、AI が採点する練習の記録をアカウントに保存する機能、AI の機能を足すときは、このポリシーを更新してお知らせします。</p>
         <h3>3. 使う目的</h3>
         <ul>
           <li>ログインと、本人であることの確認</li>
           <li>年齢に合わせて機能を分けるため（13歳未満の保護者の同意、AI の機能は18歳以上）</li>
           <li>練習の記録を保存して、あとで見られるようにするため</li>
+          <li>ほかの端末でも、同じ記録と設定を使えるようにするため</li>
           <li>問い合わせへの返事、不正な使い方を防ぐため</li>
         </ul>
         <h3>4. ほかの人に渡すこと</h3>
         <p>法令にもとづく場合などを除き、本人の同意なしに、集めた情報をほかの人や会社に渡しません。</p>
         <h3>5. 使っている外部のサービス</h3>
         <ul>
-          <li><b>Firebase（Google LLC、アメリカ）</b>：ログイン（Authentication）と、アカウントの情報の保存（Cloud Firestore。保存する場所は東京）。</li>
+          <li><b>Firebase（Google LLC、アメリカ）</b>：ログイン（Authentication）と、アカウントの情報・練習の記録・設定の保存（Cloud Firestore。保存する場所は東京）。</li>
           <li><b>ページの公開（GitHub Pages：GitHub, Inc.、アメリカ。これから Cloudflare Pages：Cloudflare, Inc.、アメリカ に移ります）</b>：ページを開くとき、IP アドレスなどが記録されることがあります。</li>
           <li><b>Google Fonts（Google LLC）</b>：文字の形を読み込むとき、IP アドレスなどが Google に送られます。</li>
         </ul>
@@ -2150,11 +2153,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <h3>6. 情報を守るために</h3>
         <ul>
           <li>通信はすべて暗号化（HTTPS）します。</li>
-          <li>サーバーのアカウントの情報は、本人だけが読み書きできるように制限しています。</li>
+          <li>サーバーにあるアカウントの情報と記録は、本人だけが読み書きできるように制限しています。</li>
           <li>運営者がサーバーの情報を見るのは、問い合わせへの返事や不正への対応など、必要なときだけです。</li>
         </ul>
         <h3>7. 保存する期間と削除</h3>
-        <p>アカウントの情報は、アカウントを削除するまで保存します。アカウントを削除すると、サーバーにあるアカウントの情報（生まれた年月・同意の記録）と、ログインのアカウントを消します。この端末の中の記録は、削除のときに「この端末の記録と設定も消す」を選ぶと消えます。スプレッドシートの記録は、利用者が自分で消せます。</p>
+        <p>アカウントの情報と練習の記録は、アカウントを削除するまで保存します（ホームに出す日ごとの数は、最近の120日分です）。アカウントを削除すると、サーバーにあるアカウントの情報（生まれた年月・同意の記録）、練習の記録、設定と、ログインのアカウントを消します。この端末の中の記録は、削除のときに「この端末の記録と設定も消す」を選ぶと消えます。スプレッドシートの記録は、利用者が自分で消せます。</p>
         <h3>8. 13歳未満の人</h3>
         <p>13歳未満の人がアカウントを作るときは、保護者の同意が必要です。保護者は、子どもの情報の確認や削除を、下の連絡先から求めることができます。</p>
         <h3>9. 情報の確認・訂正・削除などの求め</h3>
@@ -2297,7 +2300,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   settings.menuMini = settings.menuMini === true;
   if (['interview', 'email', 'discuss'].indexOf(settings.homeChart) < 0) settings.homeChart = 'interview';
   if (!settings.homeOpen || typeof settings.homeOpen !== 'object' || Array.isArray(settings.homeOpen)) settings.homeOpen = {};
-  function saveSettings() { store.set('settings', settings); }
+  function saveSettings() { store.set('settings', settings); if (typeof acctSettingsChanged === 'function') acctSettingsChanged(); }
   // v7.7: 「表示する大きさ」 — the whole page is zoomed (CSS zoom). Positions read from the screen (getBoundingClientRect,
   // clientX) are in zoomed pixels, while positions written to CSS are not: divide by uiZoom() when writing them.
   function applyUiScale() {
@@ -3426,6 +3429,10 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // A missed answer is kept for a moment before it is sent, so "正しく言えた（認識ミス）" can still mark it.
   // It goes out when the next sentence starts, when the page is hidden, or after HOLD_MS.
   function queueRecord(g, heard, hinted) {
+    // v10.2: the account (when logged in), also without a sheet
+    acctRecord('repeat', 1, 1, g.perfect ? 1 : 0, [current.id || ''], [{ sid: current.id || '', lv: current.level || 0, ac: current.accent || '',
+      target: current.en || '', heard: heard || '', c: g.correct || 0, tot: g.total || 0, p: !!g.perfect,
+      miss: (g.missed || []).slice(0, 30).map(String), mode: (settings.mode === 'test' ? '本番' : '練習') + (hinted ? '・単語ヒント' : '') }]);
     if (!settings.sheetUrl || !settings.saveToSheet) { saveStatus = ''; return null; }
     var rec = {
       id: uid(), sentenceId: current.id || '', accent: current.accent || '', time: new Date().toISOString(),
@@ -4505,6 +4512,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var prev = qzDone[set.id];
     qzDone[set.id] = { right: right, total: recs.length, best: Math.max(right, prev ? prev.best || 0 : 0), time: now };
     store.set('qzDone', qzDone);
+    acctRecord(acctQuizTask(qz.kind, set.mode), 1, recs.length, right, [set.id], recs.map(function (r) {   // v10.2: the account
+      return { set: r.setId || '', n: r.n || 0, ch: r.chosen || '', ans: r.answer || '', ok: !!r.correct, sec: r.seconds || 0 };
+    }));
     qz.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - qz.startedAt) / 1000) };
     qzPending = qzPending.concat(recs).slice(-500);
     store.set('qzPending', qzPending);
@@ -7841,6 +7851,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var prev = cwDone[set.id];
     cwDone[set.id] = { right: right, total: answers.length, best: Math.max(right, prev ? prev.best || 0 : 0), time: now };
     store.set('cwDone', cwDone);
+    acctRecord('complete', 1, answers.length, right, [set.id], [{ set: set.id || '', lv: set.level || '', right: right, total: answers.length, sec: secs,   // v10.2
+      a: answers.map(function (a) { return { n: a.n, w: a.word || '', ty: a.typed || '', ok: !!a.ok }; }) }]);
     cwPending = cwPending.concat([{
       id: cw.attempt, time: now, setId: set.id, level: set.level, title: set.title, right: right, total: answers.length, seconds: secs,
       answers: answers.map(function (a) { return { n: a.n, keep: a.keep, word: a.word, typed: a.typed, ok: a.ok }; })
@@ -8460,6 +8472,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         correct: ok, seconds: Math.round((rs.secs[i] || 0) * 10) / 10 };
     });
     store.set('rsDone', rsDone);
+    acctRecord('response', 1, recs.length, right, recs.map(function (r) { return r.setId; }), recs.map(function (r) {   // v10.2: the account
+      return { set: r.setId || '', ch: r.chosen || '', ans: r.answer || '', ok: !!r.correct, sec: r.seconds || 0 };
+    }));
     rs.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - rs.startedAt) / 1000) };
     qzPending = qzPending.concat(recs).slice(-500);
     store.set('qzPending', qzPending);
@@ -8873,6 +8888,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         yours: a.yours || (a.timeUp ? '（時間切れ）' : ''), correct: a.ok, seconds: Math.round(a.seconds * 10) / 10 };
     });
     store.set('bsDone', bsDone);
+    acctRecord('build', 1, recs.length, right, recs.map(function (r) { return r.setId; }), recs.map(function (r) {   // v10.2: the account
+      return { set: r.setId || '', yours: r.yours || '', ok: !!r.correct, sec: r.seconds || 0 };
+    }));
     bs.result = { right: right, total: recs.length, seconds: Math.round((Date.now() - bs.startedAt) / 1000), timedOut: bs.timedOut };
     bsPending = bsPending.concat(recs).slice(-300);
     store.set('bsPending', bsPending);
@@ -10554,19 +10572,27 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function homeServer() { return !!(sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.stats); }
   function homeOffline() { return !!settings.sheetUrl && (sheetState === 'offline' || sheetState === 'err'); }
   function homeOld() { return !!(settings.sheetUrl && !homeOffline() && sheetCache && sheetCache.url === settings.sheetUrl && !sheetCache.stats); }
+  // v10.2: the numbers come from the sheet and/or the account (acctMergeStats: the account's for the tasks it keeps,
+  // when there is no sheet or after the sheet's numbers were copied to it)
   function homeLoad(force) {
-    if (!settings.sheetUrl) return;
-    if (home.url !== settings.sheetUrl) { home.data = null; home.at = 0; home.err = false; home.url = settings.sheetUrl; }
-    if (!homeServer() || home.loading) return;
+    var acctOn = typeof acctReady === 'function' && acctReady();
+    if (!settings.sheetUrl && !acctOn) return;
+    var key = (settings.sheetUrl || '') + '|' + (acctOn ? acct.user.uid : '');
+    if (home.url !== key) { home.data = null; home.at = 0; home.err = false; home.url = key; }
+    var sheetOk = !!settings.sheetUrl && homeServer();
+    if ((!sheetOk && !acctOn) || home.loading) return;
     if (!force && home.data && Date.now() - home.at < 20000) return;
     home.loading = true;
-    var url = settings.sheetUrl;
-    ivGet('action=stats').then(function (d) {
-      if (url !== settings.sheetUrl) return;
-      if (!d.tasks || !d.days) throw new Error('old');
+    Promise.all([
+      sheetOk ? ivGet('action=stats').then(function (d) { if (!d.tasks || !d.days) throw new Error('old'); return d; }) : null,
+      acctOn ? acctReadSum(force).catch(function () { return null; }) : null
+    ]).then(function (r) {
+      if (key !== home.url) return;
+      var d = acctMergeStats(r[0], r[1]) || (acctOn && !settings.sheetUrl ? acctMergeStats(null, acctEmptySum()) : null);
+      if (!d) throw new Error('none');
       home.data = d; home.at = Date.now(); home.err = false;
     }).catch(function () {
-      if (url === settings.sheetUrl) home.err = true;
+      if (key === home.url) home.err = true;
     }).then(function () {
       home.loading = false;
       if (homeIsView()) homeRenderCurrent();
@@ -11511,7 +11537,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // =====================================================================
   var FIREBASE_CONFIG = {"apiKey": "AIzaSyCSE4ZQw3DJ5EGCWFLumJKNWPkiBsUDRoE", "authDomain": "en-skill-enhancer.firebaseapp.com", "projectId": "en-skill-enhancer", "storageBucket": "en-skill-enhancer.firebasestorage.app", "messagingSenderId": "1070389982044", "appId": "1:1070389982044:web:9c5f565dccb4d234400799"};   // build.py puts firebase_config.json here (null: not set up yet)
   var FB_URL = 'https://www.gstatic.com/firebasejs/13.1.0/';
-  var LEGAL_VERSION = '2026-12-10';   // the date of the terms and the privacy policy (legal_docs.html): a new date asks everyone to agree again
+  var LEGAL_VERSION = '2026-12-10-2';   // v10.2: the records go to the account too (the privacy policy changed)   // the date of the terms and the privacy policy (legal_docs.html): a new date asks everyone to agree again
   var AGE_PARENT = 13, AGE_AI = 18;
   var acct = {
     state: FIREBASE_CONFIG ? 'idle' : 'off',   // off / idle (SDK not loaded) / loading / out / need / parent / in / error
@@ -11552,6 +11578,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (acct.state !== 'error') acct.state = 'out';
       store.set('acctOn', false);
       acctRender();
+      acctOnOut();
       return;
     }
     store.set('acctOn', true);
@@ -11571,7 +11598,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   }
   function acctAfterProfile() {
     var p = acct.prof;
-    if (p && p.terms === LEGAL_VERSION && /^\d{4}-\d{2}$/.test(String(p.birth || ''))) acct.state = 'in';
+    if (p && p.terms === LEGAL_VERSION && /^\d{4}-\d{2}$/.test(String(p.birth || ''))) { acct.state = 'in'; acctRender(); acctOnIn(); return; }
     else {
       acct.state = 'need';
       var b = p && /^(\d{4})-(\d{2})$/.exec(String(p.birth || ''));
@@ -11639,6 +11666,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       acct.note = '登録したよ。';
       acct.state = 'in';
       acctRender();
+      acctOnIn();
     }).catch(function (e) {
       acct.busy = ''; acct.err = acctErr(e);
       acctRender();
@@ -11667,6 +11695,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var fb;
     acctLoad().then(function (f) {
       fb = f;
+      return acctDeleteData(fb, u.uid);   // v10.2: the records and the settings first
+    }).then(function () {
       return fb.F.deleteDoc(fb.F.doc(fb.db, 'users', u.uid));
     }).then(function () {
       return fb.A.deleteUser(u).catch(function (e) {
@@ -11777,7 +11807,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       box.appendChild(mk('p', null, 'ログインの機能は準備中だよ（運営者が Firebase の設定をすると使えるようになるよ）。ログインしなくても、練習はこれまでどおりできるよ。'));
       box.appendChild(acctLinks());
     } else if (st === 'idle' || st === 'out') {
-      box.appendChild(mk('p', null, 'Google アカウントでログインできるよ。ログインしなくても、練習はこれまでどおりできるよ（記録をサーバーに保存する機能は、これから足すよ）。'));
+      box.appendChild(mk('p', null, 'Google アカウントでログインすると、練習の記録（Listen & Repeat・Complete the Words・選ぶ問題・Build a Sentence）と設定をアカウントに保存して、ほかの端末でも使えるよ。ログインしなくても、練習はこれまでどおりできるよ。'));
       var row = mk('div', 'row acct-row');
       row.appendChild(acctBtn(acct.busy === 'signin' ? 'ログインしてる…' : 'Google でログイン', 'primary', acctSignIn, 'acctSignIn'));
       box.appendChild(row);
@@ -11836,6 +11866,10 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       row3.appendChild(acctBtn(acct.busy === 'signout' ? 'ログアウトしてる…' : 'ログアウト', '', acctSignOut, 'acctSignOut'));
       if (!acct.del) row3.appendChild(acctBtn('アカウントを削除…', 'danger', function () { acct.del = { wipe: false }; acct.note = ''; acctRender(); }, 'acctDeleteOpen'));
       box.appendChild(row3);
+      var waiting = acctOutbox.filter(function (x) { return x.uid === (acct.user && acct.user.uid); }).length;
+      box.appendChild(mk('p', 'hint acct-sync', waiting ? 'アカウントに送っていない記録が ' + waiting + '回分あるよ（つながったら送るよ）。'
+        : '練習の記録（Listen & Repeat・Complete the Words・選ぶ問題・Build a Sentence）と設定は、このアカウントにも保存してるよ。'));
+      acctMoveBox(box);
       box.appendChild(acctLinks());
     } else if (st === 'error') {
       var again2 = mk('div', 'row acct-row');
@@ -11849,7 +11883,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     if (acct.del && acct.user) {
       var dz = mk('div', 'acct-delete');
       dz.appendChild(mk('b', null, 'アカウントを削除する'));
-      dz.appendChild(mk('p', null, 'サーバーにある登録の情報（生まれた年月・同意の記録）と、ログインのアカウントを消すよ。元には戻せないよ。'));
+      dz.appendChild(mk('p', null, 'サーバーにある登録の情報（生まれた年月・同意の記録）と、アカウントに保存した練習の記録と設定、ログインのアカウントを消すよ。元には戻せないよ。'));
       var lab = mk('label', 'acct-check');
       var cb = mk('input');
       cb.type = 'checkbox';
@@ -11907,8 +11941,311 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   }
   function docIsOpen() { var d = document.getElementById('docDialog'); return !!(d && d.open); }
   function acctBoot() {
+    acctDataBoot();
     acctRender();
     if (FIREBASE_CONFIG && store.get('acctOn', false)) acctLoad().catch(function () { /* shown in the box */ });
+  }
+
+  // =====================================================================
+  //  v10.2 The account's records (moving step 3). For a logged-in user (registered: acct.state 'in'):
+  //  - the results of Listen & Repeat, Complete the Words, the choice tasks (Choose a Response, Conversation,
+  //    Announcement, Academic Talk / Passage, Daily Life) and Build a Sentence (ACCT_TASKS) go to Firestore too:
+  //    users/{uid}/app/summary = the numbers the home shows, in the same shape as Code.gs action=stats
+  //      { v, tasks: { k: { done: [ids], n, q, ok, s: [], last } }, days: { 'YYYY-MM-DD': { k: { n, q, ok, s: [] } } },
+  //        moved: true once the numbers of the sheet were copied, movedAt, applied: [round ids, the last 300], logDays: [...] }
+  //    users/{uid}/logs/{YYYY-MM-DD} = { rows: [each answer] }
+  //    One transaction per sending (read the summary, skip rounds already in it, write it and the day's rows), so a round
+  //    sent twice (the page closed before the answer came) is counted once. Rounds wait on this device (store 'acctOutbox')
+  //    until they are in, a few rounds together (fewer reads and writes).
+  //  - the practice settings follow the account (users/{uid}/app/settings); the ones of this device (ACCT_DEVICE_KEYS) do not.
+  //  The sheet still gets everything as before when one is connected (until step 5: the wordbook and the tasks the AI
+  //  scores stay there). The home uses the account's numbers for ACCT_TASKS when there is no sheet, or after the
+  //  numbers of the sheet were copied once (「前のスプレッドシートの数を写す」, acctMove).
+  // =====================================================================
+  var ACCT_TASKS = ['repeat', 'complete', 'response', 'convo', 'announce', 'academic', 'passage', 'daily', 'build'];
+  var ACCT_DEVICE_KEYS = ['view', 'uiScale', 'theme', 'menuMini', 'voiceUS', 'voiceGB', 'kokoro', 'homeOpen', 'homeChart', 'sheetUrl',
+    'saveToSheet', 'qzAcTab', 'wbTab', 'pbTab', 'cwTab'];
+  var ACCT_DAYS = 120;   // like STATS_DAYS of Code.gs
+  var acctOutbox = store.get('acctOutbox', []);
+  if (!Array.isArray(acctOutbox)) acctOutbox = [];
+  var acctData = { sum: null, sumAt: 0, flushing: false, timer: null, setTimer: null, setJson: '', pulling: false, syncErr: '', moving: false, moveNote: '' };
+
+  function acctReady() { return acct.state === 'in' && !!acct.user; }
+  function acctUidNow() { return acct.user ? acct.user.uid : (store.get('acctOn', false) ? store.get('acctUid', '') : ''); }
+  function acctDayKey(offset) {
+    var d = new Date();
+    if (offset) d.setDate(d.getDate() + offset);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  // one round (or one Listen & Repeat sentence) for the account: k = the task, n rounds, q questions, ok right, ids = problems done
+  function acctRecord(k, n, q, ok, ids, rows) {
+    var u = acctUidNow();
+    if (!u || ACCT_TASKS.indexOf(k) < 0) return;
+    var t = new Date().toISOString();
+    acctOutbox.push({ id: 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), uid: u, k: k, day: acctDayKey(0),
+      n: n, q: q, ok: ok, ids: (ids || []).filter(Boolean).map(String), rows: (rows || []).map(function (r) { return Object.assign({ t: t }, r); }) });
+    acctOutbox = acctOutbox.slice(-400);
+    store.set('acctOutbox', acctOutbox);
+    acctFlushSoon(k === 'repeat' ? 20000 : 1500);   // Listen & Repeat: a few sentences together
+  }
+  function acctQuizTask(kind, mode) {
+    return { announcement: 'announce', conversation: 'convo', daily: 'daily', response: 'response' }[kind] || (kind === 'academic' ? (mode === 'read' ? 'passage' : 'academic') : '');
+  }
+  function acctFlushSoon(ms) {
+    clearTimeout(acctData.timer);
+    acctData.timer = setTimeout(acctFlush, ms);
+  }
+  function acctEmptySum() { return { v: 1, tasks: {}, days: {}, moved: false, movedAt: '', applied: [], logDays: [] }; }
+  function acctApply(sum, x) {
+    var t = sum.tasks[x.k] || (sum.tasks[x.k] = { done: [], n: 0, q: 0, ok: 0, s: [], last: '' });
+    t.n += x.n; t.q += x.q; t.ok += x.ok;
+    x.ids.forEach(function (id) { if (t.done.indexOf(id) < 0) t.done.push(id); });
+    if (x.day > (t.last || '')) t.last = x.day;
+    var dd = sum.days[x.day] || (sum.days[x.day] = {});
+    var dx = dd[x.k] || (dd[x.k] = { n: 0, q: 0, ok: 0, s: [] });
+    dx.n += x.n; dx.q += x.q; dx.ok += x.ok;
+  }
+  function acctTrimDays(sum) {
+    var since = acctDayKey(-(ACCT_DAYS - 1));
+    Object.keys(sum.days || {}).forEach(function (d) { if (d < since) delete sum.days[d]; });
+  }
+  function acctLocalSum(sum) {   // the summary as it is now on the server (the time stamp written as a sentinel)
+    var c = JSON.parse(JSON.stringify(Object.assign({}, sum, { at: null })));
+    c.at = Date.now();
+    return c;
+  }
+  function acctFlush() {
+    clearTimeout(acctData.timer);
+    if (acctData.flushing || !acctReady()) return;
+    var u = acct.user.uid;
+    var items = acctOutbox.filter(function (x) { return x.uid === u; }).slice(0, 60);
+    if (!items.length) return;
+    acctData.flushing = true;
+    acctLoad().then(function (fb) {
+      var ref = fb.F.doc(fb.db, 'users', u, 'app', 'summary');
+      return fb.F.runTransaction(fb.db, function (tx) {
+        return tx.get(ref).then(function (snap) {
+          var sum = snap.exists() ? snap.data() : acctEmptySum();
+          sum.tasks = sum.tasks || {}; sum.days = sum.days || {};
+          var applied = Array.isArray(sum.applied) ? sum.applied : [];
+          var fresh = items.filter(function (x) { return applied.indexOf(x.id) < 0; });
+          var byDay = {};
+          fresh.forEach(function (x) {
+            acctApply(sum, x);
+            (byDay[x.day] = byDay[x.day] || []).push.apply(byDay[x.day], x.rows.map(function (r) { return Object.assign({ k: x.k, round: x.id }, r); }));
+          });
+          sum.applied = applied.concat(fresh.map(function (x) { return x.id; })).slice(-300);
+          var logDays = Array.isArray(sum.logDays) ? sum.logDays : [];
+          Object.keys(byDay).forEach(function (d) { if (logDays.indexOf(d) < 0) logDays.push(d); });
+          sum.logDays = logDays;
+          sum.v = 1;
+          acctTrimDays(sum);
+          var out = Object.assign({}, sum, { at: fb.F.serverTimestamp() });
+          tx.set(ref, out);
+          Object.keys(byDay).forEach(function (d) {
+            if (byDay[d].length) tx.set(fb.F.doc(fb.db, 'users', u, 'logs', d), { rows: fb.F.arrayUnion.apply(null, byDay[d]) }, { merge: true });
+          });
+          return sum;
+        });
+      });
+    }).then(function (sum) {
+      var sent = {};
+      items.forEach(function (x) { sent[x.id] = true; });
+      acctOutbox = acctOutbox.filter(function (x) { return !sent[x.id]; });
+      store.set('acctOutbox', acctOutbox);
+      acctData.flushing = false;
+      acctData.syncErr = '';
+      if (acct.user && acct.user.uid === u) { acctData.sum = acctLocalSum(sum); acctData.sumAt = Date.now(); }
+      if (acctOutbox.some(function (x) { return x.uid === u; })) acctFlushSoon(500);
+      else if (typeof homeIsView === 'function' && homeIsView()) { home.at = 0; homeLoad(true); }
+    }).catch(function (e) {
+      acctData.flushing = false;
+      acctData.syncErr = acctErr(e);
+      acctFlushSoon(60000);   // try again later (also when the connection comes back, and at the next round)
+    });
+  }
+  // the summary for the home (read at most every 20 seconds; after a sending it is already here)
+  function acctReadSum(force) {
+    if (!acctReady()) return Promise.resolve(null);
+    if (!force && acctData.sum && Date.now() - acctData.sumAt < 20000) return Promise.resolve(acctData.sum);
+    var u = acct.user.uid;
+    return acctLoad().then(function (fb) { return fb.F.getDoc(fb.F.doc(fb.db, 'users', u, 'app', 'summary')); }).then(function (snap) {
+      if (!acct.user || acct.user.uid !== u) return null;
+      acctData.sum = snap.exists() ? acctLocalSum(snap.data()) : null;
+      acctData.sumAt = Date.now();
+      return acctData.sum;
+    });
+  }
+  // the home's numbers: the sheet's (stats of Code.gs), with ACCT_TASKS from the account when it is the one to trust
+  function acctMergeStats(sheet, sum) {
+    if (!sum) return sheet;
+    if (sheet && !sum.moved) return sheet;
+    var base = sheet ? JSON.parse(JSON.stringify(sheet)) : { ok: true, tz: '', today: acctDayKey(0), since: acctDayKey(-(ACCT_DAYS - 1)), tasks: {}, days: {}, scores: [] };
+    ACCT_TASKS.forEach(function (k) {
+      delete base.tasks[k];
+      Object.keys(base.days).forEach(function (d) { if (base.days[d]) delete base.days[d][k]; });
+      if (sum.tasks && sum.tasks[k]) base.tasks[k] = sum.tasks[k];
+      Object.keys(sum.days || {}).forEach(function (d) {
+        if (d < base.since || !sum.days[d][k]) return;
+        (base.days[d] = base.days[d] || {})[k] = sum.days[d][k];
+      });
+    });
+    base.fromAccount = true;
+    return base;
+  }
+
+  // ---------- copying the numbers of the sheet once (TC, Ika: their records were in their own sheets) ----------
+  function acctMove() {
+    if (!acctReady() || acctData.moving) return;
+    if (unsentCount() > 0 || acctOutbox.some(function (x) { return x.uid === acct.user.uid; })) {
+      acctData.moveNote = 'まだ送れていない記録があるよ。送り終わってから、もう一度押してね。';
+      if (acctOutbox.length) acctFlush();
+      acctRender();
+      return;
+    }
+    var u = acct.user.uid;
+    acctData.moving = true; acctData.moveNote = '';
+    acctRender();
+    ivGet('action=stats').then(function (st) {
+      if (!st || !st.tasks || !st.days) throw { code: 'sheet/old' };
+      return acctLoad().then(function (fb) {
+        var ref = fb.F.doc(fb.db, 'users', u, 'app', 'summary');
+        return fb.F.runTransaction(fb.db, function (tx) {
+          return tx.get(ref).then(function (snap) {
+            var sum = snap.exists() ? snap.data() : acctEmptySum();
+            sum.tasks = sum.tasks || {}; sum.days = sum.days || {};
+            ACCT_TASKS.forEach(function (k) {
+              delete sum.tasks[k];
+              Object.keys(sum.days).forEach(function (d) { delete sum.days[d][k]; if (!Object.keys(sum.days[d]).length) delete sum.days[d]; });
+              var t = st.tasks[k];
+              if (t) sum.tasks[k] = { done: (t.done || []).map(String), n: t.n || 0, q: t.q || 0, ok: t.ok || 0, s: [], last: t.last || '' };
+              Object.keys(st.days).forEach(function (d) {
+                var x = st.days[d] && st.days[d][k];
+                if (x) (sum.days[d] = sum.days[d] || {})[k] = { n: x.n || 0, q: x.q || 0, ok: x.ok || 0, s: [] };
+              });
+            });
+            sum.moved = true;
+            sum.movedAt = acctDayKey(0);
+            sum.v = 1;
+            sum.applied = Array.isArray(sum.applied) ? sum.applied : [];
+            sum.logDays = Array.isArray(sum.logDays) ? sum.logDays : [];
+            acctTrimDays(sum);
+            tx.set(ref, Object.assign({}, sum, { at: fb.F.serverTimestamp() }));
+            return sum;
+          });
+        });
+      });
+    }).then(function (sum) {
+      acctData.moving = false;
+      acctData.sum = acctLocalSum(sum); acctData.sumAt = Date.now();
+      var n = ACCT_TASKS.reduce(function (a, k) { return a + (sum.tasks[k] ? sum.tasks[k].n : 0); }, 0);
+      acctData.moveNote = '写したよ（' + n + '回分）。ホームの数は、これからアカウントの記録で出すよ。';
+      home.at = 0;
+      acctRender();
+    }).catch(function (e) {
+      acctData.moving = false;
+      var c = acctErr(e);
+      acctData.moveNote = c === 'sheet/old' ? 'スプレッドシートのコードが古いみたい。v7.0 以上（できれば最新）に更新してから押してね。'
+        : 'うまく写せなかった（' + c + '）。インターネット接続を確かめて、もう一度押してね。';
+      acctRender();
+    });
+  }
+  function acctMoveBox(box) {
+    if (!acctReady() || !settings.sheetUrl) return;
+    var sum = acctData.sum;
+    var wrap = mk('div', 'acct-move');
+    wrap.appendChild(mk('b', null, sum && sum.moved ? 'スプレッドシートの数を写した（' + sum.movedAt + '）' : '前のスプレッドシートの数を写す（引っ越し）'));
+    wrap.appendChild(mk('p', 'hint', 'つないでいるスプレッドシートから、Listen & Repeat・Complete the Words・選ぶ問題（Choose a Response・Conversation・Announcement・Academic・Daily Life）・Build a Sentence のホームの数を、このアカウントに写すよ。単語帳と、AI が採点する練習は、あとの更新で写すよ。'
+      + (sum && sum.moved ? 'ログインしていない端末で練習した分は、もう一度写すと入るよ（シートの数で置きかえる）。' : '')));
+    var row = mk('div', 'row acct-row');
+    row.appendChild(acctBtn(acctData.moving ? '写してる…' : (sum && sum.moved ? 'もう一度写す' : '写す'), sum && sum.moved ? '' : 'primary', acctMove, 'acctMove'));
+    wrap.appendChild(row);
+    if (acctData.moveNote) wrap.appendChild(mk('p', 'acct-note', acctData.moveNote));
+    box.appendChild(wrap);
+  }
+
+  // ---------- the practice settings follow the account ----------
+  function acctSyncedSettings() {
+    var out = {};
+    Object.keys(DEFAULTS).forEach(function (k) { if (ACCT_DEVICE_KEYS.indexOf(k) < 0 && settings[k] !== undefined) out[k] = settings[k]; });
+    return out;
+  }
+  function acctSettingsChanged() {
+    if (!acctReady() || acctData.pulling) return;
+    var json = JSON.stringify(acctSyncedSettings());
+    if (json === acctData.setJson) return;
+    clearTimeout(acctData.setTimer);
+    acctData.setTimer = setTimeout(acctPushSettings, 15000);
+  }
+  function acctPushSettings() {
+    clearTimeout(acctData.setTimer);
+    if (!acctReady()) return;
+    var u = acct.user.uid, s = acctSyncedSettings(), json = JSON.stringify(s);
+    if (json === acctData.setJson) return;
+    acctLoad().then(function (fb) {
+      return fb.F.setDoc(fb.F.doc(fb.db, 'users', u, 'app', 'settings'), { v: 1, s: s, at: fb.F.serverTimestamp() });
+    }).then(function () { acctData.setJson = json; }).catch(function () { acctData.setTimer = setTimeout(acctPushSettings, 60000); });
+  }
+  // after logging in: the account's settings win; an account without them gets this device's
+  function acctPullSettings() {
+    var u = acct.user.uid;
+    acctData.pulling = true;
+    return acctLoad().then(function (fb) { return fb.F.getDoc(fb.F.doc(fb.db, 'users', u, 'app', 'settings')); }).then(function (snap) {
+      acctData.pulling = false;
+      if (!acct.user || acct.user.uid !== u) return;
+      var s = snap.exists() && snap.data() ? snap.data().s : null;
+      if (!s || typeof s !== 'object') { acctData.setJson = ''; acctPushSettings(); return; }
+      var changed = false;
+      Object.keys(s).forEach(function (k) {
+        if (!(k in DEFAULTS) || ACCT_DEVICE_KEYS.indexOf(k) >= 0) return;
+        if (JSON.stringify(settings[k]) !== JSON.stringify(s[k])) { settings[k] = s[k]; changed = true; }
+      });
+      acctData.setJson = JSON.stringify(acctSyncedSettings());
+      if (changed) {
+        store.set('settings', settings);
+        if (typeof syncSettingsForm === 'function') syncSettingsForm();
+        renderAll();
+      }
+    }).catch(function () { acctData.pulling = false; });
+  }
+  // the account became usable (logged in and registered): settings, the waiting records, the home
+  function acctOnIn() {
+    store.set('acctUid', acct.user.uid);
+    acctPullSettings();
+    acctFlush();
+    acctReadSum(true).then(function () { acctRender(); if (typeof homeIsView === 'function' && homeIsView()) { home.at = 0; homeLoad(true); } }).catch(function () { /* the home says it */ });
+  }
+  function acctOnOut() {
+    acctData.sum = null; acctData.sumAt = 0; acctData.setJson = ''; acctData.moveNote = '';
+    clearTimeout(acctData.setTimer);
+    if (typeof homeIsView === 'function' && homeIsView()) { home.data = null; home.at = 0; homeLoad(true); }
+  }
+  // deleting the account: its records too (the days are listed in the summary, so nothing has to be searched)
+  function acctDeleteData(fb, u) {
+    var sumRef = fb.F.doc(fb.db, 'users', u, 'app', 'summary');
+    return fb.F.getDoc(sumRef).then(function (snap) {
+      var days = snap.exists() && Array.isArray(snap.data().logDays) ? snap.data().logDays : [];
+      var refs = days.map(function (d) { return fb.F.doc(fb.db, 'users', u, 'logs', d); })
+        .concat([sumRef, fb.F.doc(fb.db, 'users', u, 'app', 'settings')]);
+      var chain = Promise.resolve();
+      for (var i = 0; i < refs.length; i += 400) {
+        (function (part) {
+          chain = chain.then(function () {
+            var b = fb.F.writeBatch(fb.db);
+            part.forEach(function (r) { b.delete(r); });
+            return b.commit();
+          });
+        })(refs.slice(i, i + 400));
+      }
+      return chain;
+    }).then(function () {
+      acctOutbox = acctOutbox.filter(function (x) { return x.uid !== u; });
+      store.set('acctOutbox', acctOutbox);
+    });
+  }
+  function acctDataBoot() {
+    window.addEventListener('online', function () { acctFlush(); acctPushSettings(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { acctFlush(); acctPushSettings(); } });
   }
 
   // =====================================================================
@@ -12507,6 +12844,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     renderVoiceOptions();
     renderHintState();
     checkHints();
+    acctRender();   // v10.2: what waits for the account may have changed
     if (typeof D.dialog.showModal === 'function') D.dialog.showModal(); else D.dialog.setAttribute('open', '');
     if (focusSheet) {
       settingsUnfold($('#sheetSection'));

@@ -8,70 +8,78 @@
 <meta name="description" content="TOEFL iBT（2026年からの形式）の練習アプリ。Reading・Listening・Writing・Speaking の全タスクと単語帳。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@500;600;700;800&family=Klee+One:wght@600&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 /* v6.0 design ("instrument panel", the user's pick): graphite panels on a faint 32px grid, the old teal as the
    brand colour, and one signal colour per TOEFL section (Reading teal, Listening blue, Writing amber, Speaking coral,
    Words violet) used for the menu tiles, the corner marks of the working panel, the LED and the active tab.
    The main button keeps the user's "glowing outline" (a ring that turns once on hover). Headings, numbers and the menu
    use Archivo (condensed); English to read uses Atkinson Hyperlegible; Japanese uses the system font. */
+/* v9.0 design: 候補B「ノート」 as the user finished it in Canva (12/10): graph paper, pen-blue lines, Yusei Magic for
+   headings and numbers, Zen Kaku Gothic New for Japanese, Inter for the English of the menu and the buttons, Klee One for
+   a hand-written word. One colour per section (Reading teal, Listening blue, Writing orange, Speaking red, Words purple).
+   Dark: the colours of HOME_dark_mock.png (12/9). The theme follows the device, or 設定 →「表示」→「画面の色」. */
 :root {
-  --bg: #ECF0F1;
-  --side: #E3E9EB;
-  --surface: #FFFFFF;
-  --surface-2: #F1F5F6;
+  --bg: #FBFCFF; --side: #F2F3F9; --surface: #FFFFFF; --surface-2: #F3F4FA;
   --heat-mix: 20%;
-  --ink: #13232A;
-  --muted: #56676D;
-  --line: #CDD7DA;
-  --grid: rgba(19, 35, 42, .045);
-  --accent: #1C6984;
-  --accent-2: #5CC0DC;
-  --accent-hover: #15566D;
-  --on-accent: #FFFFFF;
-  --sec-reading: #1C6984; --sec-listening: #3558C0; --sec-writing: #9A6A0E; --sec-speaking: #B5482B; --sec-words: #6A4DC6;
-  --rec: #C97A12;
-  --rec-soft: #F8E6C8;
-  --on-rec: #241703;
-  --ok: #257A4C;
-  --ok-soft: #D8EDE0;
-  --miss: #B83F2E;
-  --miss-soft: #F5DCD7;
-  --shadow: 0 12px 32px rgba(19, 35, 42, .14);
-  --font-display: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-en: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --ink: #2B3266; --muted: #5A6086; --line: #D3D8EE; --pen: #5D6AA8;
+  --grid: #E8EBF6;
+  --accent: #2B3266; --accent-2: #8E9AF2; --accent-hover: #1E2350; --on-accent: #FFFFFF;
+  --sec-reading: #1F8F95; --sec-listening: #3949A8; --sec-writing: #E08A24; --sec-speaking: #D6403A; --sec-words: #8546D6; --sec-home: #262B55;
+  --on-reading: #FFFFFF; --on-listening: #FFFFFF; --on-writing: #2B1A04; --on-speaking: #FFFFFF; --on-words: #FFFFFF; --on-home: #FFFFFF;
+  --letter-listening: #6CC3CF;
+  --rec: #C97A12; --rec-soft: #F8E6C8; --on-rec: #241703;
+  --ok: #24855A; --ok-soft: #DCEFE4;
+  --miss: #D6403A; --miss-soft: #FBE3E0;
+  --mint: #E2F3F3; --marker: #FFE28C; --nigate-bg: #FFC9C2; --nigate: #2B3266; --link: #D6403A; --orange: #FF9416;
+  --shadow: 0 12px 32px rgba(43, 50, 102, .14);
+  --font-display: "Yusei Magic", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-ui: "Inter", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  --font-hand: "Klee One", "Zen Kaku Gothic New", sans-serif;
+  --font-en: "Atkinson Hyperlegible", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --sec: var(--accent);
+  --sec: var(--accent); --on-sec: var(--on-accent);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --heat-mix: 34%; --bg: #111417; --side: #161A1E; --surface: #1B2025; --surface-2: #222930; --ink: #E6ECEE; --muted: #8E9AA1; --line: #2D353C;
-    --grid: rgba(255, 255, 255, .025);
-    --accent: #5AB4D0; --accent-2: #BDEFFB; --accent-hover: #7CC6DD; --on-accent: #062029;
-    --sec-reading: #5AB4D0; --sec-listening: #7EA7F7; --sec-writing: #E9B24D; --sec-speaking: #F08B6E; --sec-words: #B59CF4;
+    --bg: #121624; --side: #171C2C; --surface: #191E2F; --surface-2: #222842;
+    --heat-mix: 34%;
+    --ink: #E7E9F6; --muted: #A7AECB; --line: #2E3554; --pen: #5A64A3;
+    --grid: #1B2032;
+    --accent: #8E9AF2; --accent-2: #C4CBFF; --accent-hover: #A9B2FF; --on-accent: #10142A;
+    --sec-reading: #39C2C8; --sec-listening: #93A2FF; --sec-writing: #F2A347; --sec-speaking: #FF6F66; --sec-words: #B48DFF; --sec-home: #8E9AF2;
+    --on-reading: #10142A; --on-listening: #10142A; --on-writing: #10142A; --on-speaking: #10142A; --on-words: #10142A; --on-home: #10142A;
+    --letter-listening: #8FDBE6;
     --rec: #F0AE4A; --rec-soft: #3A2B12; --on-rec: #231503;
-    --ok: #5EC48E; --ok-soft: #153226; --miss: #F07D6D; --miss-soft: #3D1F1B;
+    --ok: #5EC48E; --ok-soft: #153226; --miss: #FF6F66; --miss-soft: #3D1F1B;
+    --mint: #18302F; --marker: #6B5524; --nigate-bg: rgba(255, 111, 102, .3); --nigate: #FFD3CF; --link: #FF8178; --orange: #FFA94A;
     --shadow: 0 14px 36px rgba(0, 0, 0, .45);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --heat-mix: 34%; --bg: #111417; --side: #161A1E; --surface: #1B2025; --surface-2: #222930; --ink: #E6ECEE; --muted: #8E9AA1; --line: #2D353C;
-  --grid: rgba(255, 255, 255, .025);
-  --accent: #5AB4D0; --accent-2: #BDEFFB; --accent-hover: #7CC6DD; --on-accent: #062029;
-  --sec-reading: #5AB4D0; --sec-listening: #7EA7F7; --sec-writing: #E9B24D; --sec-speaking: #F08B6E; --sec-words: #B59CF4;
+    --bg: #121624; --side: #171C2C; --surface: #191E2F; --surface-2: #222842;
+  --heat-mix: 34%;
+  --ink: #E7E9F6; --muted: #A7AECB; --line: #2E3554; --pen: #5A64A3;
+  --grid: #1B2032;
+  --accent: #8E9AF2; --accent-2: #C4CBFF; --accent-hover: #A9B2FF; --on-accent: #10142A;
+  --sec-reading: #39C2C8; --sec-listening: #93A2FF; --sec-writing: #F2A347; --sec-speaking: #FF6F66; --sec-words: #B48DFF; --sec-home: #8E9AF2;
+  --on-reading: #10142A; --on-listening: #10142A; --on-writing: #10142A; --on-speaking: #10142A; --on-words: #10142A; --on-home: #10142A;
+  --letter-listening: #8FDBE6;
   --rec: #F0AE4A; --rec-soft: #3A2B12; --on-rec: #231503;
-  --ok: #5EC48E; --ok-soft: #153226; --miss: #F07D6D; --miss-soft: #3D1F1B;
+  --ok: #5EC48E; --ok-soft: #153226; --miss: #FF6F66; --miss-soft: #3D1F1B;
+  --mint: #18302F; --marker: #6B5524; --nigate-bg: rgba(255, 111, 102, .3); --nigate: #FFD3CF; --link: #FF8178; --orange: #FFA94A;
   --shadow: 0 14px 36px rgba(0, 0, 0, .45);
   color-scheme: dark;
 }
-body[data-section="reading"], .mode-group[data-sec="reading"] { --sec: var(--sec-reading); }
-body[data-section="listening"], .mode-group[data-sec="listening"] { --sec: var(--sec-listening); }
-body[data-section="writing"], .mode-group[data-sec="writing"] { --sec: var(--sec-writing); }
-body[data-section="speaking"], .mode-group[data-sec="speaking"] { --sec: var(--sec-speaking); }
-body[data-section="words"], .mode-group[data-sec="words"] { --sec: var(--sec-words); }
+body[data-section="reading"], [data-sec="reading"] { --sec: var(--sec-reading); --on-sec: var(--on-reading); }
+body[data-section="listening"], [data-sec="listening"] { --sec: var(--sec-listening); --on-sec: var(--on-listening); }
+body[data-section="writing"], [data-sec="writing"] { --sec: var(--sec-writing); --on-sec: var(--on-writing); }
+body[data-section="speaking"], [data-sec="speaking"] { --sec: var(--sec-speaking); --on-sec: var(--on-speaking); }
+body[data-section="words"], [data-sec="words"] { --sec: var(--sec-words); --on-sec: var(--on-words); }
+body[data-section="home"], [data-sec="home"] { --sec: var(--sec-home); --on-sec: var(--on-home); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -886,12 +894,6 @@ footer { font-family: var(--font-display); font-stretch: 90%; }
    A section page: a band (the section's colour washing in from the corner, its icon large and faint) that leads with
    how many problems are done, then 「問題リスト」, a card per task. The home: today's practice, the four sections,
    and the records day by day. Every bar is a meter: the fill in the section's colour on a lighter step of it. */
-body[data-section="home"], .mode-group[data-sec="home"] { --sec: var(--accent); }
-.home-view [data-sec="reading"] { --sec: var(--sec-reading); }
-.home-view [data-sec="listening"] { --sec: var(--sec-listening); }
-.home-view [data-sec="writing"] { --sec: var(--sec-writing); }
-.home-view [data-sec="speaking"] { --sec: var(--sec-speaking); }
-.home-view [data-sec="words"] { --sec: var(--sec-words); }
 .sec-tag:empty { display: none; }
 button.modes-cap { appearance: none; border: 0; background: none; cursor: pointer; text-align: left; width: max-content; border-radius: 6px; padding-top: 3px; padding-bottom: 3px; }
 button.modes-cap:hover, button.modes-cap[aria-current="page"] { color: var(--ink); }
@@ -1174,13 +1176,250 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   .fc-answers .btn .kbd { display: none; }   /* no arrow keys on a phone: 覚えてた・覚えてない stay on one line */
   .fc-note { font-size: .8rem; }
 }
+/* ================= v9.0 notebook layer: 候補B「ノート」 as the user drew it in Canva (12/10) =================
+   Graph paper (26px), pen-blue lines 2px, cards with a title sitting on their top line, Yusei Magic for headings and
+   numbers (one weight only: font-synthesis keeps the browser from making a fake bold), Inter for the English of the
+   menu and the buttons, Zen Kaku Gothic New for Japanese. Everything takes its colours from the variables at the top,
+   so the dark theme is the same rules with other values. */
+body {
+  font-synthesis: none;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 26px 26px, 26px 26px;
+  background-repeat: repeat, repeat;
+}
+footer { font-family: var(--font-ui); }
+.brand-mark rect:nth-child(1) { fill: var(--sec-reading); }
+.brand-mark rect:nth-child(2) { fill: var(--sec-listening); }
+.brand-mark rect:nth-child(3) { fill: var(--sec-words); }
+
+/* ---------- the header: the page's name on a highlighter line, ⚙ in a square ---------- */
+.brand-line { font-family: var(--font-display); font-weight: 400; font-stretch: normal; }
+.brand h1 { font-family: var(--font-display); font-weight: 400; font-stretch: normal; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem); letter-spacing: .02em; line-height: 1.12; }
+#viewTitle { display: inline-block; width: max-content; max-width: 100%; padding: 0 .28em 0 .04em; overflow-wrap: anywhere;
+  background: linear-gradient(transparent 50%, var(--marker) 50%, var(--marker) 95%, transparent 95%); }
+body[data-view="home"] #viewTitle { font-size: clamp(3.6rem, 1.8rem + 5.6vw, 6.8rem); line-height: .98; letter-spacing: .035em; padding-right: .24em; }
+body[data-view="home"] .brand .sub { display: none; }
+.sec-tag { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; }
+.sec-tag::before { border-radius: 50%; box-shadow: none; }
+.top-actions { align-items: center; }
+.icon-btn { width: 54px; height: 54px; border-radius: 15px; border: 2px solid var(--pen); background: transparent; color: var(--muted); }
+.icon-btn svg.i.ms { width: 27px; height: 27px; }
+.icon-btn:hover { border-color: var(--pen); color: var(--ink); background: color-mix(in srgb, var(--pen) 8%, transparent); }
+#openHome[aria-current="page"] { border-color: var(--pen); color: var(--ink); }
+.chip { border: 2px solid var(--line); background: var(--surface); font-family: var(--font-ui); font-weight: 600; color: var(--muted); }
+@media (min-width: 1040px) { #openHome { display: none; } }
+.meter .n { font-family: var(--font-display); font-weight: 400; font-stretch: normal; }
+
+/* ---------- the menu: icons and names, the section's dot and colour, the chosen one filled with it ---------- */
+.modes-cap { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; font-size: .84rem; color: var(--sec); }
+.modes-cap i { width: 8px; height: 8px; border-radius: 50%; box-shadow: none; }
+button.modes-cap:hover, button.modes-cap[aria-current="page"] { color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
+button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec) 28%, transparent); }
+.mode-btn { border-color: var(--line); background: var(--surface); }
+.mode-btn b { font-family: var(--font-ui); font-stretch: normal; font-weight: 700; font-size: .9rem; letter-spacing: -.005em; color: var(--ink); }
+.mode-btn .tile { background: color-mix(in srgb, var(--sec) 14%, transparent); color: var(--sec); }
+.mode-btn[aria-current="page"] { border-color: var(--sec); background: var(--sec); }
+.mode-btn[aria-current="page"] b { color: var(--on-sec); }
+.mode-btn[aria-current="page"] .tile { background: transparent; color: var(--on-sec); }
+.menu-mini { display: none; }
+@media (min-width: 1040px) {
+  .shell { grid-template-columns: 236px minmax(0, 1fr); }
+  .modes { background: var(--side); border-right: 0; padding: 18px 14px 22px 8px; gap: 16px; }
+  .modes-brand { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 0 14px 12px; margin: 0 0 2px; border-bottom: 2px solid var(--line); }
+  .modes-brand .brand-mark { width: 26px; height: 26px; }
+  .modes-brand b { font-family: var(--font-display); font-weight: 400; font-stretch: normal; font-size: 1.04rem; line-height: 1.15; letter-spacing: .01em; }
+  .modes-brand small { display: none; }
+  .menu-mini { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .menu-mini:hover { border-color: var(--pen); }
+  .menu-mini svg.i.ms { width: 20px; height: 20px; transition: transform .2s; }
+  .modes-cap { padding: 0 0 2px 0; }
+  .mode-row { gap: 4px; }
+  .mode-btn { min-height: 44px; padding: 6px 8px 6px 6px; gap: 8px; border: 0; background: transparent; border-radius: 12px; }
+  .mode-btn small { display: none; }
+  .mode-btn:hover { background: color-mix(in srgb, var(--sec) 9%, transparent); }
+  .mode-btn[aria-current="page"] { background: var(--sec); }
+  .mode-btn[aria-current="page"]::before { display: none; }
+  .mode-home .mode-btn { min-height: 46px; padding-left: 10px; flex-direction: row-reverse; justify-content: flex-end; }
+  .mode-home .mode-btn b { font-size: 1.04rem; font-weight: 800; }
+  .mode-home .mode-btn .tile { width: 24px; height: 24px; background: transparent; }
+  .wrap { max-width: 900px; }
+  body[data-view="home"] .wrap { max-width: 1020px; }
+  /* thin: the icons only (the names come as tips), the dots for the sections */
+  .shell.mini { grid-template-columns: 66px minmax(0, 1fr); }
+  .shell.mini .modes { padding: 18px 8px 22px; gap: 12px; }
+  .shell.mini .modes-brand { grid-template-columns: 1fr; justify-items: center; padding: 0 0 12px; gap: 10px; }
+  .shell.mini .modes-brand .mb-name { display: none; }
+  .shell.mini .menu-mini svg.i.ms { transform: rotate(180deg); }
+  .shell.mini .modes-cap { width: auto; justify-content: center; font-size: 0; gap: 0; padding: 2px 0; }
+  .shell.mini .modes-cap i { width: 9px; height: 9px; }
+  .shell.mini .mode-btn { justify-content: center; padding: 6px; }
+  .shell.mini .mode-btn > span:last-child { display: none; }
+  .shell.mini .mode-home .mode-btn .tile { width: 32px; height: 32px; }
+}
+
+/* ---------- panels, buttons, tabs, pills ---------- */
+.booth { border: 2px solid var(--pen); border-radius: 18px; background: var(--surface); box-shadow: none; }
+.booth::before, .booth::after, .booth > .booth-head::before, .booth > .booth-head::after { display: none; }
+.lamp .tag { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; }
+.stage { background: var(--surface-2); border-radius: 12px; }
+.iv-card { border: 2px solid var(--pen); border-radius: 18px; }
+.pill { font-family: var(--font-ui); font-stretch: normal; font-weight: 700; border: 1.5px dashed var(--line); background: var(--surface); color: var(--ink); }
+.btn { border: 2px solid var(--pen); background: var(--surface); color: var(--ink); border-radius: 14px; font-weight: 700; }
+.btn:hover:not(:disabled) { border-color: var(--pen); background: color-mix(in srgb, var(--pen) 9%, var(--surface)); }
+.btn.primary { border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 14px; min-height: 58px; font-weight: 800; --glow-a: var(--accent); --glow-b: var(--accent-2); }
+.btn.primary svg.i, .btn.primary svg.i.ms { color: currentColor; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.primary .kbd { border-color: color-mix(in srgb, var(--on-accent) 45%, transparent); color: var(--on-accent); background: transparent; }
+.btn.primary.rec { background: var(--rec); border-color: var(--rec); color: var(--on-rec); }
+.btn.primary.rec svg.i { color: currentColor; }
+.btn.small { border-radius: 11px; }
+.kbd { font-family: var(--font-ui); font-weight: 600; }
+.seg { border: 2px solid var(--line); }
+.seg button[aria-checked="true"] { background: var(--sec); color: var(--on-sec); }
+.tabs { border: 2px solid var(--pen); border-radius: 16px; }
+.tab { border-right-color: var(--line); }
+.tab .n { font-family: var(--font-display); font-weight: 400; font-stretch: normal; }
+.tab b { font-family: var(--font-ja); font-weight: 700; }
+.notice { border: 2px solid var(--line); border-radius: 14px; }
+.qz-opt { border: 2px solid var(--line); }
+.qz-letter { font-family: var(--font-display); font-weight: 400; }
+.hub-fig, .hub-fig b, .hub-meter-row b, .hc-name, .hc-foot b, .hs-name, .hub-head h2, .ld-head b, .chart-card h3, .chart-tip b, .qz-score .big, .wb-en {
+  font-family: var(--font-display); font-weight: 400; font-stretch: normal; }
+.hc-name { font-size: 1.12rem; }
+.hub-head h2 { font-size: 1.45rem; }
+.hub-card, .home-sec, .chart-card, .log-day { border: 2px solid var(--pen); border-radius: 18px; }
+.hub-card:hover, .home-sec:hover { border-color: var(--sec); background: color-mix(in srgb, var(--sec) 5%, var(--surface)); }
+.hc-weak { background: linear-gradient(transparent 46%, var(--nigate-bg) 46%); color: var(--nigate); border-radius: 0; padding: 0 6px; font-weight: 900; }
+.hc-weak::before { display: none; }
+.hc-weak.hc-due { background: color-mix(in srgb, var(--sec) 14%, var(--surface)); color: color-mix(in srgb, var(--sec) 75%, var(--ink)); border-radius: 999px; padding: 3px 10px; }
+.hub-meter { background: var(--grid); }
+.hub-hero { border: 2px solid var(--pen); }
+.hub-art { opacity: .1; }
+
+/* ---------- the home ---------- */
+.home-view { gap: 24px; }
+.hm-today { display: grid; gap: 2px; margin-top: -6px; }
+.hm-date-row { display: flex; align-items: flex-end; gap: 6px 26px; flex-wrap: wrap; }
+.hm-date { font-family: var(--font-ja); font-weight: 900; font-size: 1.45rem; letter-spacing: .02em; color: var(--ink); }
+.hm-streak { font-weight: 900; font-size: 1.4rem; color: var(--ink); transform: translateY(-.75em); letter-spacing: .02em; }
+.hm-streak em { font-style: normal; font-family: var(--font-ui); font-weight: 600; color: var(--orange); margin: 0 .1em; }
+.hm-now { margin: 0; font-family: var(--font-display); font-size: 1.25rem; color: var(--muted); }
+.hm-next { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.hm-en { font-family: var(--font-display); font-size: .84rem; color: var(--ink); }
+.hm-cheer { position: relative; display: inline-grid; place-items: center; min-width: 7.2em; min-height: 3.4em; margin: -10px 0 -6px; }
+.hm-splat { position: absolute; left: 50%; top: 50%; width: 6.6em; height: 5.9em; transform: translate(-24%, -60%) rotate(-8deg); }
+.hm-splat path, .hm-splat circle { fill: var(--splat); }
+.hm-cheer-tx { position: relative; font-family: var(--font-hand); font-weight: 600; font-size: 1.28rem; color: var(--cheer); transform: rotate(-12deg) translateY(-4px); letter-spacing: .04em; white-space: nowrap; }
+.hm-cheer[data-mood="pink"] { --splat: #FBC3FF; --cheer: #D6403A; }
+.hm-cheer[data-mood="warm"] { --splat: #FFD59A; --cheer: #C2560A; }
+.hm-cheer[data-mood="cool"] { --splat: #B9D9FF; --cheer: #2F55B3; }
+:root[data-theme="dark"] .hm-cheer[data-mood="pink"] { --splat: rgba(220, 90, 210, .62); --cheer: #FFC2D2; }
+:root[data-theme="dark"] .hm-cheer[data-mood="warm"] { --splat: rgba(230, 150, 50, .55); --cheer: #FFE0B0; }
+:root[data-theme="dark"] .hm-cheer[data-mood="cool"] { --splat: rgba(90, 140, 255, .55); --cheer: #DCE7FF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hm-cheer[data-mood="pink"] { --splat: rgba(220, 90, 210, .62); --cheer: #FFC2D2; }
+  :root:not([data-theme="light"]) .hm-cheer[data-mood="warm"] { --splat: rgba(230, 150, 50, .55); --cheer: #FFE0B0; }
+  :root:not([data-theme="light"]) .hm-cheer[data-mood="cool"] { --splat: rgba(90, 140, 255, .55); --cheer: #DCE7FF; }
+}
+.hm-counts { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; margin-top: 4px; }
+.hm-total { display: flex; align-items: baseline; justify-content: center; gap: 4px; min-width: 112px; padding: 12px 18px 8px; border: 2px solid var(--pen); border-radius: 16px; background: var(--surface); }
+.hm-total b { font-family: var(--font-display); font-weight: 400; font-size: 2.9rem; line-height: 1; color: var(--sec-speaking); }
+.hm-total span { font-weight: 900; font-size: 1.2rem; }
+.hm-count { position: relative; display: grid; align-content: center; gap: 6px; min-width: 84px; padding: 16px 12px 8px 14px; border: 2px solid var(--sec); border-radius: 14px; background: var(--surface); }
+.hm-letter { position: absolute; left: 10px; top: -13px; padding: 0 5px; background: var(--bg); color: var(--sec); font-family: var(--font-display); font-size: 1.2rem; line-height: 1.1; }
+.hm-count[data-sec="listening"] .hm-letter { color: var(--letter-listening); }
+.hm-n { font-family: var(--font-display); font-size: .98rem; line-height: 1.2; color: var(--ink); }
+.hm-n small { font-family: var(--font-ja); font-weight: 900; font-size: .78rem; }
+.hm-name { font-family: var(--font-ui); font-weight: 700; font-size: .7rem; color: var(--muted); }
+.hm-secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px 24px; padding-top: 14px; }
+.hm-sec { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; padding: 32px 18px 18px; border: 2px solid var(--pen); border-radius: 18px; background: var(--surface); }
+.hm-sec-title { position: absolute; left: 10px; top: -24px; margin: 0; padding: 0 22px 0 2px; background: var(--bg); line-height: 1; }
+.hm-title-btn { appearance: none; border: 0; background: none; padding: 4px 2px 6px; cursor: pointer; color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; letter-spacing: .01em; border-radius: 8px; }
+.hm-title-btn .fl { color: var(--sec); font-size: 1.1em; }
+.hm-sec[data-sec="listening"] .hm-title-btn .fl { color: var(--letter-listening); }
+.hm-title-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--sec); }
+.hm-title-btn:focus-visible { outline: 2px solid var(--sec); outline-offset: 2px; }
+.hm-sec .hub-meter { height: 10px; background: var(--grid); }
+.hm-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.hm-of { font-family: var(--font-display); font-size: 1rem; color: var(--muted); }
+.hm-pct { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--ink); }
+.hm-act { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+.hm-more { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 2px 12px 2px 10px; border: 0; border-radius: 9px; background: var(--surface-2);
+  color: var(--ink); font-weight: 700; font-size: .86rem; cursor: pointer; }
+.hm-more .tri { width: 0; height: 0; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; border-left: 6px solid var(--accent-2); transition: transform .15s; }
+.hm-more[aria-expanded="true"] .tri { transform: rotate(90deg); }
+.hm-more:hover { background: color-mix(in srgb, var(--sec) 12%, var(--surface-2)); }
+.hm-nigate { display: inline-block; padding: 0 12px; font-weight: 900; font-size: .98rem; line-height: 1; color: var(--nigate); letter-spacing: .06em;
+  background: linear-gradient(transparent 42%, var(--nigate-bg) 42%); padding-bottom: 2px; }
+.hm-nigate.sm { font-size: .78rem; padding: 0 6px 1px; flex: none; }
+.hm-detail { display: grid; gap: 4px; padding: 8px; border-radius: 8px; background: var(--mint); }
+.hm-task { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.hm-task:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.hm-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--sec) 16%, var(--surface)); color: var(--sec); }
+.hm-ico svg.i.ms { width: 18px; height: 18px; }
+.hm-task-tx { display: grid; min-width: 0; flex: 1; }
+.hm-task-tx b { font-family: var(--font-ui); font-weight: 700; font-size: .86rem; }
+.hm-task-tx small { color: var(--muted); font-size: .74rem; line-height: 1.35; }
+.hm-page { appearance: none; justify-self: end; border: 0; background: none; color: var(--ink); font-weight: 700; font-size: .8rem; padding: 4px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.hm-wtoday { margin: 0; display: flex; align-items: baseline; gap: 4px; }
+.hm-wtoday b { font-weight: 900; font-size: 1.1rem; }
+.hm-wtoday .big { font-family: var(--font-display); font-size: 2.9rem; line-height: 1; margin: 0 4px; }
+.hm-wnote { margin: 0; padding: 12px; border-radius: 6px; background: var(--mint); color: var(--muted); font-size: .86rem; }
+.hm-pill { appearance: none; justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 2px 14px 2px 10px; border: 2px solid var(--sec); border-radius: 999px;
+  background: color-mix(in srgb, var(--sec) 10%, var(--surface)); color: var(--sec); font-weight: 900; font-size: .88rem; cursor: pointer; }
+.hm-pill svg.i.ms { width: 17px; height: 17px; }
+.hm-pill:hover { background: color-mix(in srgb, var(--sec) 18%, var(--surface)); }
+.hm-wlist { display: grid; gap: 2px; padding: 8px 13px 10px; border-radius: 4px; background: var(--mint); }
+.hm-wrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 26px; }
+.hm-wrow .en { font-family: var(--font-ui); font-weight: 700; font-size: .9rem; overflow-wrap: anywhere; }
+.hm-wrow .ja { color: var(--muted); font-size: .86rem; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.hm-wlink { appearance: none; justify-self: end; border: 0; background: none; padding: 4px 0 0; color: var(--link); font-weight: 900; font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; letter-spacing: .02em; }
+.hm-chart { position: relative; display: grid; gap: 12px; padding: 20px 26px 16px; border: 2px solid var(--pen); border-radius: 24px; background: var(--surface); }
+.hm-tabs { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.hm-tab { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 20px; border: 2px solid var(--pen); border-radius: 999px; background: var(--surface);
+  color: var(--ink); font-family: var(--font-ui); font-weight: 700; font-size: .94rem; cursor: pointer; }
+.hm-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.hm-tab:disabled { cursor: default; border-style: dashed; color: var(--muted); }
+.hm-tab small { font-size: .68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); }
+.hm-chart-body { position: relative; display: grid; gap: 6px; min-width: 0; }
+.hm-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
+.hm-cap { margin: 0; font-weight: 700; font-size: 1rem; color: var(--muted); }
+.hm-cap .hl { background: linear-gradient(transparent 45%, color-mix(in srgb, var(--marker) 85%, transparent) 45%); border-radius: 4px; padding: 0 2px; color: var(--ink); }
+.hm-trend { margin: 0; font-family: var(--font-display); font-size: 1.28rem; color: var(--trend); transform: rotate(3deg); padding: 0 4px 2px; border-bottom: 2px solid var(--trend); letter-spacing: .02em; }
+.hm-trend[data-mood="up"] { --trend: var(--sec-writing); }
+.hm-trend[data-mood="keep"] { --trend: var(--sec-reading); }
+.hm-trend[data-mood="down"] { --trend: var(--sec-listening); }
+.score-svg.big { margin-top: 0; }
+.score-svg.big .grid { stroke: var(--grid); }
+.score-svg.big .tick, .score-svg.big .xl { fill: var(--muted); font-family: var(--font-ui); font-weight: 500; font-size: 12.5px; }
+.score-svg.big .line { stroke: var(--sec-writing); stroke-width: 3; }
+.score-svg.big .dot { fill: var(--surface); stroke: var(--sec-writing); stroke-width: 2.4; }
+.score-svg.big .dot.last, .score-svg.big .dot.hi { fill: var(--sec-writing); stroke: none; }
+.score-svg.big .end { fill: var(--muted); font-family: var(--font-ui); font-weight: 600; font-size: 13.5px; }
+.chart-empty { padding: 34px 0 40px; }
+.act td { border-radius: 4px; }
+.home-log .hub-head h2 { font-size: 1.45rem; }
+@media (max-width: 860px) { .hm-secs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .hm-secs { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hm-counts { gap: 14px 10px; }
+  .hm-total { min-width: 0; flex: 1 1 100%; justify-content: flex-start; }
+  .hm-count { flex: 1 1 calc(33% - 10px); min-width: 0; }
+  .hm-chart { padding: 16px 14px 12px; }
+  .hm-tab { padding: 4px 14px; font-size: .84rem; }
+  .hm-streak { transform: none; }
+  .hm-cheer { margin: 4px 18px 4px auto; }
+  .hm-splat { transform: translate(-30%, -52%) rotate(-8deg); }
+}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <div class="modes-wrap">
 <nav class="modes" id="modes" aria-label="練習の種類">
-  <div class="modes-brand"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="16" width="6.5" height="10" rx="3.25"/><rect x="10.75" y="9" width="6.5" height="17" rx="3.25"/><rect x="19.5" y="2" width="6.5" height="24" rx="3.25"/></svg><span><b>En Skill Enhancer</b><small>TOEFL iBT 2026 trainer</small></span></div>
+  <div class="modes-brand"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="16" width="6.5" height="10" rx="3.25"/><rect x="10.75" y="9" width="6.5" height="17" rx="3.25"/><rect x="19.5" y="2" width="6.5" height="24" rx="3.25"/></svg><span class="mb-name"><b>En Skill<br>Enhancer</b><small>TOEFL iBT 2026 trainer</small></span><button class="menu-mini" id="menuMini" type="button" aria-pressed="false" aria-label="メニューを細くする（アイコンだけ）" title="メニューを細くする（アイコンだけ）"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button></div>
   <div class="mode-group mode-home" data-sec="home">
     <div class="mode-row">
       <button class="mode-btn" type="button" data-view="home">
@@ -1511,7 +1750,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v8.4　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
+  <footer>En Skill Enhancer v9.0　英文の読み上げと音声認識はブラウザの機能を使っています</footer>
 </div>
 </div>
 
@@ -1529,6 +1768,11 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
           <label for="optScale">表示する大きさ</label>
           <select id="optScale"><option value="80">小さく（80%）</option><option value="90">少し小さく（90%）</option><option value="100">ふつう（100%）</option><option value="110">少し大きく（110%）</option><option value="125">大きく（125%）</option></select>
           <span class="hint">文字・ボタン・余白をまとめて大きく（小さく）します。この端末だけの設定です。</span>
+        </div>
+        <div class="field">
+          <label for="optTheme">画面の色</label>
+          <select id="optTheme"><option value="auto">端末に合わせる</option><option value="light">ライト（明るい）</option><option value="dark">ダーク（暗い）</option></select>
+          <span class="hint">「端末に合わせる」は、パソコンやスマホのダークモードの設定に合わせます。この端末だけの設定です。</span>
         </div>
       </fieldset>
 
@@ -1664,12 +1908,12 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
         </div>
         <div class="field">
           <label for="optFcNew">1日の新しいカード</label>
-          <select id="optFcNew"><option value="0">0枚（復習だけ）</option><option value="5">5枚</option><option value="10">10枚</option><option value="20">20枚（おすすめ）</option><option value="30">30枚</option><option value="50">50枚</option></select>
+          <select id="optFcNew"><option value="0">0枚（出さない）</option><option value="5">5枚</option><option value="10">10枚</option><option value="20">20枚（おすすめ）</option><option value="30">30枚</option><option value="50">50枚</option></select>
         </div>
         <div class="field">
           <label for="optFcRound">ノンストップの1回の枚数</label>
           <select id="optFcRound"><option value="50">50枚</option><option value="100">100枚</option><option value="200">200枚</option></select>
-          <span class="hint">「ノンストップ」は、1日の新しいカードの数を気にせず、まだめくっていないカードをどんどんめくります（今日の復習が先に出ます）。1回ぶん終わると結果が出て、「次の100枚」ですぐ続けられます。</span>
+          <span class="hint">「はじめる」は、一度も見ていない新しいカードだけを、上の「1日の新しいカード」の数まで出します。今日の復習は「ノンストップ」で出します：今日の復習を先に、そのあと1日の数を気にせず、まだめくっていないカードをどんどんめくります。1回ぶん終わると結果が出て、「次の100枚」ですぐ続けられます。</span>
         </div>
         <p class="hint">カードの裏と、結果の「この回のカード」で、意味の「；」「、」で区切られた1つ1つを押すと、その意味をカードに出さないようにできます（パソコンでは裏で数字キー 1〜9 でも。もう一度押すと戻ります。1つは必ず残ります）。単語帳の意味はそのままです。<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-11q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h158q0-13 8.63-21.5 8.62-8.5 21.37-8.5h204q12.75 0 21.38 8.62Q612-822.75 612-810h158q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-11v570q0 24.75-17.62 42.37Q723.75-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.63q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm166 0q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM261-750v570-570Z"/></svg> を押すと、その語を単語帳から消します（もう使わない語のため。シート「単語帳」の行は残り、「使わない（消した日時）」の列を空にすると戻ります）。</p>
         <p class="hint">意味のついた単語とフレーズが、すべてカードになります（Wordbook・Phrasebook で覚えた語が先に出ます）。ボタンは「覚えてた」「覚えてない」の2つだけです。表が出てから裏を見るまでの時間と、どちらを押したかで、アプリが6段階で判定して、次に出す日を決めます（すぐ思い出せたカードほど、間があきます）。速さの基準は、この端末で最近「覚えてた」を押したときの時間です。読み上げは、上の「カードが出たら英語を読み上げる」と「単語の読み上げ」に従います。結果はシート「単語帳」のカードの列と「フラッシュカードの記録」に入ります。</p>
@@ -1798,7 +2042,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     level: 5, mode: 'test', preview: false, hint: true, showJa: true, autoUp: true, upAfter: 3, autoDown: true, downAfter: 3, strict: false,
     rate: 1.0, voiceUS: '', voiceGB: '', accent: 'both', answerTime: 'auto', pauseWait: '4', autoMic: true, sheetUrl: '',
     saveToSheet: true, mistakesAll: false, hints: true, view: 'repeat', ivSeconds: 45, ivShowText: false, ivAudio: true, kokoro: false,
-    qzFeedback: 'each', qzShowScript: false, qzReplay: false, qzAcTab: 'listen', wbTap: true, wbSound: true, wbSpell: true, wbVoice: 'word', wbTab: 'new', pbTab: 'new', cwTab: 'easy', wrTimer: true, uiScale: 100,
+    qzFeedback: 'each', qzShowScript: false, qzReplay: false, qzAcTab: 'listen', wbTap: true, wbSound: true, wbSpell: true, wbVoice: 'word', wbTab: 'new', pbTab: 'new', cwTab: 'easy', wrTimer: true, uiScale: 100, theme: 'auto', menuMini: false, homeChart: 'interview', homeOpen: {},
     fcFront: 'en', fcNew: 20, fcBook: 'both', fcRound: 100
   };
   var settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
@@ -1819,6 +2063,10 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   if (['word', 'phrase', 'both'].indexOf(settings.fcBook) < 0) settings.fcBook = 'both';
   var UI_SCALES = [80, 90, 100, 110, 125];
   if (UI_SCALES.indexOf(Number(settings.uiScale)) < 0) settings.uiScale = 100;
+  if (['auto', 'light', 'dark'].indexOf(settings.theme) < 0) settings.theme = 'auto';                 // v9.0
+  settings.menuMini = settings.menuMini === true;
+  if (['interview', 'email', 'discuss'].indexOf(settings.homeChart) < 0) settings.homeChart = 'interview';
+  if (!settings.homeOpen || typeof settings.homeOpen !== 'object' || Array.isArray(settings.homeOpen)) settings.homeOpen = {};
   function saveSettings() { store.set('settings', settings); }
   // v7.7: 「表示する大きさ」 — the whole page is zoomed (CSS zoom). Positions read from the screen (getBoundingClientRect,
   // clientX) are in zoomed pixels, while positions written to CSS are not: divide by uiZoom() when writing them.
@@ -1830,6 +2078,22 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   }
   function uiZoom() { var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; }
   applyUiScale();
+  // v9.0: 「画面の色」 (auto follows the device) and the thin menu (icons only)
+  function applyTheme() {
+    if (settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', settings.theme);
+  }
+  applyTheme();
+  function applyMenuMini() {
+    var shell = document.querySelector('.shell'), b = document.getElementById('menuMini');
+    if (shell) shell.classList.toggle('mini', settings.menuMini);
+    if (b) {
+      b.setAttribute('aria-pressed', String(settings.menuMini));
+      var t = settings.menuMini ? 'メニューを広げる（名前も出す）' : 'メニューを細くする（アイコンだけ）';
+      b.setAttribute('aria-label', t);
+      b.title = t;
+    }
+  }
 
   // ---------- environment ----------
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -3249,7 +3513,8 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     var curBtn = document.querySelector('#modes .mode-btn[aria-current="page"]');
     var grp = curBtn && curBtn.closest('.mode-group');
     document.body.setAttribute('data-section', hub || (grp ? grp.getAttribute('data-sec') : 'speaking'));
-    $('#viewTitle').textContent = hub ? HUB_INFO[hub].name : curBtn ? curBtn.querySelector('.long').textContent : 'Listen & Repeat';
+    document.body.setAttribute('data-view', settings.view);   // v9.0: the home has its own big title
+    $('#viewTitle').textContent = settings.view === 'home' ? 'HOME' : hub ? HUB_INFO[hub].name : curBtn ? curBtn.querySelector('.long').textContent : 'Listen & Repeat';
     var cap = grp && grp.querySelector('.modes-cap');
     $('#secTag').textContent = hub || !cap ? '' : cap.textContent;
     if (!wbIsView()) $('#todayMeter').hidden = true;
@@ -6622,6 +6887,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   //  Each card goes to the sheet as soon as it is answered (the card columns of 「単語帳」 and 「フラッシュカードの記録」).
   //  Settings: the front (英語 → 意味 / 意味 → 英語), new cards a day, Word Only / Phrase Only / Both.
   //  Keys: Space opens the back, → 覚えてた, ← 覚えてない, M sound.
+  //  v8.5: はじめる shows only new cards (never seen; the daily limit); today's reviews are in ノンストップ.
   //  v8.3: ノンストップ: today's reviews, then the cards not turned over yet with no limit a day, in rounds of 100
   //  (setting: 50 / 100 / 200; a card not remembered comes back once in the round, then tomorrow).
   //  On the back of a card (keys 1–9 too) and on the result, each part of a meaning cut at 「；」「、」 can be hidden on the cards (not all of them; the meaning
@@ -6768,7 +7034,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     nonstop = nonstop === true;
     var p = fcPlan();
     var ns = nonstop ? fcNonstop(p) : null;
-    var list = nonstop ? ns.list : fcMixIn(p.due, p.fresh);
+    var list = nonstop ? ns.list : p.fresh.slice();   // v8.5: はじめる = the new cards of the day only
     if (!list.length) return;
     fc.s = { id: 'FCS' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(), front: fcFront(),
       queue: list.map(function (w) { return w.id; }), shows: {}, answers: [], firstOf: {}, total: list.length, nNew: nonstop ? ns.nNew : p.fresh.length,
@@ -7173,7 +7439,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       sl.id = 'fcSaveLine';
       stage.appendChild(sl);
       var p2 = fcPlan();
-      var more = p2.due.length + p2.fresh.length;
+      var more = p2.fresh.length;   // v8.5: the reviews are in ノンストップ
       var ns2 = fcNonstop(p2);
       var goNonstop = function () { fc.state = 'ready'; fc.result = null; fcStart(true); };
       if (R.nonstop && ns2.list.length) {   // v8.3: the next round at once
@@ -7189,9 +7455,9 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       // ready
       fc.state = 'ready';
       var plan = fcPlan();
-      var n = plan.due.length + plan.fresh.length;
+      var n = plan.fresh.length;   // v8.5: today's cards = the new cards (never seen); the reviews are in ノンストップ
       var ns = fcNonstop(plan);
-      st = n ? '今日のカードは ' + n + '枚です' : plan.total ? '今日のカードは終わりました' : '';
+      st = n ? '今日のカードは ' + n + '枚です' : plan.due.length ? '今日の新しいカードは終わりました' : plan.total ? '今日のカードは終わりました' : '';
       var opts = mk('div', 'fc-opts');
       var seg = mk('div', 'seg');
       seg.id = 'fcBookSeg';
@@ -7224,8 +7490,8 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       }
       var f2 = mk('div', 'wb-facts');
       var add = function (t) { f2.appendChild(mk('span', 'pill', t)); };
-      add('復習 ' + plan.due.length + '枚');
       add('新しいカード ' + plan.fresh.length + '枚' + (plan.freshAll > plan.fresh.length ? '（1日 ' + fcNewPerDay() + '枚まで）' : ''));
+      add('復習 ' + plan.due.length + '枚（ノンストップ）');
       add('はじめたカード ' + plan.started + ' / ' + plan.total + '枚');
       if (fcHist.length >= 10) add('最近の復習で覚えてた ' + Math.round(fcHist.reduce(function (a, b) { return a + b; }, 0) / fcHist.length * 100) + '%');
       stage.appendChild(f2);
@@ -7235,6 +7501,10 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
           e.appendChild(mk('p', 'wb-plan', 'まだカードがありません'));
           e.appendChild(mk('p', 'hint', fcBookSet() === 'phrase' ? '意味のついたフレーズがカードになります。Phrasebook でフレーズを入れるか、「Both」にしてください。' :
             '意味のついた単語とフレーズがカードになります。Wordbook で単語を入れるか、シート「単語帳」に単語リストを貼ってください。'));
+        } else if (plan.due.length) {   // v8.5
+          e.appendChild(mk('p', null, '今日の新しいカードは終わりました。'));
+          e.appendChild(mk('p', 'hint', '今日の復習 ' + plan.due.length + '枚は「ノンストップ」で出します。' +
+            (plan.freshAll && fcNewPerDay() ? '新しいカードは、明日また ' + fcNewPerDay() + '枚出します。' : '')));
         } else {
           var nx = fcNextDay();
           e.appendChild(mk('p', null, '今日めくるカードは、もうありません。おつかれさまでした。'));
@@ -7247,7 +7517,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
         stage.appendChild(e);
       }
       if (ns.list.length) {   // v8.3
-        var nl = mk('p', 'hint fc-nonstop-line', '「ノンストップ」：' + (plan.due.length ? '今日の復習のあと、' : '') + 'まだめくっていないカードを ' + fcRoundSize() +
+        var nl = mk('p', 'hint fc-nonstop-line', '「ノンストップ」：' + (plan.due.length ? '今日の復習 ' + plan.due.length + '枚を先に出し、そのあと' : '') + 'まだめくっていないカードを ' + fcRoundSize() +
           '枚ずつ、1日の数を気にせずどんどんめくります（のこり ' + ns.left + '枚）。');
         nl.id = 'fcNonstopLine';
         stage.appendChild(nl);
@@ -10489,20 +10759,21 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     homeNotes(box);
     var head = mk('div', 'hub-head');
     head.appendChild(mk('h2', null, '問題リスト'));
-    head.appendChild(mk('span', 'hint', '苦手：正答率60%未満（10問以上）・平均3点未満（2回以上）など'));
+    head.appendChild(mk('span', 'hint', 'ニガテ：全部の練習の中で、結果がいちばん低い2つ（5回以上やったもの）'));
     box.appendChild(head);
     var grid = mk('div', 'hub-list');
+    var nig = homeNigate();
     rows.forEach(function (r) {
       var c = mk('button', 'hub-card');
       c.type = 'button';
       c.setAttribute('data-view', r.v);
-      var weak = homeWeak(r.perf);
+      var weak = !!nig[r.v];   // v9.0: ニガテ = the two that go worst of all
       if (weak) c.classList.add('weak');
       var p2 = homePct(r.done, r.total);
       var unit = r.v === 'repeat' ? '文' : '問';
-      c.setAttribute('aria-label', taskName(r.v) + '。合計 ' + r.total + unit + '、進捗 ' + r.done + '/' + r.total + (weak ? '。苦手' : ''));
+      c.setAttribute('aria-label', taskName(r.v) + '。合計 ' + r.total + unit + '、進捗 ' + r.done + '/' + r.total + (weak ? '。ニガテ' : ''));
       var top = mk('span', 'hc-top');
-      top.appendChild(weak ? mk('span', 'hc-weak', '苦手') : mk('span'));
+      top.appendChild(weak ? mk('span', 'hc-weak', 'ニガテ') : mk('span'));
       var ic = mk('span', 'hc-icon');
       ic.innerHTML = taskIcon(r.v);
       top.appendChild(ic);
@@ -10548,7 +10819,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
       var old = !wb.words || Date.now() - wb.loadedAt > 30000;
       if (old && wb.load !== 'loading' && Date.now() - hubWordsTried > 30000) {
         hubWordsTried = Date.now();
-        wbLoad(!!wb.words).then(function () { if (settings.view === 'hub-words') hubRenderWords(); });
+        wbLoad(!!wb.words).then(function () { if (settings.view === 'hub-words') hubRenderWords(); else if (settings.view === 'home') homeRender(); });
       }
     }
     var info = HUB_INFO.words;
@@ -10629,9 +10900,9 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     var c = mk('button', 'hub-card');
     c.type = 'button';
     c.setAttribute('data-view', 'flashcards');
-    var today = f ? f.due + f.fresh : 0;
+    var today = f ? f.fresh : 0;   // v8.5: today's cards = the new cards; the reviews are in ノンストップ
     var p2 = f ? homePct(f.started, f.total) : 0;
-    c.setAttribute('aria-label', 'Flashcards。' + (f ? '今日のカード ' + today + '枚、はじめたカード ' + f.started + '/' + f.total : ''));
+    c.setAttribute('aria-label', 'Flashcards。' + (f ? '今日のカード ' + today + '枚、復習 ' + f.due + '枚、はじめたカード ' + f.started + '/' + f.total : ''));
     var top = mk('span', 'hc-top');
     top.appendChild(f && today ? mk('span', 'hc-weak hc-due', '今日 ' + today) : mk('span'));
     var ic = mk('span', 'hc-icon');
@@ -10646,87 +10917,279 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     foot.appendChild(mk('span', null, f ? 'はじめた ' + f.started + '/' + f.total : ''));
     foot.appendChild(mk('b', null, p2 + '%'));
     c.appendChild(foot);
-    c.appendChild(mk('span', 'hc-perf', !f ? '' : today ? '今日のカード：復習 ' + f.due + '枚・新しい ' + f.fresh + '枚' : f.total ? '今日のカードは終わりました' : ''));
+    c.appendChild(mk('span', 'hc-perf', !f ? '' : today || f.due ? '今日の新しいカード ' + f.fresh + '枚' + (f.due ? '・復習 ' + f.due + '枚（ノンストップ）' : '') :
+      f.total ? '今日のカードは終わりました' : ''));
     var pt = homePerfText(homePerf('flashcards'));
     if (pt) c.appendChild(mk('span', 'hc-perf', pt));
     c.addEventListener('click', function () { setView('flashcards'); });
     return c;
   }
 
-  // ---------- the home ----------
+  // ---------- v9.0 the home: the user's design (候補B「ノート」, Canva 12/10) ----------
+  // HOME and ⚙ (the header) / the day, 連続◯日目, 「Now ◯問」, a line in English to the next 5, and a word on a splash
+  // (its colour follows how the day goes) / today's numbers: all, and R L W S (問) and Words (個) / a card per section:
+  // done / all, ▶ くわしく (its practices; remembered), ニガテ / Words: today's words, まちがえた語 (the 復習 of the
+  // Wordbook and the Phrasebook) / one big chart of the scores with tabs / 4週間の練習 / 日ごとの記録.
+  var HOME_LETTER = { reading: 'R', listening: 'L', writing: 'W', speaking: 'S', words: 'W' };
+  var HOME_NUM_EN = ['zero', 'one', 'two', 'three', 'four', 'five'];
+  // ニガテ (the user's pick, 12/10): the two practices that go worst of all, among those done 5 times or more
+  // (right answers, or the score out of 5). Only when 3 or more can be compared. Not the word books.
+  function homeRate(perf) {
+    if (!perf) return null;
+    if (perf.p === 'score') return perf.s.length >= 5 ? homeAvg(perf.s) / 5 : null;
+    if (perf.p === 'cards' || perf.p === 'typing') return null;
+    return perf.q >= 5 ? perf.ok / perf.q : null;
+  }
+  function homeNigate() {
+    var list = [];
+    HUB_SECS.forEach(function (s) {
+      hubTasks(s).forEach(function (v) { var r = homeRate(homePerf(v)); if (r !== null) list.push({ v: v, r: r }); });
+    });
+    var out = {};
+    if (list.length < 3) return out;
+    list.sort(function (a, b) { return a.r - b.r; });
+    list.slice(0, 2).forEach(function (x) { out[x.v] = true; });
+    return out;
+  }
+  // the line in English: how many more to the next multiple of 5
+  function homeNextLine(total) {
+    if (!total) return "One question is all it takes to get going!!";
+    var goal = (Math.floor(total / 5) + 1) * 5, left = goal - total;
+    return 'Just ' + HOME_NUM_EN[left] + ' more question' + (left > 1 ? 's' : '') + ", and that'll make " + goal + '!!';
+  }
+  // the word on the splash, and its mood (the colour): cool when nothing yet or when it goes badly today
+  function homeCheer(total, words, today) {
+    var d = home.data, x = d && d.days && d.days[today] || {}, q = 0, ok = 0;
+    HUB_SECS.forEach(function (s) {
+      hubTasks(s).forEach(function (v) { var t = HUB_TASK[v]; if (t && (t.p === 'acc' || t.p === 'perfect') && x[v]) { q += x[v].q || 0; ok += x[v].ok || 0; } });
+    });
+    var yest = HUB_SECS.reduce(function (a, s) { return a + homeSecDay(s, homeAddDays(today, -1)); }, 0);
+    if (!total && !words) return { text: '今日もいこう', mood: 'cool' };
+    if (q >= 5 && ok / q < 0.6) return { text: '頑張ろう！', mood: 'cool' };
+    if (total && total >= yest) return { text: 'その調子！', mood: 'pink' };
+    return { text: 'いい感じ！', mood: 'warm' };
+  }
+  function homeSplash() {
+    var svg = '<svg class="hm-splat" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 12c4 8 6 2 10-5 1 7 0 13 7 11 6-2 9-9 13-6-4 6-9 10-3 15 5 4 13-1 16 4-6 3-14 3-12 9 2 5 10 6 9 11-6-1-11-6-15-1-3 4 2 11-2 14-4-3-6-11-11-9-5 2-3 11-8 12-3-5 0-12-6-14-6-1-9 7-15 5 2-5 9-8 6-13-3-5-12-1-15-6 6-2 13 0 13-6 0-5-8-8-6-13 5 1 9 7 14 4 4-3-1-11 3-13 5 2 3 10 7 10 5 0 4-8 9-9z"/><circle cx="17" cy="17" r="3"/><circle cx="86" cy="20" r="2.5"/><circle cx="92" cy="58" r="3.2"/><circle cx="40" cy="86" r="2.6"/><circle cx="72" cy="84" r="2"/><circle cx="8" cy="54" r="1.8"/></svg>';
+    return svg;
+  }
   function homeRender() {
     homeLoad(false);
     var box = $('#homeView');
     box.innerHTML = '';
     var d = home.data, today = homeToday();
-    // today
-    var hero = mk('section', 'booth home-hero');
-    hero.setAttribute('aria-label', '今日の練習');
-    var left = mk('div', 'hh-today');
-    left.appendChild(mk('p', 'hub-kicker', homeDayLabel(today) + 'の練習'));
     var total = HUB_SECS.reduce(function (a, s) { return a + homeSecDay(s, today); }, 0);
-    var fig = mk('p', 'hub-fig');
-    fig.appendChild(mk('b', null, d ? String(total) : '–'));
-    fig.appendChild(mk('span', null, '問'));
     var words = homeSecDay('words', today);
-    if (words) { fig.appendChild(mk('span', 'sep', '＋')); fig.appendChild(mk('span', null, '単語 ' + words + '語')); }
-    left.appendChild(fig);
-    var streak = homeStreak();
-    left.appendChild(mk('p', 'hub-msg', !d ? '' : streak > 1 ? streak + '日つづけて練習しています。' : total || words ? '今日も練習できました。' : '今日はまだです。下のセクションから選びましょう。'));
-    hero.appendChild(left);
-    var chips = mk('ul', 'hh-secs');
+    // the day
+    var top = mk('section', 'hm-today');
+    top.setAttribute('aria-label', '今日');
+    var row = mk('div', 'hm-date-row');
+    row.appendChild(mk('b', 'hm-date', homeDayLabel(today)));
+    if (d) {
+      var streak = homeStreak(), st = mk('span', 'hm-streak');
+      if (streak && (total || words)) { st.appendChild(document.createTextNode('連続 ')); st.appendChild(mk('em', null, String(streak))); st.appendChild(document.createTextNode(' 日目！')); }
+      else if (streak) { st.appendChild(document.createTextNode('きのうまで ')); st.appendChild(mk('em', null, String(streak))); st.appendChild(document.createTextNode(' 日連続！')); }
+      else st.textContent = '今日から連続記録スタート！';
+      row.appendChild(st);
+    }
+    top.appendChild(row);
+    top.appendChild(mk('p', 'hm-now', 'Now ' + (d ? total : '–') + '問'));
+    var line = mk('p', 'hm-next');
+    var en = mk('span', 'hm-en', d ? homeNextLine(total) : '');
+    en.lang = 'en';
+    line.appendChild(en);
+    if (d) {
+      var ch = homeCheer(total, words, today);
+      var cheer = mk('span', 'hm-cheer');
+      cheer.id = 'homeCheer';
+      cheer.setAttribute('data-mood', ch.mood);
+      cheer.innerHTML = homeSplash();
+      cheer.appendChild(mk('span', 'hm-cheer-tx', ch.text));
+      line.appendChild(cheer);
+    }
+    top.appendChild(line);
+    box.appendChild(top);
+    // today's numbers
+    var counts = mk('div', 'hm-counts');
+    counts.setAttribute('aria-label', '今日の数');
+    var tb = mk('div', 'hm-total');
+    tb.appendChild(mk('b', null, d ? String(total) : '–'));
+    tb.appendChild(mk('span', null, '問'));
+    tb.setAttribute('title', '今日解いた問題（Words をのぞく）');
+    counts.appendChild(tb);
     HUB_SECS.concat(['words']).forEach(function (s) {
-      var li = mk('li', null);
-      li.setAttribute('data-sec', s);
-      li.appendChild(mk('span', 'nm', HUB_INFO[s].name));
-      li.appendChild(mk('b', null, d ? homeSecDay(s, today) + (s === 'words' ? '語' : '問') : '–'));
-      chips.appendChild(li);
+      var c = mk('div', 'hm-count');
+      c.setAttribute('data-sec', s);
+      c.appendChild(mk('span', 'hm-letter', HOME_LETTER[s]));
+      var n = mk('span', 'hm-n', d ? String(homeSecDay(s, today)) : '–');
+      n.appendChild(mk('small', null, s === 'words' ? '個' : '問'));
+      c.appendChild(n);
+      c.appendChild(mk('span', 'hm-name', HUB_INFO[s].name));
+      counts.appendChild(c);
     });
-    hero.appendChild(chips);
-    box.appendChild(hero);
+    box.appendChild(counts);
     homeNotes(box);
     // the sections
-    var grid = mk('div', 'home-secs');
-    HUB_SECS.forEach(function (s) {
-      var rows = hubTasks(s).map(homeTaskRow);
-      var dn = rows.reduce(function (a, r) { return a + r.done; }, 0), tt = rows.reduce(function (a, r) { return a + r.total; }, 0);
-      var weak = rows.filter(function (r) { return homeWeak(r.perf); }).map(function (r) { return taskName(r.v); });
-      var c = mk('button', 'home-sec');
-      c.type = 'button';
-      c.setAttribute('data-sec', s);
-      var top = mk('span', 'hc-top');
-      top.appendChild(mk('span', 'hs-name', HUB_INFO[s].name));
-      var ic = mk('span', 'hc-icon');
-      ic.innerHTML = HUB_INFO[s].icon;
-      top.appendChild(ic);
-      c.appendChild(top);
-      c.appendChild(mk('span', 'hc-total', HUB_INFO[s].kicker));
-      c.appendChild(homeMeter(homePct(dn, tt), '解答完了 ' + dn + ' / ' + tt + '問'));
-      var foot = mk('span', 'hc-foot');
-      foot.appendChild(mk('span', null, dn + ' / ' + tt + '問'));
-      foot.appendChild(mk('b', null, homePct(dn, tt) + '%'));
-      c.appendChild(foot);
-      c.appendChild(mk('span', 'hc-perf' + (weak.length ? ' warn' : ''), weak.length ? '苦手：' + weak.join('・') : d ? '今日 ' + homeSecDay(s, today) + '問' : ''));
-      c.addEventListener('click', function () { setView('hub-' + s); });
-      grid.appendChild(c);
-    });
-    var wc = mk('button', 'home-sec');
-    wc.type = 'button';
-    wc.setAttribute('data-sec', 'words');
-    var wtop = mk('span', 'hc-top');
-    wtop.appendChild(mk('span', 'hs-name', 'Words'));
-    var wic = mk('span', 'hc-icon');
-    wic.innerHTML = HUB_INFO.words.icon;
-    wtop.appendChild(wic);
-    wc.appendChild(wtop);
-    wc.appendChild(mk('span', 'hc-total', HUB_INFO.words.kicker));
-    var wn = d && d.tasks ? WORD_TASKS.reduce(function (a, v) { return a + (d.tasks[v] ? d.tasks[v].n : 0); }, 0) : 0;
-    wc.appendChild(mk('span', 'hc-perf', d ? '今日 ' + homeSecDay('words', today) + '語' + (wn ? '・これまで ' + wn + '回' : '') : 'わからなかった単語とフレーズを覚える'));
-    wc.addEventListener('click', function () { setView('hub-words'); });
-    grid.appendChild(wc);
+    var nig = homeNigate();
+    var grid = mk('div', 'hm-secs');
+    HUB_SECS.forEach(function (s) { grid.appendChild(homeSecCard(s, nig)); });
+    grid.appendChild(homeWordsCard());
     box.appendChild(grid);
     if (typeof homeRenderCharts === 'function') homeRenderCharts(box);
     homeRenderLog(box);
+  }
+  function homeTitle(s, name) {
+    var h = mk('h2', 'hm-sec-title');
+    h.id = 'hmT-' + s;
+    var b = mk('button', 'hm-title-btn');
+    b.type = 'button';
+    b.title = name + ' のページを開く';
+    b.appendChild(mk('span', 'fl', name.charAt(0)));
+    b.appendChild(document.createTextNode(name.slice(1)));
+    b.addEventListener('click', function () { setView('hub-' + s); });
+    h.appendChild(b);
+    return h;
+  }
+  // a section: done / all, ▶ くわしく (the practices, with what is going and the ニガテ), and ニガテ
+  function homeSecCard(s, nig) {
+    var rows = hubTasks(s).map(homeTaskRow);
+    var dn = rows.reduce(function (a, r) { return a + r.done; }, 0), tt = rows.reduce(function (a, r) { return a + r.total; }, 0);
+    var pct = homePct(dn, tt), name = HUB_INFO[s].name;
+    var open = !!settings.homeOpen[s];
+    var c = mk('section', 'hm-sec' + (open ? ' open' : ''));
+    c.setAttribute('data-sec', s);
+    c.setAttribute('aria-labelledby', 'hmT-' + s);
+    c.appendChild(homeTitle(s, name));
+    c.appendChild(homeMeter(pct, '解いた問題 ' + dn + ' / ' + tt + '問'));
+    var nums = mk('div', 'hm-nums');
+    nums.appendChild(mk('span', 'hm-of', dn + ' / ' + tt));
+    nums.appendChild(mk('b', 'hm-pct', pct + '%'));
+    c.appendChild(nums);
+    var act = mk('div', 'hm-act');
+    var more = mk('button', 'hm-more');
+    more.type = 'button';
+    more.setAttribute('aria-expanded', String(open));
+    more.setAttribute('aria-controls', 'hmD-' + s);
+    more.appendChild(mk('i', 'tri'));
+    more.appendChild(document.createTextNode('くわしく'));
+    more.addEventListener('click', function () {
+      settings.homeOpen[s] = !settings.homeOpen[s];
+      saveSettings();
+      var nc = homeSecCard(s, homeNigate());
+      c.parentNode.replaceChild(nc, c);
+      nc.querySelector('.hm-more').focus();
+    });
+    act.appendChild(more);
+    if (rows.some(function (r) { return nig[r.v]; })) act.appendChild(mk('span', 'hm-nigate', 'ニガテ'));
+    c.appendChild(act);
+    if (open) {
+      var det = mk('div', 'hm-detail');
+      det.id = 'hmD-' + s;
+      rows.forEach(function (r) {
+        var b = mk('button', 'hm-task');
+        b.type = 'button';
+        b.setAttribute('data-view', r.v);
+        var ic = mk('span', 'hm-ico');
+        ic.innerHTML = taskIcon(r.v);
+        b.appendChild(ic);
+        var tx = mk('span', 'hm-task-tx');
+        tx.appendChild(mk('b', null, taskName(r.v)));
+        var pt = homePerfText(r.perf);
+        tx.appendChild(mk('small', null, (r.total ? r.done + ' / ' + r.total + (r.v === 'repeat' ? '文' : '問') : settings.sheetUrl ? 'まだ問題がないよ' : 'シートにつなぐと出るよ') + (pt ? '・' + pt : '')));
+        b.appendChild(tx);
+        if (nig[r.v]) b.appendChild(mk('span', 'hm-nigate sm', 'ニガテ'));
+        b.addEventListener('click', function () { setView(r.v); });
+        det.appendChild(b);
+      });
+      var pg = mk('button', 'hm-page', name + ' のページへ →');
+      pg.type = 'button';
+      pg.addEventListener('click', function () { setView('hub-' + s); });
+      det.appendChild(pg);
+      c.appendChild(det);
+    }
+    return c;
+  }
+  // Words: today's words, and the words missed (the 復習 of the Wordbook and the Phrasebook)
+  var homeWordsTried = 0;
+  function homeMissed() {
+    if (!wb.words) return [];
+    var out = [];
+    [['word', 'wordbook'], ['phrase', 'phrasebook']].forEach(function (k) {
+      wbBookWords(k[0]).forEach(function (w) { if (w.state === 'review' && wbHasMeaning(w)) out.push({ w: w, view: k[1] }); });
+    });
+    return out.sort(function (a, b) { var x = String(a.w.last || ''), y = String(b.w.last || ''); return x < y ? 1 : x > y ? -1 : 0; });
+  }
+  function homeWordsCard() {
+    if (settings.sheetUrl && wbServer()) {
+      wbFromCache();
+      var old = !wb.words || Date.now() - wb.loadedAt > 30000;
+      if (old && wb.load !== 'loading' && Date.now() - homeWordsTried > 30000) {
+        homeWordsTried = Date.now();
+        wbLoad(!!wb.words).then(function () {
+          var cur = document.querySelector('#homeView .hm-words');
+          if (settings.view === 'home' && cur) cur.parentNode.replaceChild(homeWordsCard(), cur);
+          else if (homeIsView()) homeRenderCurrent();   // moved on to a section page meanwhile
+        });
+      }
+    }
+    var c = mk('section', 'hm-sec hm-words');
+    c.setAttribute('data-sec', 'words');
+    c.setAttribute('aria-labelledby', 'hmT-words');
+    c.appendChild(homeTitle('words', 'Words'));
+    var t = mk('p', 'hm-wtoday');
+    t.appendChild(mk('b', null, '今日'));
+    t.appendChild(mk('span', 'big', home.data ? String(homeSecDay('words', homeToday())) : '–'));
+    t.appendChild(mk('b', null, '個'));
+    c.appendChild(t);
+    if (!wb.words) {
+      c.appendChild(mk('p', 'hm-wnote', !settings.sheetUrl ? 'スプレッドシートにつなぐと、まちがえた語がここに出るよ。' :
+        wbServer() ? '単語帳を読み込んでいるところ…' : '単語帳を使うには、シートのコードを新しい版にしてね。'));
+      return c;
+    }
+    var miss = homeMissed();
+    if (!miss.length) {
+      c.appendChild(mk('p', 'hm-wnote', 'まちがえた語はないよ。いい感じ！'));
+      return c;
+    }
+    var open = !settings.homeOpen.missHide;
+    var pill = mk('button', 'hm-pill');
+    pill.type = 'button';
+    pill.id = 'homeMissed';
+    pill.setAttribute('aria-expanded', String(open));
+    pill.innerHTML = '<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M339.5-108Q274-136 225-185t-77-114.5Q120-365 120-440q0-13 8.5-21.5T150-470q13 0 21.5 8.5T180-440q0 125 87.5 212.5T480-140q125 0 212.5-87.5T780-440q0-125-85-212.5T485-740h-22l52 52q9 9 9 21t-9 21q-9 9-21 9t-21-9L368-751q-9-9-9-21t9-21l106-106q8-8 20.5-8t20.5 8q8 8 8 20.5t-8 20.5l-58 58h23q75 0 140.5 28T735-695q49 49 77 114.5T840-440q0 75-28 140.5T735-185q-49 49-114.5 77T480-80q-75 0-140.5-28Z"/></svg>';
+    pill.appendChild(document.createTextNode('まちがえた語 ' + miss.length));
+    pill.addEventListener('click', function () {
+      settings.homeOpen.missHide = open;
+      saveSettings();
+      var nc = homeWordsCard();
+      c.parentNode.replaceChild(nc, c);
+      var p2 = nc.querySelector('#homeMissed');
+      if (p2) p2.focus();
+    });
+    c.appendChild(pill);
+    if (open) {
+      var list = mk('div', 'hm-wlist');
+      miss.slice(0, 3).forEach(function (x) {
+        var r = mk('div', 'hm-wrow');
+        var e = mk('span', 'en', x.w.en);
+        e.lang = 'en';
+        r.appendChild(e);
+        r.appendChild(mk('span', 'ja', x.w.ja));
+        list.appendChild(r);
+      });
+      var go = mk('button', 'hm-wlink', miss.length + '語まとめて復習しよう！');
+      go.type = 'button';
+      go.id = 'homeMissGo';
+      var view = miss.some(function (x) { return x.view === 'wordbook'; }) ? 'wordbook' : 'phrasebook';
+      go.addEventListener('click', function () {
+        settings[view === 'wordbook' ? 'wbTab' : 'pbTab'] = 'review';
+        saveSettings();
+        setView(view);
+      });
+      list.appendChild(go);
+      c.appendChild(list);
+    }
+    return c;
   }
   // the records day by day: what was done in each section, and how much
   function homeRenderLog(box) {
@@ -10789,14 +11252,12 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
 
   // =====================================================================
   //  v7.0 Home: the charts (between the section cards and 「日ごとの記録」)
-  //  「点数の伸び」: a small line chart for each scored task (Write an Email, Academic Discussion, Interview), all on
-  //    the same 0-5 scale, each in the colour of its section. Hover, or focus and the arrow keys, show each score.
+  //  v9.0: the scores in one big chart with tabs (homeRenderCharts below); before, a small chart for each.
   //  「4週間の練習」: the last 28 days as a grid, one row per section (Words in words). The deeper the colour, the
   //    more was done that day, compared with that row's busiest day. It is a real table, so a screen reader can read
   //    it; the arrow keys move from day to day. 「日ごとの記録」 below says the same in words.
   // =====================================================================
   var SVG_NS = 'http://www.w3.org/2000/svg';
-  var HOME_SCORE_TASKS = [['email', 'writing'], ['discuss', 'writing'], ['interview', 'speaking']];
   function svgEl(tag, attrs, parent) {
     var e = document.createElementNS(SVG_NS, tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -10822,58 +11283,115 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     tip.style.top = y + 'px';
   }
   function chartTipHide(card) { var t = card.querySelector('.chart-tip'); if (t) t.hidden = true; }
+  // v9.0: one big chart of the scores, a tab per scored practice (Email Phrases: Coming soon — its marks are 3 levels,
+  // a score will come later). The last 10 scores, 0-5, a smooth line; hover, or focus and the arrow keys, show each.
+  var HOME_CHART_TABS = [['interview', 'Interview & Speak'], ['email', 'Write an Email'], ['discuss', 'Academic Discussion'], ['phrase', 'Email Phrases']];
   function homeRenderCharts(box) {
     var d = home.data;
-    if (!d) return;
-    var sec = mk('section', 'home-chart');
-    sec.setAttribute('aria-label', '点数の伸び');
-    var head = mk('div', 'hub-head');
-    head.appendChild(mk('h2', null, '点数の伸び'));
-    head.appendChild(mk('span', 'hint', '0〜5点。採点されたものを古い順に'));
-    sec.appendChild(head);
-    var grid = mk('div', 'chart-grid');
-    sec.appendChild(grid);
-    box.appendChild(sec);
-    // all the cards first, then the lines: each chart is drawn for the width its card has in the finished row
-    var todo = [];
-    HOME_SCORE_TASKS.forEach(function (x) {
-      var list = (d.scores || []).filter(function (s) { return s.t === x[0]; });
-      var card = mk('div', 'chart-card');
-      card.setAttribute('data-sec', x[1]);
-      card.setAttribute('data-task', x[0]);
-      card.appendChild(mk('h3', null, taskName(x[0])));
-      grid.appendChild(card);
-      if (!list.length) { card.appendChild(mk('p', 'chart-empty', 'まだ点数がありません。採点されると、ここに線が出ます。')); return; }
-      var avg = Math.round(homeAvg(list.map(function (s) { return s.s; })) * 10) / 10;
-      card.appendChild(mk('p', 'chart-sum', '最新 ' + ivScoreText(list[list.length - 1].s) + '点・平均 ' + avg + '点・' + list.length + '回'));
-      todo.push([card, list, avg]);
+    var sec = mk('section', 'hm-chart');
+    sec.setAttribute('aria-label', '点数の流れ');
+    var tabs = mk('div', 'hm-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '点数を見る練習');
+    var body = mk('div', 'hm-chart-body');
+    body.id = 'homeChartBody';
+    body.setAttribute('role', 'tabpanel');
+    HOME_CHART_TABS.forEach(function (t) {
+      var b = mk('button', 'hm-tab');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-task', t[0]);
+      if (t[0] === 'phrase') {
+        b.disabled = true;
+        b.setAttribute('aria-selected', 'false');
+        b.appendChild(document.createTextNode(t[1]));
+        b.appendChild(mk('small', null, 'Coming soon'));
+        b.title = 'Email Phrases の点数は、これから作るよ';
+      } else {
+        b.textContent = t[1];
+        b.setAttribute('aria-selected', String(settings.homeChart === t[0]));
+        b.setAttribute('aria-controls', 'homeChartBody');
+        b.addEventListener('click', function () {
+          settings.homeChart = t[0];
+          saveSettings();
+          Array.prototype.forEach.call(tabs.querySelectorAll('.hm-tab[data-task]'), function (x) {
+            if (!x.disabled) x.setAttribute('aria-selected', String(x.getAttribute('data-task') === t[0]));
+          });
+          homeDrawChart(body);
+        });
+      }
+      tabs.appendChild(b);
     });
-    todo.forEach(function (x) { homeScoreChart(x[0], x[1], x[2]); });
-    homeActivity(box, d);
+    sec.appendChild(tabs);
+    sec.appendChild(body);
+    box.appendChild(sec);
+    homeDrawChart(body);
+    if (d) homeActivity(box, d);
   }
-  function homeScoreChart(card, list, avg) {
-    var W = Math.max(200, Math.floor(card.clientWidth - 32)), H = 156;
-    var padL = 22, padR = 30, padT = 12, padB = 24;
+  function homeTrend(list) {
+    if (list.length < 2) return null;
+    var h = Math.floor(list.length / 2), a = list.slice(0, h), b = list.slice(list.length - h);
+    var diff = homeAvg(b.map(function (x) { return x.s; })) - homeAvg(a.map(function (x) { return x.s; }));
+    if (diff >= 0.2) return { text: '前より伸びてる！', mood: 'up' };
+    if (diff <= -0.2) return { text: 'ここから巻き返そう', mood: 'down' };
+    return { text: 'キープできてる！', mood: 'keep' };
+  }
+  function homeDrawChart(body) {
+    body.innerHTML = '';
+    var v = settings.homeChart, d = home.data;
+    var head = mk('div', 'hm-chart-head');
+    var cap = mk('p', 'hm-cap');
+    cap.appendChild(document.createTextNode(taskName(v) + ' の点数（1問の平均・'));
+    cap.appendChild(mk('span', 'hl', '5点満点'));
+    cap.appendChild(document.createTextNode('、最近10回）'));
+    head.appendChild(cap);
+    var list = d ? (d.scores || []).filter(function (x) { return x.t === v; }).slice(-10) : [];
+    var tr = homeTrend(list);
+    if (tr) {
+      var note = mk('p', 'hm-trend', tr.text);
+      note.setAttribute('data-mood', tr.mood);
+      head.appendChild(note);
+    }
+    body.appendChild(head);
+    if (!d) { body.appendChild(mk('p', 'chart-empty', settings.sheetUrl ? '記録を読み込んでいるところ…' : 'スプレッドシートにつなぐと、点数の流れがここに出るよ。')); return; }
+    if (!list.length) { body.appendChild(mk('p', 'chart-empty', 'まだ点数がないよ。採点されると、ここに線が出るよ。')); return; }
+    homeBigChart(body, list);
+  }
+  function homeSmooth(pts) {
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ' C' + c1[0].toFixed(1) + ' ' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  function homeBigChart(card, list) {
+    var W = Math.max(280, Math.floor(card.clientWidth)), H = W < 520 ? 220 : 270;
+    var padL = 30, padR = W < 520 ? 22 : 74, padT = 14, padB = 34;
     var pw = W - padL - padR, ph = H - padT - padB, n = list.length;
-    var xAt = function (i) { return padL + (n === 1 ? pw / 2 : pw * i / (n - 1)); };
+    var xAt = function (i) { return padL + 14 + (n === 1 ? (pw - 28) / 2 : (pw - 28) * i / (n - 1)); };
     var yAt = function (s) { return padT + ph * (1 - Math.max(0, Math.min(5, Number(s))) / 5); };
-    var name = taskName(card.getAttribute('data-task'));
-    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'score-svg', role: 'img', tabindex: '0',
-      'aria-label': name + 'の点数：' + n + '回。最初 ' + ivScoreText(list[0].s) + '点、最新 ' + ivScoreText(list[n - 1].s) + '点、平均 ' + avg + '点。矢印キーで1回ずつ見られます' }, null);
+    var name = taskName(settings.homeChart);
+    var md = function (ymd) { var dt = new Date(ymd + 'T00:00:00Z'); return (dt.getUTCMonth() + 1) + '/' + dt.getUTCDate(); };
+    var avg = Math.round(homeAvg(list.map(function (p) { return p.s; })) * 10) / 10;
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'score-svg big', role: 'img', tabindex: '0',
+      'aria-label': name + 'の点数（最近' + n + '回）：最初 ' + ivScoreText(list[0].s) + '点、最新 ' + ivScoreText(list[n - 1].s) + '点、平均 ' + avg + '点。矢印キーで1回ずつ見られるよ' }, null);
     for (var g = 0; g <= 5; g++) {
       svgEl('line', { x1: padL, x2: padL + pw, y1: yAt(g), y2: yAt(g), class: 'grid' }, svg);
-      svgEl('text', { x: padL - 7, y: yAt(g) + 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = String(g);
+      svgEl('text', { x: padL - 10, y: yAt(g) + 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = String(g);
     }
-    svgEl('path', { d: list.map(function (p, i) { return (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(p.s).toFixed(1); }).join(' '), class: 'line' }, svg);
+    var every = W < 520 && n > 5 ? 2 : 1;
     list.forEach(function (p, i) {
-      if (n <= 40 || i === n - 1) svgEl('circle', { cx: xAt(i), cy: yAt(p.s), r: 4, class: 'dot' }, svg);
+      if (i % every === 0 || i === n - 1) svgEl('text', { x: xAt(i), y: H - 8, class: 'xl', 'text-anchor': 'middle' }, svg).textContent = md(p.d);
     });
-    svgEl('text', { x: xAt(n - 1) + 9, y: yAt(list[n - 1].s) + 4, class: 'end' }, svg).textContent = ivScoreText(list[n - 1].s);
-    var md = function (ymd) { var dt = new Date(ymd + 'T00:00:00Z'); return (dt.getUTCMonth() + 1) + '/' + dt.getUTCDate(); };
-    svgEl('text', { x: xAt(0), y: H - 6, class: 'xl', 'text-anchor': n === 1 ? 'middle' : 'start' }, svg).textContent = md(list[0].d);
-    if (n > 1) svgEl('text', { x: xAt(n - 1), y: H - 6, class: 'xl', 'text-anchor': 'end' }, svg).textContent = md(list[n - 1].d);
+    var pts = list.map(function (p, i) { return [xAt(i), yAt(p.s)]; });
+    if (n > 1) svgEl('path', { d: homeSmooth(pts), class: 'line' }, svg);
+    pts.forEach(function (pt, i) { svgEl('circle', { cx: pt[0], cy: pt[1], r: i === n - 1 ? 7 : 4.6, class: i === n - 1 ? 'dot last' : 'dot' }, svg); });
+    var lx = pts[n - 1][0], ly = pts[n - 1][1];
+    svgEl('text', { x: W < 520 ? lx - 10 : lx - 12, y: ly + (ly > padT + ph - 30 ? -16 : 28), class: 'end', 'text-anchor': 'end' }, svg).textContent = '最新 ' + ivScoreText(list[n - 1].s) + '点';
     var cross = svgEl('line', { class: 'cross', y1: padT, y2: padT + ph, visibility: 'hidden' }, svg);
-    var hi = svgEl('circle', { r: 6, class: 'dot hi', visibility: 'hidden' }, svg);
+    var hi = svgEl('circle', { r: 8, class: 'dot hi', visibility: 'hidden' }, svg);
     var hit = svgEl('rect', { x: Math.max(0, padL - 12), y: 0, width: pw + 24, height: H, class: 'hit' }, svg);
     card.appendChild(svg);
     var cur = -1;
@@ -10888,7 +11406,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     var hide = function () { cross.setAttribute('visibility', 'hidden'); hi.setAttribute('visibility', 'hidden'); chartTipHide(card); };
     hit.addEventListener('pointermove', function (e) {
       var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
-      show(n === 1 ? 0 : Math.round((x - padL) / pw * (n - 1)));
+      show(n === 1 ? 0 : Math.round((x - padL - 14) / (pw - 28) * (n - 1)));
     });
     hit.addEventListener('pointerleave', function () { if (document.activeElement !== svg) hide(); });
     svg.addEventListener('focus', function () { show(cur < 0 ? n - 1 : cur); });
@@ -11490,6 +12008,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     $('#optFcNew').value = String(settings.fcNew);
     $('#optFcRound').value = String(settings.fcRound);
     $('#optScale').value = String(settings.uiScale || 100);
+    $('#optTheme').value = settings.theme;
     $('#optWrTimer').checked = settings.wrTimer !== false;
     if (document.activeElement !== $('#sheetUrl')) $('#sheetUrl').value = settings.sheetUrl || '';
   }
@@ -11540,6 +12059,7 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     onChange('#optWrTimer', function (t) { settings.wrTimer = t.checked; });
     onChange('#optWbSound', function (t) { settings.wbSound = t.checked; if (!t.checked) stopSpeech(); });
     onChange('#optScale', function (t) { settings.uiScale = Number(t.value) || 100; applyUiScale(); modesArrows(); });
+    onChange('#optTheme', function (t) { settings.theme = t.value; applyTheme(); if (homeIsView()) homeRenderCurrent(); });
     onChange('#optWbVoice', function (t) { settings.wbVoice = t.value; stopSpeech(); });
     onChange('#optFcBook', function (t) { settings.fcBook = t.value; });
     onChange('#optFcFront', function (t) { settings.fcFront = t.value === 'ja' ? 'ja' : 'en'; });
@@ -11670,6 +12190,13 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
     }
     $('#openHome').addEventListener('click', function () { setView('home'); });
     modesBindScroll();
+    // v9.0: the thin menu: the names come back as tips on the icons
+    for (var mt = 0; mt < modeBtns.length; mt++) {
+      var lg = modeBtns[mt].querySelector('.long');
+      if (lg && !modeBtns[mt].title) modeBtns[mt].title = lg.textContent;
+    }
+    $('#menuMini').addEventListener('click', function () { settings.menuMini = !settings.menuMini; saveSettings(); applyMenuMini(); modesArrows(); });
+    applyMenuMini();
     $('#repeatEnd').addEventListener('click', function () { home.at = 0; setView('hub-speaking'); });
 
     document.addEventListener('keydown', function (e) {

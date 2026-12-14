@@ -1129,6 +1129,11 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
 @media (hover: none) { .fc-tap { font-size: .84rem; } }
 .fc-say { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .fc-answers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px; flex: 1 1 100%; }
+.fc-answers.three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); }   /* v10.10: 覚えてない・一部覚えてた・全部覚えてた */
+.btn.fc-part-btn { border: 2px solid color-mix(in srgb, var(--sec-writing) 55%, var(--line)); background: color-mix(in srgb, var(--sec-writing) 10%, var(--surface)); }
+.btn.fc-part-btn:hover { background: color-mix(in srgb, var(--sec-writing) 18%, var(--surface)); }
+.fc-note.part { background: color-mix(in srgb, var(--sec-writing) 10%, var(--surface)); }
+.chip-s.part { background: color-mix(in srgb, var(--sec-writing) 18%, var(--surface)); color: var(--ink); }
 .fc-answers .btn { min-height: 62px; font-size: 1.05rem; justify-content: center; }
 .btn.fc-no { border: 2px solid color-mix(in srgb, var(--miss) 55%, var(--line)); background: color-mix(in srgb, var(--miss) 8%, var(--surface)); }
 .btn.fc-no svg.i { color: var(--miss); }
@@ -1153,6 +1158,9 @@ button.fc-card:focus-visible { outline: 3px solid var(--sec); outline-offset: 3p
   .fc-card { min-height: 200px; padding: 26px 14px 18px; }
   .fc-answers .btn { min-height: 64px; white-space: nowrap; padding-inline: 10px; }
   .fc-answers .btn .kbd { display: none; }   /* no arrow keys on a phone: 覚えてた・覚えてない stay on one line */
+  .fc-answers.three { gap: 6px; }   /* v10.10: three answers side by side: the words may take two lines, the icons go */
+  .fc-answers.three .btn { white-space: normal; font-size: .92rem; line-height: 1.25; padding-inline: 6px; text-align: center; }
+  .fc-answers.three .btn svg.i { display: none; }
   .fc-note { font-size: .8rem; }
 }
 /* ================= v9.0 notebook layer: 候補B「ノート」 as the user drew it in Canva (12/10) =================
@@ -1479,15 +1487,29 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 @media (max-width: 520px) { .acct-lbl { flex-basis: 100%; } }
 
 /* v10.5: which wordbook — the rack (洋服掛け): titles hanging on a rail, slid sideways */
-.wb-rack { margin: 8px 0 12px; min-width: 0; max-width: 100%; overflow: hidden; }
-.rack-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
-.rack-now { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
-  font: inherit; font-weight: 700; padding: 6px 14px; cursor: pointer; }
-.rack-now:hover { border-color: var(--sec-words); }
-.rack-hook { display: inline-block; width: 12px; height: 9px; border: 2px solid currentColor; border-bottom: 0; border-radius: 12px 12px 0 0; position: relative; top: 2px; }
-.rack-caret { font-size: .8rem; color: var(--muted); }
+.wb-rack { margin: 12px 0 14px; min-width: 0; max-width: 100%; overflow: hidden; }
+/* v10.10: the bar is a box like the counts above (2px, 16px corners), the wordbook in use in big letters, 「切り替える」 at the right */
+.rack-bar { display: grid; gap: 8px; border: 2px solid var(--pen); border-radius: 16px; background: var(--surface); padding: 12px 14px 12px 20px; }
+.rack-bar.open { border-color: var(--sec-words); }
+.rack-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; width: 100%; border: 0; background: transparent; color: var(--ink);
+  font: inherit; text-align: left; padding: 0; cursor: pointer; border-radius: 10px; }
+.rack-now:focus-visible { outline: 2px solid var(--sec-words); outline-offset: 4px; }
+.rack-cap { grid-column: 1; font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.rack-title { grid-column: 1; display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
+.rack-name { min-width: 0; overflow-wrap: anywhere; }
+.rack-switch { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 18px; white-space: nowrap;
+  border: 2px solid var(--sec-words); border-radius: 999px; background: color-mix(in srgb, var(--sec-words) 10%, var(--surface)); font-weight: 700; font-size: .95rem; }
+.rack-now:hover .rack-switch { background: color-mix(in srgb, var(--sec-words) 20%, var(--surface)); }
+.rack-hook { display: inline-block; flex: 0 0 auto; width: 16px; height: 11px; border: 3px solid var(--sec-words); border-bottom: 0; border-radius: 14px 14px 0 0; position: relative; top: 3px; }
+.rack-caret { font-size: 1rem; color: var(--sec-words); }
+.rack-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .rack-mix-now { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .rack-edit { font-size: .85rem; }
+@media (max-width: 520px) {
+  .rack-bar { padding: 10px 10px 10px 14px; }
+  .rack-title { font-size: 1.2rem; gap: 8px; }
+  .rack-switch { min-height: 44px; padding: 6px 12px; font-size: .88rem; }
+}
 .rack-rail { position: relative; max-width: 100%; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin-top: 10px;
   padding: 22px 6px 10px; border-top: 3px solid var(--ink); border-radius: 2px; }
 .rack-card { flex: 0 0 auto; scroll-snap-align: center; position: relative; min-width: 128px; max-width: 200px; min-height: 76px; padding: 12px 14px;
@@ -1528,6 +1550,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .ai-plan-card:hover { border-color: var(--pen); }
 .ai-plan-uses .nw { white-space: nowrap; }
+/* v10.10: what an upgrade costs now (said plainly before the button) */
+.ai-change-sum { margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--sec-words, var(--sec)) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--sec-words, var(--sec)) 35%, var(--line)); font-size: .9rem; line-height: 1.6; }
 .ai-plan-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ai-plan-card.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); box-shadow: inset 0 0 0 1px var(--accent); }
 .ai-plan-name { font-size: 1rem; }
@@ -1581,6 +1605,12 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 .legal table.ai-doc-plans th, .legal table.ai-doc-plans td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
 .legal table.ai-doc-plans th { background: var(--surface-2); }
 @media (max-width: 520px) { .legal dl.tokusho { grid-template-columns: 1fr; gap: 2px; } .legal dl.tokusho dd { margin-bottom: 8px; } }
+
+/* v10.10: the old copy (GitHub Pages): the app moved to the production page */
+.site-moved { border-color: color-mix(in srgb, var(--sec-words) 55%, var(--line)); background: color-mix(in srgb, var(--sec-words) 8%, var(--surface)); }
+.site-moved .sm-text { margin: 0; line-height: 1.6; }
+.site-moved .sm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-moved .sm-go { text-decoration: none; flex: 0 1 auto; min-height: 46px; font-size: 1rem; padding: 9px 20px; }
 
 </style>
 </head>
@@ -1712,6 +1742,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   </header>
 
   <div id="envNotice" class="notice warn" hidden></div>
+  <div id="siteMoved" class="notice site-moved" hidden></div>
   <div id="notice" class="notice" hidden role="alert"></div>
 
   <div class="view home-view" id="homeView" hidden></div>
@@ -1922,7 +1953,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v10.9　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#tokusho">特定商取引法に基づく表記</a>・<a href="#contact">問い合わせ</a></span></footer>
+  <footer>En Skill Enhancer v10.10　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#tokusho">特定商取引法に基づく表記</a>・<a href="#contact">問い合わせ</a></span></footer>
 </div>
 </div>
 
@@ -3711,6 +3742,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (!ivServerVersion()) return sheetState === 'loading' ? 'loading' : 'sheetErr';
       return ivSets().length ? '' : 'noSets';
     }
+    if (!aiSheetScoring()) return 'needAI';   // v10.10: the sheet and its scoring program: the administrator's only
     if (!settings.sheetUrl) return 'noSheet';
     var v = ivServerVersion();
     if (!v) return sheetState === 'loading' ? 'loading' : 'sheetErr';
@@ -5507,6 +5539,12 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // v10.5: the wordbook is in the account (wbaOn) or on the sheet
   function wbServer() { return (typeof wbaOn === 'function' && wbaOn()) || !!(sheetCache && sheetCache.url === settings.sheetUrl && sheetCache.wordbook); }
   function wbAcct() { return typeof wbaOn === 'function' && wbaOn(); }
+  // v10.10: while the wordbook is in the account, the home's numbers of the Words are counted there (like the sheet's
+  // 「単語帳の記録」: one per word, right = the first typing, or no miss in the choices when there is no spelling)
+  function wbAcctCount(r, right) {
+    if (!wbAcct() || typeof acctRecord !== 'function' || !r.items.length) return;
+    acctRecord(r.book === 'phrase' ? 'phrasebook' : 'wordbook', r.items.length, r.items.length, right);
+  }
   function wbGate() {
     if (wbAcct()) return wb.words ? '' : wb.load === 'err' ? 'loadErr' : 'loading';
     if (!settings.sheetUrl) return FIREBASE_CONFIG && srvCan() ? 'login' : 'noSheet';
@@ -5517,6 +5555,12 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     return '';
   }
   function wbRunning() { return !!wb.round && ['learn', 'choose', 'type'].indexOf(wb.state) >= 0; }
+  // v10.10: words waiting for a meaning in a sheet's wordbook: the scoring program is the administrator's only; anyone
+  // else gets the meanings from the AI plan once the wordbook is in the account (settings → アカウント → 移す)
+  function wbSheetWaitLine(adminText) {
+    if (typeof aiSheetScoring === 'function' && aiSheetScoring()) return adminText;
+    return '意味は、ログインして単語帳をアカウントに移す（設定の「アカウント」）と、「AI プラン」で AI がつけるよ。';
+  }
 
   // ---------- v8.0: two books in one sheet: Wordbook (単語) and Phrasebook (フレーズ) ----------
   // The column 「形（単語／フレーズ）」 says which book a word is in. An empty cell: a word of two or more words
@@ -6229,6 +6273,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     wbOutbox.push(body);
     wbOutbox = wbOutbox.slice(-50);
     store.set('wbOutbox', wbOutbox);
+    wbAcctCount(r, wb.result.right);
     // the words of this round may be copies from before the sheet was read again: the wordbook on the screen gets it too
     wbApplyLocal(body);
     wbNoteMisses(r);
@@ -6254,6 +6299,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     wbOutbox.push(body);
     wbOutbox = wbOutbox.slice(-50);
     store.set('wbOutbox', wbOutbox);
+    wbAcctCount(r, wb.result.right);
     wbApplyLocal(body);
     wbSaveCache();
     wb.saveState = wbServer() ? 'sending' : 'failed';
@@ -6337,7 +6383,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       body: ['設定の「アカウント」から Google でログインしてね。', 'みんなの単語帳と、自分だけのマイ単語帳が使えるよ。練習中にタップした語も、マイ単語帳に入るよ。'] },
     noSheet: { title: 'Wordbook は、スプレッドシートにつないで使うよ',
       body: ['設定の「Googleスプレッドシート連携」でスプレッドシートにつなぐよ。', 'シート「単語帳」に単語リストを貼るか、練習中にわからない単語をタップすると入るよ。',
-        'タップした単語や「新しい語」のタブで入れた単語の意味は、Windowsパソコンの採点プログラム（Claude Code）が AI でつけるよ（1時間に1回）。'], ordered: true },
+        'タップした単語や「新しい語」のタブで入れた単語の意味は、ログインして単語帳をアカウントに移し、「AI プラン」を使うと AI がつけるよ。'], ordered: true },
     loading: { title: '単語帳を読み込んでる…', body: [] },
     sheetErr: { title: 'スプレッドシートに接続できなかった', body: ['インターネット接続と、設定のURLを確認してね。'] },
     loadErr: { title: '単語帳を読み込めなかった', body: ['インターネット接続を確認して、「読み込み直す」を押してね。'] },
@@ -6452,6 +6498,13 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // v7.7: the words of the example can be tapped into the wordbook (an unknown word in the example of another word)
   function wbExText(w, cls) {
     return tapPara(mk('span', cls || null), w.ex, 'wbx-' + w.id, { place: '単語帳の例文（' + w.en + '）', accent: tapAccentOf(w.id) });
+  }
+  // v10.10: the example under 「正解！」: the words in one span inside the box (the box is a flex row: words put straight
+  // into it were spread apart, and the period stood alone)
+  function wbExLine(w) {
+    var box = mk('div', 'wb-ex wb-ex-line');
+    box.appendChild(wbExText(w));
+    return box;
   }
   function wbContext(w) {
     var box = mk('div', 'wb-ctx');
@@ -6611,7 +6664,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (r2.answered) {
         var fb = mk('div', 'qz-feedback ' + (right ? 'ok' : 'miss'));
         fb.appendChild(mk('b', null, right ? '正解！' : 'ちがうよ。この語はあとでもう一度出るよ。'));
-        if (w2.ex) fb.appendChild(wbExText(w2, 'wb-ex'));
+        if (w2.ex) fb.appendChild(wbExLine(w2));
         stage.appendChild(fb);
         ctl.appendChild(ivButton('次へ <span class="kbd">Enter</span>', 'primary', wbAfterChoice, 'wbNext'));
       } else {
@@ -6669,7 +6722,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
             fb3.appendChild(yours);
           }
         } else fb3.appendChild(mk('b', null, '正解！'));
-        if (w3.ex) fb3.appendChild(wbExText(w3, 'wb-ex'));
+        if (w3.ex) fb3.appendChild(wbExLine(w3));
         stage.appendChild(fb3);
       }
       setTimeout(function () { var b = document.getElementById('wbInput'); if (b && wbIsView()) { b.focus(); if (r3.typedOk !== true && r3.retype) b.select(); } }, 30);
@@ -6743,7 +6796,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
             seed.disabled = wb.seeding;
             empty.appendChild(seed);
             }
-          } else if (!fresh) empty.appendChild(mk('p', null, wbAcct() ? (wbaAiLine() || 'AI が意味をつけるのを待ってるよ。') : '意味待ちの' + (wbP() ? 'フレーズ' : '語') + 'に、パソコンの採点プログラムが意味をつけるのを待ってるよ（採点プログラムは1時間に1回、意味待ちの語を確認する）。'));
+          } else if (!fresh) empty.appendChild(mk('p', null, wbAcct() ? (wbaAiLine() || 'AI が意味をつけるのを待ってるよ。') : wbSheetWaitLine('意味待ちの' + (wbP() ? 'フレーズ' : '語') + 'に、パソコンの採点プログラムが意味をつけるのを待ってるよ（採点プログラムは1時間に1回、意味待ちの語を確認する）。')));
           var nextAt = wbNextReview();
           if (nextAt) empty.appendChild(mk('p', 'hint', '次の再復習：' + nextAt));
           stage.appendChild(empty);
@@ -6758,7 +6811,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         stage.appendChild(facts2);
         if (!ready) {
           var e2 = mk('div', 'wb-empty');
-          if (waiting.length - errs) e2.appendChild(mk('p', null, wbAcct() ? (wbaAiLine() || 'AI が意味をつけると、ここで覚えられるよ。') : 'パソコンの採点プログラムが意味をつけると、ここで覚えられるよ（採点プログラムは1時間に1回、意味待ちの語を確認する）。'));
+          if (waiting.length - errs) e2.appendChild(mk('p', null, wbAcct() ? (wbaAiLine() || 'AI が意味をつけると、ここで覚えられるよ。') : wbSheetWaitLine('パソコンの採点プログラムが意味をつけると、ここで覚えられるよ（採点プログラムは1時間に1回、意味待ちの語を確認する）。')));
           else if (wbP()) e2.appendChild(mk('p', null, 'まだないよ。練習中に、わからない語を左から右へ続けてタップすると（stand → apart など）、2語以上のまとまりとしてここに入るよ。'));
           else e2.appendChild(mk('p', null, 'まだないよ。Listen & Repeat の答えの文や、Academic（読む）の本文、Announcement・Academic（聞く）の解答画面のスクリプトで、わからない単語をタップすると入るよ。'));
           stage.appendChild(e2);
@@ -7126,11 +7179,13 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 
   // =====================================================================
   //  v8.1 Flashcards: turn over cards of the words and phrases that have a meaning (the sheet 「単語帳」, both books).
-  //  The person presses only 「覚えてた」 or 「覚えてない」. The app judges how well the card was known (0–5) from the time
+  //  The person presses 「全部覚えてた」, 「一部覚えてた」 (v10.10) or 「覚えてない」. The app judges how well the card was known (0–5) from the time
   //  between showing the card and opening its back, against the person's own speed (the median of the recent
   //  「覚えてた」 on this device, per side; 3 seconds until there are 5), and plans the next day with SM-2:
   //    覚えてた: r = time / speed ≤ 0.6 → 5, ≤ 1.3 → 4, else 3 (one less, not under 3, when pressing took over 4 s)
   //    覚えてない: r ≤ 1 → 0, ≤ 2.5 → 1, else 2
+  //    一部覚えてた (v10.10, ↓): 3, and the next day sooner than 全部: new or after a miss 1 day, then 3 days, then interval × 1.2
+  //    (at least 2 days; never later than 全部 would be). It is not a miss: the card does not come back in the session.
   //    EF' = EF + 0.1 − (5−q)(0.08 + (5−q)·0.02), at least 1.3 (only the first answer of a day; a new card's first miss keeps it)
   //    q < 3: again in this session about 5 cards later (4 times at most, then tomorrow), the count starts again
   //    q ≥ 3: 1 day → 6 days → interval × EF (a new card known at once: 4 days); again on the same day after a miss: tomorrow
@@ -7138,7 +7193,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   //    m = ln 0.9 / ln R (R = share remembered, 0.6–1.6), so about 9 in 10 are still remembered when they come back.
   //  Each card goes to the sheet as soon as it is answered (the card columns of 「単語帳」 and 「フラッシュカードの記録」).
   //  Settings: the front (英語 → 意味 / 意味 → 英語), new cards a day, Word Only / Phrase Only / Both.
-  //  Keys: Space opens the back, → 覚えてた, ← 覚えてない, M sound.
+  //  Keys: Space opens the back, → 全部覚えてた, ↓ 一部覚えてた (v10.10), ← 覚えてない, M sound.
   //  v8.5: はじめる shows only new cards (never seen; the daily limit); today's reviews are in ノンストップ.
   //  v8.3: ノンストップ: today's reviews, then the cards not turned over yet with no limit a day, in rounds of 100
   //  (setting: 50 / 100 / 200; a card not remembered comes back once in the round, then tomorrow).
@@ -7153,6 +7208,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   var FC_AGAIN_AFTER = 5;       // a card not remembered comes back about this many cards later
   var FC_MAX_SHOWS = 4;         // times one card is shown in a session at most
   var FC_Q_NAMES = ['まだ覚えていない', 'うろ覚え', 'あと少し', 'がんばって思い出せた', '思い出せた', 'すぐ思い出せた'];
+  var FC_PART_NAME = '一部だけ思い出せた';   // v10.10: 一部覚えてた (q = 3)
+  var FC_PART_IV = 1.2;         // v10.10: 一部覚えてた: the interval grows by this much (全部: × EF)
   var fc = { state: 'ready', s: null, result: null, note: null, saveFail: false };
   var fcOutbox = store.get('fcOutbox', []);
   if (!Array.isArray(fcOutbox)) fcOutbox = [];
@@ -7233,6 +7290,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   }
   function fcGrade(known, reveal, press, base) {
     var r = reveal / base;
+    if (known === 'part') return 3;   // v10.10: some of the meanings
     if (known) {
       var q = r <= 0.6 ? 5 : r <= 1.3 ? 4 : 3;
       if (press > 4000 && q > 3) q--;
@@ -7248,7 +7306,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     return Math.min(1.6, Math.max(0.6, Math.log(0.9) / Math.log(R)));
   }
   // old: the card before (or null), graded: the first answer today, last: the last showing in this session
-  function fcSchedule(old, q, graded, today, last) {
+  // part (v10.10): 一部覚えてた — like q 3, but the next day sooner than 全部覚えてた would put it
+  function fcSchedule(old, q, graded, today, last, part) {
     var c = { n: 0, ef: 2.5, iv: 0, next: '', q: null, last: '', first: '', total: 0, miss: 0 };
     if (old) Object.keys(c).forEach(function (k) { if (old[k] !== undefined && old[k] !== null && old[k] !== '') c[k] = old[k]; });
     c.n = Number(c.n) || 0; c.ef = Number(c.ef) || 2.5; c.iv = Number(c.iv) || 0; c.total = Number(c.total) || 0; c.miss = Number(c.miss) || 0;
@@ -7267,10 +7326,15 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       else if (c.n === 1) iv = c.iv >= 4 ? Math.round(c.iv * c.ef) : 6;
       else iv = Math.round(Math.max(1, c.iv) * c.ef);
       if (iv >= 2) iv = Math.max(2, Math.round(iv * fcFactor()));
+      if (part) {   // v10.10: sooner than 全部覚えてた
+        var pv = c.n <= 0 ? 1 : c.n === 1 ? 3 : Math.max(2, Math.round(Math.max(1, c.iv) * FC_PART_IV));
+        iv = Math.min(iv, pv);
+      }
       iv = Math.min(365, iv);
       c.n++; c.iv = iv; c.next = wbDateOffset(iv);
     }
     c.q = q;
+    if (part) c.part = true; else delete c.part;
     c.last = new Date().toISOString();
     return c;
   }
@@ -7340,28 +7404,31 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     if (!w) { s.queue.shift(); fcShow(); return; }
     var today = todayKey();
     var base = fcBase(s.front);
-    var q = fcGrade(!!known, s.reveal, press, base);
+    var part = known === 'part';   // v10.10: 一部覚えてた
+    var q = fcGrade(part ? 'part' : !!known, s.reveal, press, base);
     var old = w.card || null;
     var graded = !old || fcDayOf(old.last) !== today;
     var wasReview = !!old && Number(old.n) > 0 && graded;
     var shows = s.shows[s.cur] || 1;
     var last = q < 3 && shows >= (s.nonstop ? FC_NONSTOP_SHOWS : FC_MAX_SHOWS);
-    var card = fcSchedule(old, q, graded, today, last);
+    var card = fcSchedule(old, q, graded, today, last, part);
     w.card = card;
-    if (graded && known) { fcSpeed[s.front] = (fcSpeed[s.front] || []).concat([Math.round(s.reveal)]).slice(-30); store.set('fcSpeed', fcSpeed); }
+    if (graded && known && !part) { fcSpeed[s.front] = (fcSpeed[s.front] || []).concat([Math.round(s.reveal)]).slice(-30); store.set('fcSpeed', fcSpeed); }
     if (wasReview) { fcHist = fcHist.concat([q >= 3 ? 1 : 0]).slice(-200); store.set('fcHist', fcHist); }
     var item = {
       rid: 'FC-' + s.id + '-' + (s.answers.length + 1), id: w.id, time: card.last,
       card: { n: card.n, ef: card.ef, iv: card.iv, next: card.next, q: card.q, last: card.last, first: card.first, total: card.total, miss: card.miss },
-      log: { session: s.id, front: s.front, book: wbFormOf(w), reveal: Math.round(s.reveal), press: Math.round(press), known: !!known, q: q,
+      log: { session: s.id, front: s.front, book: wbFormOf(w), reveal: Math.round(s.reveal), press: Math.round(press), known: !!known, part: part, q: q,
         base: Math.round(base), nth: shows, en: w.en }
     };
     fcOutbox.push(item);
     fcOutbox = fcOutbox.slice(-500);
     store.set('fcOutbox', fcOutbox);
+    // v10.10: the home's numbers in the account (the sheet counts 「覚えてた」 as right, and 一部 is sent as known too)
+    if (typeof wbAcct === 'function' && wbAcct() && typeof acctRecord === 'function') acctRecord('flashcards', 1, 1, known ? 1 : 0);
     wbSaveCache();
     var again = q < 3 && !last;
-    var a = { id: w.id, en: w.en, ja: w.ja, known: !!known, q: q, reveal: s.reveal, iv: card.iv, next: card.next, again: again, fresh: !old };
+    var a = { id: w.id, en: w.en, ja: w.ja, known: !!known, part: part, q: q, reveal: s.reveal, iv: card.iv, next: card.next, again: again, fresh: !old };
     s.answers.push(a);
     if (!s.firstOf[w.id]) s.firstOf[w.id] = a;
     fc.note = a;
@@ -7533,11 +7600,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function fcNoteLine(stage) {
     var a = fc.note;
     if (!a) return;
-    var p = mk('p', 'fc-note ' + (a.known ? 'ok' : 'miss'));
+    var p = mk('p', 'fc-note ' + (a.part ? 'part' : a.known ? 'ok' : 'miss'));
     p.id = 'fcNote';
     p.appendChild(mk('span', 'fc-note-en', a.en));
     p.appendChild(fcLevel(a.q));
-    p.appendChild(mk('b', null, FC_Q_NAMES[a.q]));
+    p.appendChild(mk('b', null, a.part ? FC_PART_NAME : FC_Q_NAMES[a.q]));
     p.appendChild(mk('span', 'fc-note-when', '→ ' + fcWhen(a)));
     p.title = '裏を見るまで ' + (Math.round(a.reveal / 100) / 10) + '秒・段階 ' + a.q + '/5';
     stage.appendChild(p);
@@ -7656,23 +7723,27 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (!back) {
         ctl.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="m194-323 100 100q9 9 9 21t-9 21q-9 9-21 9t-21-9L101-332q-5-5-7-10t-2-11q0-6 2-11t7-10l151-151q9-9 21-9t21 9q9 9 9 21t-9 21L194-383h286q13 0 21.5 8.5T510-353q0 13-8.5 21.5T480-323H194Zm572-254H480q-13 0-21.5-8.5T450-607q0-13 8.5-21.5T480-637h286L666-737q-9-9-9-21t9-21q9-9 21-9t21 9l151 151q5 5 7 10t2 11q0 6-2 11t-7 10L708-435q-9 9-21 9t-21-9q-9-9-9-21t9-21l100-100Z"/></svg>裏を見る <span class="kbd">Space</span>', 'primary', fcReveal, 'fcFlip'));
       } else {
-        var row = mk('div', 'fc-answers');
+        var row = mk('div', 'fc-answers three');
         row.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg>覚えてない <span class="kbd">←</span>', 'fc-no', function () { fcAnswer(false); }, 'fcNo'));
-        row.appendChild(ivButton(ICONS.check + '覚えてた <span class="kbd">→</span>', 'primary fc-yes', function () { fcAnswer(true); }, 'fcYes'));
+        var pb = ivButton('一部覚えてた <span class="kbd">↓</span>', 'fc-part-btn', function () { fcAnswer('part'); }, 'fcPart');   // v10.10
+        pb.title = '意味の一部だけ思い出せた（次は「全部覚えてた」より早く出すよ）';
+        row.appendChild(pb);
+        row.appendChild(ivButton(ICONS.check + '全部覚えてた <span class="kbd">→</span>', 'primary fc-yes', function () { fcAnswer(true); }, 'fcYes'));
         ctl.appendChild(row);
       }
       var keys = mk('p', 'hint kbd-note fc-keys');
-      keys.innerHTML = back ? '<span class="kbd">→</span> 覚えてた　<span class="kbd">←</span> 覚えてない　' +
+      keys.innerHTML = back ? '<span class="kbd">→</span> 全部覚えてた　<span class="kbd">↓</span> 一部覚えてた　<span class="kbd">←</span> 覚えてない　' +
         (nParts > 1 ? '<span class="kbd">1</span>〜<span class="kbd">' + Math.min(9, nParts) + '</span> 意味を隠す／戻す　' : '') + '<span class="kbd">M</span> 音'
         : '<span class="kbd">Space</span> 裏を見る　<span class="kbd">M</span> 音';
       stage.appendChild(keys);
       ctl.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z"/></svg>ここで終える', 'small', fcQuit, 'fcQuit'));
     } else if (fc.state === 'done' && fc.result) {
       var R = fc.result;
-      var right = R.first.filter(function (a) { return a.known; }).length;
+      var right = R.first.filter(function (a) { return a.known && !a.part; }).length;
+      var halfN = R.first.filter(function (a) { return a.part; }).length;   // v10.10
       lampState = right === R.first.length ? 'ok' : 'idle';
       tagText = 'RESULT';
-      st = R.first.length + '枚めくったよ。最初に「覚えてた」のは ' + right + '枚だよ';
+      st = R.first.length + '枚めくったよ。最初に「全部覚えてた」のは ' + right + '枚' + (halfN ? '、「一部覚えてた」は ' + halfN + '枚' : '') + 'だよ';
       var sum = mk('div', 'qz-score');
       sum.appendChild(mk('span', 'big', right + ' / ' + R.first.length));
       sum.appendChild(mk('span', 'hint', fcFrontName(R.front) + (R.nonstop ? '・ノンストップ' : '') + '・' + Math.floor(R.seconds / 60) + '分' + (R.seconds % 60) + '秒'));
@@ -7776,7 +7847,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       }
       var how = mk('p', 'hint fc-how');
       how.id = 'fcHow';
-      how.textContent = 'ボタンは「覚えてた」「覚えてない」の2つだけ。表が出てから裏を見るまでの時間で、アプリが6段階で判定し、次に出す日を決めるよ（すぐ思い出せたカードほど、間があく）。';
+      how.textContent = 'ボタンは「全部覚えてた」「一部覚えてた」「覚えてない」の3つ。表が出てから裏を見るまでの時間で、アプリが6段階で判定し、次に出す日を決めるよ（すぐ思い出せたカードほど、間があく。「一部覚えてた」は「全部」より早めに出すよ）。';
       stage.appendChild(how);
       if (wb.fromCache && wb.load === 'loading') {
         var fr = mk('p', 'hint wb-fresh');
@@ -7830,13 +7901,13 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (w && wb.canMark) re.appendChild(wbDelBtn(w, function () { if (fcIsView()) renderFlashcards(); }, 'sm'));
       row.appendChild(re);
       var f = firstOf[a.id] || a;
-      var chip = mk('span', 'chip-s r ' + (f.known ? 'ok' : 'err'), f.known ? '覚えてた' : '覚えてない');
+      var chip = mk('span', 'chip-s r ' + (f.part ? 'part' : f.known ? 'ok' : 'err'), f.part ? '一部覚えてた' : f.known ? '全部覚えてた' : '覚えてない');
       row.appendChild(chip);
       if (gone) row.appendChild(wbGoneLine({ id: a.id, en: a.en }));
       else row.appendChild(w ? fcPartsLine(w) : mk('span', 'j', a.ja));
       var d = mk('span', 'd');
       d.appendChild(fcLevel(f.q));
-      d.appendChild(document.createTextNode(FC_Q_NAMES[f.q] + '（裏を見るまで ' + (Math.round(f.reveal / 100) / 10) + '秒）・' +
+      d.appendChild(document.createTextNode((f.part ? FC_PART_NAME : FC_Q_NAMES[f.q]) + '（裏を見るまで ' + (Math.round(f.reveal / 100) / 10) + '秒）・' +
         (!a.next || a.next <= todayKey() ? '今日もう一度' : a.iv === 1 ? '次は明日' : '次は ' + a.iv + '日後（' + fcMD(a.next) + '）')));
       row.appendChild(d);
       list.appendChild(row);
@@ -7889,7 +7960,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     });
     return j;
   }
-  // keys: Space opens the back, → 覚えてた, ← 覚えてない, M the sound; on the first screen and the result Space starts
+  // keys: Space opens the back, → 全部覚えてた, ↓ 一部覚えてた (v10.10), ← 覚えてない, M the sound; on the first screen and the result Space starts
   function fcKey(e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return false;
     var t = e.target || {}, tag = t.tagName || '';
@@ -7902,6 +7973,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     }
     if (fc.state === 'back' && fc.s) {
       if (key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) fcAnswer(true); return true; }
+      if (key === 'ArrowDown') { e.preventDefault(); if (!e.repeat) fcAnswer('part'); return true; }   // v10.10: 一部覚えてた
       if (key === 'ArrowLeft') { e.preventDefault(); if (!e.repeat) fcAnswer(false); return true; }
       if (space) { e.preventDefault(); return true; }   // the card is open already
       if (/^[1-9]$/.test(key)) {   // v8.3: part n of the meaning: hidden ⇄ shown
@@ -8556,6 +8628,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (!aiReady()) return 'needAI';
       if (!settings.sheetUrl) return srvGate(count);
     }
+    // v10.10: on the sheet, only the administrator's own scoring program scores; everyone else: the AI plan
+    if (ai && !vsOn() && !aiSheetScoring()) return 'needAI';
     if (!settings.sheetUrl) return ai ? 'noSheet' : srvGate(count);
     var v = ivServerVersion();
     if (!v) return sheetState === 'loading' ? 'loading' : 'sheetErr';
@@ -10246,6 +10320,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (!aiReady()) return 'needAI';
       if (!settings.sheetUrl) return srvGate(epSets().length);
     }
+    if (!aiSheetScoring()) return 'needAI';   // v10.10: the sheet's scoring program is the administrator's only
     if (!settings.sheetUrl) return 'noSheet';
     if (!ivServerVersion()) return sheetState === 'loading' ? 'loading' : 'sheetErr';
     if (!epServer()) return 'old';
@@ -12161,9 +12236,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       box.appendChild(row3);
       var waiting = acctOutbox.filter(function (x) { return x.uid === (acct.user && acct.user.uid); }).length;
       box.appendChild(mk('p', 'hint acct-sync', waiting ? 'アカウントに送っていない記録が ' + waiting + '回分あるよ（つながったら送るよ）。'
-        : '練習の記録（Listen & Repeat・Complete the Words・選ぶ問題・Build a Sentence）と設定は、このアカウントにも保存してるよ。'));
-      acctMoveBox(box);
-      wbaMoveBox(box);    // v10.5: the sheet's wordbook into the account (once)
+        : settings.sheetUrl && !(acctData.sum && acctData.sum.moved) ? '練習の記録（Listen & Repeat・Complete the Words・選ぶ問題・Build a Sentence）と設定は、このアカウントにも保存してるよ。スプレッドシートにだけある記録は、下の「写す」でアカウントに入るよ。'
+        : '練習の記録・単語帳・AI が採点した結果・設定は、このアカウントに保存してるよ。'));
+      acctMoveBox(box);   // v10.10: the numbers, the wordbook (v10.5: wbaMove) and the results scored by AI, with one button
       srvAdminBox(box);   // v10.3: only the administrator's account
       wbaInboxBox(box);   // v10.5: requests to add words to みんなの単語帳
       box.appendChild(acctLinks());
@@ -12260,11 +12335,17 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   //  The sheet still gets everything as before when one is connected (until step 5: the wordbook and the tasks the AI
   //  scores stay there). The home uses the account's numbers for ACCT_TASKS when there is no sheet, or after the
   //  numbers of the sheet were copied once (「前のスプレッドシートの数を写す」, acctMove).
+  //  v10.10: 「写す」 copies everything the sheet keeps, so the practice can go on without the sheet: the home's numbers
+  //  (ACCT_TASKS as before; the AI tasks and the Words tasks as a copy, summary.sheetCopy, used instead of the sheet's
+  //  from then on), the wordbook and the cards (wbaMove, once), and the latest results scored by AI (vsImportSheet).
+  //  The Words practice (wordbook, phrasebook, flashcards) is counted in the account when the wordbook is there.
   // =====================================================================
   var ACCT_TASKS = ['repeat', 'complete', 'response', 'convo', 'announce', 'academic', 'passage', 'daily', 'build'];
   // v10.6: scored by the person's AI in this browser (only in the account: added to what a sheet has)
   var ACCT_AI_TASKS = ['interview', 'email', 'discuss', 'phrase'];
   var ACCT_CHART_TASKS = ['interview', 'email', 'discuss'];   // their scores go to the home's chart (Code.gs stats: scores)
+  var ACCT_WORD_TASKS = ['wordbook', 'phrasebook', 'flashcards'];   // v10.10: counted in the account when the wordbook is there
+  var ACCT_COPY_TASKS = ACCT_AI_TASKS.concat(ACCT_WORD_TASKS);      // v10.10: the sheet's numbers of these are copied by 「写す」
   var ACCT_DEVICE_KEYS = ['view', 'uiScale', 'theme', 'menuMini', 'voiceUS', 'voiceGB', 'kokoro', 'homeOpen', 'homeChart', 'sheetUrl',
     'saveToSheet', 'qzAcTab', 'wbTab', 'pbTab', 'cwTab'];
   var ACCT_DAYS = 120;   // like STATS_DAYS of Code.gs
@@ -12282,7 +12363,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   // one round (or one Listen & Repeat sentence) for the account: k = the task, n rounds, q questions, ok right, ids = problems done
   function acctRecord(k, n, q, ok, ids, rows, sc) {   // sc (v10.6): the scores of a session scored by AI (Code.gs stats: add(..., s))
     var u = acctUidNow();
-    if (!u || (ACCT_TASKS.indexOf(k) < 0 && ACCT_AI_TASKS.indexOf(k) < 0)) return;
+    if (!u || (ACCT_TASKS.indexOf(k) < 0 && ACCT_AI_TASKS.indexOf(k) < 0 && ACCT_WORD_TASKS.indexOf(k) < 0)) return;
     var t = new Date().toISOString();
     var item = { id: 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), uid: u, k: k, day: acctDayKey(0),
       n: n, q: q, ok: ok, ids: (ids || []).filter(Boolean).map(String), rows: (rows || []).map(function (r) { return Object.assign({ t: t }, r); }) };
@@ -12291,7 +12372,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     acctOutbox.push(item);
     acctOutbox = acctOutbox.slice(-400);
     store.set('acctOutbox', acctOutbox);
-    acctFlushSoon(k === 'repeat' ? 20000 : 1500);   // Listen & Repeat: a few sentences together
+    acctFlushSoon(k === 'repeat' || k === 'flashcards' ? 20000 : 1500);   // Listen & Repeat, the cards (v10.10): a few together
   }
   function acctQuizTask(kind, mode) {
     return { announcement: 'announce', conversation: 'convo', daily: 'daily', response: 'response' }[kind] || (kind === 'academic' ? (mode === 'read' ? 'passage' : 'academic') : '');
@@ -12367,7 +12448,10 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       acctData.syncErr = '';
       if (acct.user && acct.user.uid === u) { acctData.sum = acctLocalSum(sum); acctData.sumAt = Date.now(); }
       if (acctOutbox.some(function (x) { return x.uid === u; })) acctFlushSoon(500);
-      else if (typeof homeIsView === 'function' && homeIsView()) { home.at = 0; homeLoad(true); }
+      else {
+        if (typeof home !== 'undefined') home.at = 0;   // v10.10: the home reads the numbers again when it is opened next
+        if (typeof homeIsView === 'function' && homeIsView()) homeLoad(true);
+      }
     }).catch(function (e) {
       acctData.flushing = false;
       acctData.syncErr = acctErr(e);
@@ -12392,7 +12476,21 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var base = sheet ? JSON.parse(JSON.stringify(sheet)) : { ok: true, tz: '', today: acctDayKey(0), since: acctDayKey(-(ACCT_DAYS - 1)), tasks: {}, days: {}, scores: [] };
     base.days = base.days || {}; base.tasks = base.tasks || {};
     if (!base.since) base.since = acctDayKey(-(ACCT_DAYS - 1));
-    ACCT_AI_TASKS.forEach(function (k) {   // v10.6: the sessions scored here are only in the account: added
+    var copy = sum.sheetCopy;
+    if (!sheet && copy && copy.tasks) {   // v10.10: no sheet now: the copy of the sheet's numbers stands for them (with a sheet: the sheet's, as before)
+      ACCT_COPY_TASKS.forEach(function (k) {
+        delete base.tasks[k];
+        Object.keys(base.days).forEach(function (d) { if (base.days[d]) delete base.days[d][k]; });
+        if (copy.tasks[k]) base.tasks[k] = JSON.parse(JSON.stringify(copy.tasks[k]));
+        Object.keys(copy.days || {}).forEach(function (d) {
+          var x = copy.days[d] && copy.days[d][k];
+          if (d < base.since || !x) return;
+          (base.days[d] = base.days[d] || {})[k] = JSON.parse(JSON.stringify(x));
+        });
+      });
+      base.scores = (base.scores || []).filter(function (x) { return x && ACCT_CHART_TASKS.indexOf(x.t) < 0; }).concat(copy.scores || []);
+    }
+    ACCT_AI_TASKS.concat(ACCT_WORD_TASKS).forEach(function (k) {   // v10.6: the sessions scored here are only in the account: added (v10.10: the Words too)
       var a = sum.tasks && sum.tasks[k];
       if (a) {
         var t = base.tasks[k];
@@ -12430,19 +12528,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     return base;
   }
 
-  // ---------- copying the numbers of the sheet once (TC, Ika: their records were in their own sheets) ----------
-  function acctMove() {
-    if (!acctReady() || acctData.moving) return;
-    if (unsentCount() > 0 || acctOutbox.some(function (x) { return x.uid === acct.user.uid; })) {
-      acctData.moveNote = 'まだ送れていない記録があるよ。送り終わってから、もう一度押してね。';
-      if (acctOutbox.length) acctFlush();
-      acctRender();
-      return;
-    }
-    var u = acct.user.uid;
-    acctData.moving = true; acctData.moveNote = '';
-    acctRender();
-    ivGet('action=stats').then(function (st) {
+  // ---------- 「写す」: the sheet's records into the account (TC, Ika: their records were in their own sheets) ----------
+  // v10.10: everything the sheet keeps, so the practice can go on without it: the home's numbers, the wordbook and the
+  // cards (once), the latest results scored by AI. It can be pressed again (the numbers: the sheet's as they are now).
+  function acctMoveNumbers(u) {
+    return ivGetSheet('action=stats').then(function (st) {
       if (!st || !st.tasks || !st.days) throw { code: 'sheet/old' };
       return acctLoad().then(function (fb) {
         var ref = fb.F.doc(fb.db, 'users', u, 'app', 'summary');
@@ -12460,6 +12550,19 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
                 if (x) (sum.days[d] = sum.days[d] || {})[k] = { n: x.n || 0, q: x.q || 0, ok: x.ok || 0, s: [] };
               });
             });
+            // v10.10: the AI tasks and the Words as a copy (the account's own rounds of them are added on top of it)
+            var copy = { at: acctDayKey(0), tasks: {}, days: {}, scores: [] };
+            ACCT_COPY_TASKS.forEach(function (k) {
+              var t = st.tasks[k];
+              if (t) copy.tasks[k] = { done: (t.done || []).map(String).filter(Boolean), n: t.n || 0, q: t.q || 0, ok: t.ok || 0, s: (t.s || []).filter(function (v) { return typeof v === 'number'; }).slice(-200), last: t.last || '' };
+              Object.keys(st.days).forEach(function (d) {
+                var x = st.days[d] && st.days[d][k];
+                if (x) (copy.days[d] = copy.days[d] || {})[k] = { n: x.n || 0, q: x.q || 0, ok: x.ok || 0, s: (x.s || []).filter(function (v) { return typeof v === 'number'; }) };
+              });
+            });
+            copy.scores = (st.scores || []).filter(function (x) { return x && ACCT_CHART_TASKS.indexOf(x.t) >= 0 && typeof x.s === 'number'; })
+              .map(function (x) { return { d: String(x.d || ''), t: x.t, s: x.s }; }).slice(-300);
+            sum.sheetCopy = copy;
             sum.moved = true;
             sum.movedAt = acctDayKey(0);
             sum.v = 1;
@@ -12471,18 +12574,57 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
           });
         });
       });
-    }).then(function (sum) {
-      acctData.moving = false;
+    });
+  }
+  function acctMove() {
+    if (!acctReady() || acctData.moving || !settings.sheetUrl) return;
+    var u = acct.user.uid;
+    var wbWait = typeof wbaOn === 'function' && !wbaOn() ? (typeof wbOutbox !== 'undefined' ? wbOutbox.length : 0) + (typeof tapOutbox !== 'undefined' ? tapOutbox.length : 0) +
+      (typeof fcOutbox !== 'undefined' ? fcOutbox.length : 0) : 0;
+    if (unsentCount() > 0 || acctOutbox.some(function (x) { return x.uid === u; }) || wbWait) {
+      acctData.moveNote = 'まだ送れていない記録があるよ。送り終わってから、もう一度押してね。';
+      if (acctOutbox.length) acctFlush();
+      acctRender();
+      return;
+    }
+    acctData.moving = true; acctData.moveNote = 'ホームの数を写してる…'; acctData.moveErr = false;
+    acctRender();
+    var done = [], step = 'numbers';
+    acctMoveNumbers(u).then(function (sum) {
+      if (!acct.user || acct.user.uid !== u) throw { code: 'auth/changed' };
       acctData.sum = acctLocalSum(sum); acctData.sumAt = Date.now();
-      var n = ACCT_TASKS.reduce(function (a, k) { return a + (sum.tasks[k] ? sum.tasks[k].n : 0); }, 0);
-      acctData.moveNote = '写したよ（' + n + '回分）。ホームの数は、これからアカウントの記録で出すよ。';
+      var n = ACCT_TASKS.reduce(function (a, k) { return a + (sum.tasks[k] ? sum.tasks[k].n : 0); }, 0) +
+        ACCT_AI_TASKS.reduce(function (a, k) { return a + (sum.sheetCopy.tasks[k] ? sum.sheetCopy.tasks[k].n : 0); }, 0);
+      done.push('ホームの数 ' + n + '回分');
+      step = 'wordbook';
+      if (typeof wbaOn !== 'function' || wbaOn()) { done.push('単語帳（前に写した分）'); return; }
+      acctData.moveNote = '単語帳とカードを写してる…'; acctRender();
+      return wbaMove().then(function (r) {
+        if (!r) throw { code: 'wordbook' };
+        done.push('単語帳（マイ単語帳 ' + r.n + '語・覚えた記録 ' + r.p + '語）');
+      });
+    }).then(function () {
+      step = 'ai';
+      if (typeof vsImportSheet !== 'function') return;
+      acctData.moveNote = 'AI が採点した結果を写してる…'; acctRender();
+      return vsImportSheet(function (i, n) { acctData.moveNote = 'AI が採点した結果を写してる（' + i + '／' + n + '）…'; acctRender(); }).then(function (r) {
+        done.push('AI が採点した結果 ' + r.n + '回分' + (r.miss ? '（' + r.miss + '回分は読めなかった。もう一度押すと、その分を写すよ）' : ''));
+      });
+    }).then(function () {
+      acctData.moving = false;
+      acctData.moveNote = '写したよ（' + done.join('・') + '）。これからは、スプレッドシートにつながなくても、続きから練習できるよ。';
       home.at = 0;
       acctRender();
     }).catch(function (e) {
       acctData.moving = false;
+      acctData.moveErr = true;
       var c = acctErr(e);
-      acctData.moveNote = c === 'sheet/old' ? 'スプレッドシートのコードが古いみたい。v7.0 以上（できれば最新）に更新してから押してね。'
-        : 'うまく写せなかった（' + c + '）。インターネット接続を確かめて、もう一度押してね。';
+      var what = { numbers: 'ホームの数', wordbook: '単語帳', ai: 'AI が採点した結果' }[step];
+      acctData.moveNote = (done.length ? '写したよ（' + done.join('・') + '）。でも、' : '') +
+        (c === 'sheet/old' ? 'スプレッドシートのコードが古いみたい。v7.0 以上（できれば最新）に更新してから押してね。'
+          : c === 'wordbook' && typeof wba !== 'undefined' && /^写せなかった/.test(wba.moveNote || '') ? '単語帳は' + wba.moveNote
+          : what + 'をうまく写せなかった（' + c + '）。インターネット接続を確かめて、もう一度押してね。');
+      if (done.length) home.at = 0;
       acctRender();
     });
   }
@@ -12490,13 +12632,14 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     if (!acctReady() || !settings.sheetUrl) return;
     var sum = acctData.sum;
     var wrap = mk('div', 'acct-move');
-    wrap.appendChild(mk('b', null, sum && sum.moved ? 'スプレッドシートの数を写した（' + sum.movedAt + '）' : '前のスプレッドシートの数を写す（引っ越し）'));
-    wrap.appendChild(mk('p', 'hint', 'つないでいるスプレッドシートから、Listen & Repeat・Complete the Words・選ぶ問題（Choose a Response・Conversation・Announcement・Academic・Daily Life）・Build a Sentence のホームの数を、このアカウントに写すよ。単語帳と、AI が採点する練習は、あとの更新で写すよ。'
-      + (sum && sum.moved ? 'ログインしていない端末で練習した分は、もう一度写すと入るよ（シートの数で置きかえる）。' : '')));
+    wrap.appendChild(mk('b', null, sum && sum.moved ? 'スプレッドシートの記録を写した（' + sum.movedAt + '）' : 'スプレッドシートの記録をアカウントに写す（引っ越し）'));
+    wrap.appendChild(mk('p', 'hint', 'つないでいるスプレッドシートから、このアカウントに写すよ：ホームの数（全部の練習）・単語帳とフラッシュカードの覚えた記録・AI が採点した結果（それぞれ最近の分）。' +
+      '写したあとは、スプレッドシートにつながなくても、続きから練習できるよ（つなぐのをやめるのは、この設定の「Googleスプレッドシート連携」の「接続をやめる」）。' +
+      (sum && sum.moved ? 'ログインしていない端末で練習した分は、もう一度写すと入るよ（ホームの数はシートの今の数で置きかえる。単語帳は最初の1回だけ）。' : '')));
     var row = mk('div', 'row acct-row');
     row.appendChild(acctBtn(acctData.moving ? '写してる…' : (sum && sum.moved ? 'もう一度写す' : '写す'), sum && sum.moved ? '' : 'primary', acctMove, 'acctMove'));
     wrap.appendChild(row);
-    if (acctData.moveNote) wrap.appendChild(mk('p', 'acct-note', acctData.moveNote));
+    if (acctData.moveNote) wrap.appendChild(mk('p', acctData.moveErr || /送り終わってから/.test(acctData.moveNote) ? 'acct-err' : 'acct-note', acctData.moveNote));
     box.appendChild(wrap);
   }
 
@@ -13226,7 +13369,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   //  aiAsk(kind, input) → the answer (an object)   kind: interview / writing / phrase / word / form (test: the helper)
   // =====================================================================
   var AI_HELPER_PORT = 8790;
-  var AI_SITE = "";   // the production page (the AI plans work only there; '' when not known yet)
+  var AI_SITE = "https://ese-site.pages.dev";   // the production page (the AI plans work only there; '' when not known yet)
   var ai = { mode: store.get('aiMode', ''), helper: store.get('aiHelper', null), plan: null, planAt: 0, planP: null, planErr: '', api: '',
     note: '', noteErr: false, busy: false, pick: 'p100', confirm: '', adminStats: null, setup: null, setupBusy: '', ret: '' };
 
@@ -13239,6 +13382,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     return !!(ai.plan && ai.plan.ready);
   }
   function aiSetMode(m) { ai.mode = m; store.set('aiMode', m); }
+  // v10.10: may the sheet and its scoring program score the AI tasks here? Only for the administrator on a page with
+  // accounts (everyone else: the AI plan); a page without accounts (no Firebase, or opened as a file) keeps the sheet's way
+  function aiSheetScoring() { return !(typeof srvCan === 'function' && srvCan()) || aiIsAdmin(); }
 
   // ---------- the server (/api) ----------
   function aiError(code, detail) { var e = new Error(code); e.ai = code; e.detail = detail || ''; return e; }
@@ -13299,11 +13445,42 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var g = document.querySelector('[id$="NeedAI"]');
     if (g && g.offsetParent && typeof renderView === 'function') renderView();
   }
+  // v10.10: the old copy on GitHub Pages: a line at the top that the app moved to the production page (AI_SITE)
+  function siteMovedRender() {
+    var box = document.getElementById('siteMoved');
+    if (!box) return;
+    var host = String(location.hostname || ''), prod = '';
+    try { prod = AI_SITE ? new URL(AI_SITE).host : ''; } catch (e) { prod = ''; }
+    box.innerHTML = '';
+    box.hidden = !prod || !/\.github\.io$/i.test(host) || store.get('siteMovedOff', '') === todayKey();
+    if (box.hidden) return;
+    var p = mk('p', 'sm-text');
+    p.appendChild(mk('b', null, 'En Skill Enhancer は、新しい住所に引っ越したよ。'));
+    p.appendChild(document.createTextNode(' 本番のページは '));
+    var a = mk('a', null, prod);
+    a.href = AI_SITE; a.rel = 'noopener';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode('。AI プランは、そちらだけで使えるよ。ログインして使っている記録は、そちらでもそのまま見られるよ（ログインせずにこの端末だけに残っている記録は、移らないよ）。'));
+    box.appendChild(p);
+    var row = mk('div', 'row sm-row');
+    var go = mk('a', 'btn primary sm-go', '新しいページを開く');
+    go.href = AI_SITE; go.rel = 'noopener'; go.id = 'siteMovedGo';
+    row.appendChild(go);
+    var off = mk('button', 'btn small', '今日は出さない');
+    off.type = 'button'; off.id = 'siteMovedOff';
+    off.addEventListener('click', function () { store.set('siteMovedOff', todayKey()); siteMovedRender(); });
+    row.appendChild(off);
+    box.appendChild(row);
+  }
   // the gate of a task that needs the AI (the interview, Writing, Email Phrases): what is missing now
   function aiGate(what) {
     var d = ai.plan;
     if (aiMode() === 'helper') return { title: '採点プログラムとつなぐと使えるよ', body: ['設定の「AI プラン」で、このパソコンの採点プログラムとつないでね（管理者）。'] };
     if (ai.api === 'off') return { title: 'このページでは AI を使えないよ', body: ['AI プランは本番のページだけで使えるよ。' + (AI_SITE ? '（' + AI_SITE + '）' : '')] };
+    // v10.10: not logged in, or under 18: say that first (the plan cannot be bought yet)
+    if (!(typeof acctReady === 'function' && acctReady())) return { title: 'ログインすると、AI プランで使えるよ',
+      body: [what + 'は、AI（Claude）がするよ。', '設定の「アカウント」で Google でログインして、「AI プラン」で申し込むと使えるよ（18歳以上・月100円から）。'] };
+    if (!aiAllowed()) return { title: 'AI の機能は18歳からだよ', body: [what + 'は、AI（Claude）がするよ。', 'AI の機能は、18歳以上の人だけが使えるよ。'] };
     var why = d ? d.why : '';
     if (why === 'empty') return { title: '今月の AI を使い切ったよ', body: [what + 'は、AI（Claude）がするよ。', '次の更新日まで待つか、設定の「AI プラン」でプランを上げてね。'] };
     if (why === 'payment') return { title: 'カードで払えなかったので、AI が止まっているよ', body: ['設定の「AI プラン」→「カードを直す」から直してね。'] };
@@ -13544,6 +13721,13 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   }
 
   // a plan: what is left, the next payment, the real breakdown, change / cancel
+  // v10.10: what a change costs now (as the server does it: from the plan paid this period, for the rest of it)
+  function aiChangeEstimate(d, paid, to) {
+    var s = d.sub || {}, now = Date.now();
+    var frac = s.end > s.start ? Math.max(0, Math.min(1, (s.end - now) / (s.end - s.start))) : 0;
+    var up = to.price > paid.price;
+    return { up: up, frac: frac, pay: up ? Math.max(0, Math.round((to.price - paid.price) * frac)) : 0, add: up ? Math.max(0, Math.round((to.cap - paid.cap) * frac)) : 0 };
+  }
   function aiPlanNow(box, d) {
     var s = d.sub, u = d.use || null, next = aiPlanById(s.plan), cur = aiPlanById(u && u.plan) || next;
     var head = mk('div', 'ai-now-head');
@@ -13599,14 +13783,15 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       var ch = mk('div', 'ai-confirm');
       ch.appendChild(mk('p', null, 'どのプランにする？'));
       aiPlanCards(ch, cur ? cur.id : '');
-      var to = aiPlanById(ai.pick);
-      if (to && cur && to.id !== cur.id) {
-        var up = to.price > cur.price;
-        ch.appendChild(mk('p', 'hint', up ? '上げると、すぐ「' + to.name + '」になるよ。' + aiDay(s.end) + 'までの差額（日割り）を、いまのカードで払うよ。今月の AI も日割りで増えるよ。'
-          : '下げると、次の更新日（' + aiDay(s.end) + '）から「' + to.name + '」になるよ。今月はいまのままで、返金はないよ。'));
+      var to = aiPlanById(ai.pick), est = to && cur && to.id !== cur.id ? aiChangeEstimate(d, cur, to) : null;
+      if (est) {
+        ch.appendChild(mk('p', est.up ? 'ai-change-sum' : 'hint', est.up
+          ? '上げると、すぐ「' + to.name + '」になるよ。いま約' + est.pay + '円（' + aiDay(s.end) + 'までの差額の日割り）を、いまのカードで払うよ。' +
+            aiDay(s.end) + 'からは毎月' + to.price + '円。今月の AI も約' + est.add + '円分ふえるよ。'
+          : '下げると、次の更新日（' + aiDay(s.end) + '）から「' + to.name + '」（毎月' + to.price + '円）になるよ。今月はいまのままで、返金はないよ。'));
       }
       var chr = mk('div', 'row acct-row');
-      chr.appendChild(acctBtn(to && cur && to.id !== cur.id ? '「' + to.name + '」に変える' : '変える', 'primary', function () {
+      chr.appendChild(acctBtn(est ? '「' + to.name + '」に変える' + (est.up ? '（いま約' + est.pay + '円）' : '（' + aiDay(s.end) + 'から）') : '変える', 'primary', function () {
         var t = aiPlanById(ai.pick);
         if (!t || (cur && t.id === cur.id)) { aiNote('いまと同じプランだよ。', true); return; }
         aiPlanAct('change', { plan: t.id }, t.price > (cur ? cur.price : 0) ? '「' + t.name + '」にしたよ。' : aiDay(s.end) + 'から「' + t.name + '」になるよ。');
@@ -14584,7 +14769,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       wba.moveNote = '単語帳をアカウントに写したよ（マイ単語帳 ' + r.n + '個・記録 ' + r.p + '語）。これからは、単語帳はアカウントに入るよ。';
       acctRender();
       if (typeof wbIsView === 'function' && wbIsView()) { wbLoad(true).then(function () { renderWordbook(); }); }
-      return true;
+      return r;   // v10.10: (the counts, for 「写す」 in the account box)
     }, function (e) {
       wba.moving = false;
       wba.moveNote = '写せなかった（' + acctErr(e) + '）。インターネット接続を確かめて、もう一度押してね。';
@@ -14592,26 +14777,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       return false;
     });
   }
-  // in the account box (logged in, a sheet, the wordbook still on the sheet)
-  function wbaMoveBox(box) {
-    if (!acctReady() || !settings.sheetUrl) return;
-    var w = mk('div', 'acct-admin acct-wbmove');
-    if (wbaOn()) {
-      if (!wba.moveNote) return;
-      w.appendChild(mk('p', 'acct-note', wba.moveNote));
-      box.appendChild(w);
-      return;
-    }
-    w.appendChild(mk('b', null, '単語帳をアカウントに写す'));
-    w.appendChild(mk('p', 'hint', (typeof srvIsAdmin === 'function' && srvIsAdmin())
-      ? 'シート「単語帳」の覚えた記録をアカウントに写し、タップした語と打ち込んだ語をマイ単語帳に入れるよ。シートの単語帳は、そのまま「みんなの単語帳」の元になるよ。'
-      : 'シート「単語帳」の語と覚えた記録を、アカウントのマイ単語帳に写すよ。写したあとは、単語帳はアカウントに入る（シートには書かない）。'));
-    if (wba.moveNote) w.appendChild(mk('p', /写せなかった|まだシート/.test(wba.moveNote) ? 'acct-err' : 'acct-note', wba.moveNote));
-    var row = mk('div', 'row acct-row');
-    row.appendChild(acctBtn(wba.moving ? '写してる…' : '単語帳を写す', '', wbaMove, 'wbaMove'));
-    w.appendChild(row);
-    box.appendChild(w);
-  }
+  // (v10.10: 「写す」 in the account box calls wbaMove with the numbers and the results scored by AI: acctMove)
 
   // ---------- the wordbooks: make, rename, delete; the rack (洋服掛け) ----------
   function wbaPickDeck(id) {
@@ -14667,31 +14833,42 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     box.hidden = !wbaOn();
     if (box.hidden) return;
     var now = wbaDeckNow(), mix = wbaMixList();
-    var bar = mk('div', 'rack-bar');
+    // v10.10: a box as wide as the counts above and the card below: the wordbook in use in big letters, and a clear
+    // 「切り替える」 (the whole box opens the rail)
+    var bar = mk('div', 'rack-bar' + (wba.rackOpen ? ' open' : ''));
     var btn = mk('button', 'rack-now');
     btn.type = 'button';
     btn.id = box.id + 'Now';
     btn.setAttribute('aria-expanded', String(wba.rackOpen));
-    btn.appendChild(mk('span', 'rack-hook', ''));
-    btn.appendChild(mk('span', 'rack-title', wbaDeckName(now)));
-    btn.appendChild(mk('span', 'rack-caret', wba.rackOpen ? '▴' : '▾'));
+    btn.setAttribute('aria-label', 'いまの単語帳：' + wbaDeckName(now) + '（押すと単語帳を切り替えられるよ）');
+    btn.appendChild(mk('span', 'rack-cap', 'いまの単語帳'));
+    var title = mk('span', 'rack-title');
+    title.appendChild(mk('span', 'rack-hook', ''));
+    title.appendChild(mk('span', 'rack-name', wbaDeckName(now)));
+    btn.appendChild(title);
+    var sw = mk('span', 'rack-switch');
+    sw.appendChild(mk('span', 'rack-switch-lbl', wba.rackOpen ? 'とじる' : '切り替える'));
+    sw.appendChild(mk('span', 'rack-caret', wba.rackOpen ? '▴' : '▾'));
+    btn.appendChild(sw);
     btn.addEventListener('click', function () { if (wbRunning()) return; wba.rackOpen = !wba.rackOpen; wba.panel = ''; wbaRenderRacks(); });
     bar.appendChild(btn);
+    var extra = mk('div', 'rack-extra');
     if (now === 'mix') {
       var chips = mk('span', 'rack-mix-now');
       mix.forEach(function (id, i) { chips.appendChild(mk('span', 'pill', (i + 1) + ' ' + wbaDeckName(id))); });
-      bar.appendChild(chips);
+      extra.appendChild(chips);
       var edit = mk('button', 'linkish rack-edit', '選び直す');
       edit.type = 'button';
       edit.addEventListener('click', function () { wba.panel = wba.panel === 'mix' ? '' : 'mix'; wbaRenderRacks(); });
-      bar.appendChild(edit);
+      extra.appendChild(edit);
     } else if (now !== 'std' && now !== 'my') {
       var ed = mk('button', 'linkish rack-edit', '名前・消す');
       ed.type = 'button';
       ed.id = box.id + 'Edit';
       ed.addEventListener('click', function () { wba.panel = wba.panel === 'edit' ? '' : 'edit'; wbaRenderRacks(); });
-      bar.appendChild(ed);
+      extra.appendChild(ed);
     }
+    if (extra.childNodes.length) bar.appendChild(extra);
     box.appendChild(bar);
     if (wba.rackOpen) {
       var rail = mk('div', 'rack-rail');
@@ -14952,6 +15129,94 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function vsList(k, limit, extra) {
     return vsIndex().then(function (list) {
       return list.filter(function (x) { return x.k === k && (!extra || extra(x)); }).slice(-Math.max(1, Math.min(limit || 20, 100))).reverse();
+    });
+  }
+
+  // ---------- v10.10: the latest results of the sheet into the account (「写す」 in the account box) ----------
+  // Only the ones already scored (or stopped by an error): one waiting for its scoring is left in the sheet, so moving never
+  // makes the AI score (and charge) anything. The ones already in the account are skipped, so it can be pressed again.
+  // In the account the list is kept in the order of the time and the last VS_KEEP of each kind are kept.
+  var VS_IMPORT = [['interviews', 'interview', 20, 'sessions'], ['writings', 'writing', 30, 'sessions'], ['phrases', 'phrase', 20, 'batches']];
+  function vsTimeOf(x) { var t = Date.parse(x && x.time); return isNaN(t) ? 0 : t; }
+  function vsImportSheet(progress) {
+    var u = vsUid();
+    return vsIndex().then(function (idx) {
+      var have = {};
+      idx.forEach(function (x) { have[x.id] = true; });
+      return Promise.all(VS_IMPORT.map(function (p) {
+        return ivGetSheet('action=' + p[0] + '&limit=' + p[2]).then(function (d) {
+          return (Array.isArray(d[p[3]]) ? d[p[3]] : []).filter(function (x) {
+            return x && x.id && !have[String(x.id)] && (x.status === IV_DONE || x.status === IV_ERR);
+          }).map(function (x) { return { k: p[1], id: String(x.id) }; });
+        });
+      }));
+    }).then(function (lists) {
+      var todo = [].concat.apply([], lists), got = [], miss = 0, i = 0, n = 0;
+      if (progress && todo.length) progress(0, todo.length);
+      function next() {
+        if (i >= todo.length) return Promise.resolve();
+        var t = todo[i++];
+        return ivGetSheet('action=' + t.k + '&id=' + encodeURIComponent(t.id)).then(function (d) {
+          var s = t.k === 'phrase' ? d.batch : d.session;
+          if (s && String(s.id) === t.id && (s.status === IV_DONE || s.status === IV_ERR) && (t.k !== 'phrase' || Array.isArray(s.items))) got.push({ k: t.k, s: s });
+          else miss++;
+        }, function () { miss++; }).then(function () {
+          n++;
+          if (progress) progress(n, todo.length);
+          return next();
+        });
+      }
+      return Promise.all([next(), next(), next(), next()]).then(function () { return vsImportWrite(u, got); }).then(function (k) {
+        return { n: k, miss: miss };
+      });
+    });
+  }
+  function vsImportWrite(u, got) {
+    if (!got.length) return Promise.resolve(0);
+    return vsIndex().then(function (idx) {
+      if (vs.uid !== u) throw new Error('NOT_IN');
+      var add = {};
+      got.forEach(function (g) {
+        var s = JSON.stringify(g.s);
+        if (s.length < 190000 && /^[A-Z0-9_-]{4,60}$/.test(String(g.s.id))) add[g.s.id] = { k: g.k, s: g.s, text: s };   // (the account reads the ids in capitals)
+      });
+      var list = idx.filter(function (x) { return !add[x.id]; });
+      Object.keys(add).forEach(function (id) { list.push(vsSummary(add[id].k, add[id].s)); });
+      var keep = [], drop = [];
+      ['interview', 'writing', 'phrase'].forEach(function (k) {
+        var mine = list.filter(function (x) { return x.k === k; });
+        mine = mine.map(function (x, j) { return { x: x, j: j }; }).sort(function (a, b) { return vsTimeOf(a.x) - vsTimeOf(b.x) || a.j - b.j; }).map(function (o) { return o.x; });
+        var cut = Math.max(0, mine.length - VS_KEEP);
+        drop = drop.concat(mine.slice(0, cut));
+        keep = keep.concat(mine.slice(cut));
+      });
+      keep = keep.concat(list.filter(function (x) { return ['interview', 'writing', 'phrase'].indexOf(x.k) < 0; }));
+      var ids = Object.keys(add).filter(function (id) { return keep.some(function (x) { return x.id === id; }); });
+      var gone = drop.filter(function (x) { return !add[x.id]; }).map(function (x) { return x.id; });
+      return acctLoad().then(function (fb) {
+        var F = fb.F, chunks = [];
+        for (var c = 0; c < ids.length; c += 8) chunks.push(ids.slice(c, c + 8));
+        var run = Promise.resolve();
+        chunks.forEach(function (part) {
+          run = run.then(function () {
+            var b = F.writeBatch(fb.db);
+            part.forEach(function (id) { b.set(F.doc(fb.db, 'users', u, 'aires', id), { v: 1, k: add[id].k, s: add[id].text }); });
+            return b.commit();
+          });
+        });
+        return run.then(function () {
+          var b = F.writeBatch(fb.db);
+          gone.forEach(function (id) { b.delete(F.doc(fb.db, 'users', u, 'aires', id)); delete vs.docs[id]; });
+          b.set(F.doc(fb.db, 'users', u, 'app', 'aiidx'), { v: 1, list: keep });
+          return b.commit();
+        }).then(function () {
+          if (vs.uid === u) {
+            vs.idx = keep;
+            ids.forEach(function (id) { vs.docs[id] = { k: add[id].k, s: add[id].s }; });
+          }
+          return ids.length;
+        });
+      });
     });
   }
 
@@ -15981,6 +16246,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       else TTS.onvoiceschanged = loadVoices;
     }
     renderEnvNotice();
+    siteMovedRender();   // v10.10: the old copy (GitHub Pages) points to the production page
     syncSettingsForm();
     if (settings.kokoro) kokoroStart();
     checkHints();

@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>En Skill Enhancer</title>
+<!-- v10.12: the site icon (the three bars of the menu; icons/make_icons.py). The SVG is in the page, the others are files next to it -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='8.36' fill='%23262B55'/%3E%3Cg transform='translate(5 5)'%3E%3Crect x='2' y='16' width='6.5' height='10' rx='3.25' fill='%2339C2C8'/%3E%3Crect x='10.75' y='9' width='6.5' height='17' rx='3.25' fill='%2393A2FF'/%3E%3Crect x='19.5' y='2' width='6.5' height='24' rx='3.25' fill='%23B48DFF'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#262B55">
 <meta name="description" content="TOEFL iBT（2026年からの形式）の練習アプリ。Reading・Listening・Writing・Speaking の全タスクと単語帳。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,12 +31,14 @@
   --grid: #E8EBF6;
   --accent: #2B3266; --accent-2: #8E9AF2; --accent-hover: #1E2350; --on-accent: #FFFFFF;
   --sec-reading: #1F8F95; --sec-listening: #3949A8; --sec-writing: #E08A24; --sec-speaking: #D6403A; --sec-words: #8546D6; --sec-home: #262B55;
+  /* v10.12: the section colors as small text (4.5:1 on the paper; the dark theme uses the section colors as they are) */
+  --text-reading: #1A787D; --text-writing: #9D6119; --text-speaking: #C53B35;
   --on-reading: #FFFFFF; --on-listening: #FFFFFF; --on-writing: #2B1A04; --on-speaking: #FFFFFF; --on-words: #FFFFFF; --on-home: #FFFFFF;
-  --letter-listening: #6CC3CF;
+  --letter-listening: #41757C;
   --rec: #C97A12; --rec-soft: #F8E6C8; --on-rec: #241703;
-  --ok: #24855A; --ok-soft: #DCEFE4;
-  --miss: #D6403A; --miss-soft: #FBE3E0;
-  --mint: #E2F3F3; --marker: #FFE28C; --nigate-bg: #FFC9C2; --nigate: #2B3266; --link: #D6403A; --orange: #FF9416;
+  --ok: #227D55; --ok-soft: #DCEFE4;
+  --miss: #C53B35; --miss-soft: #FBE3E0;
+  --mint: #E2F3F3; --marker: #FFE28C; --nigate-bg: #FFC9C2; --nigate: #2B3266; --link: #C53B35; --orange: #FF9416;
   --shadow: 0 12px 32px rgba(43, 50, 102, .14);
   --font-display: "Yusei Magic", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-ui: "Inter", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
@@ -52,6 +59,7 @@
     --grid: #1B2032;
     --accent: #8E9AF2; --accent-2: #C4CBFF; --accent-hover: #A9B2FF; --on-accent: #10142A;
     --sec-reading: #39C2C8; --sec-listening: #93A2FF; --sec-writing: #F2A347; --sec-speaking: #FF6F66; --sec-words: #B48DFF; --sec-home: #8E9AF2;
+    --text-reading: initial; --text-writing: initial; --text-speaking: initial;
     --on-reading: #10142A; --on-listening: #10142A; --on-writing: #10142A; --on-speaking: #10142A; --on-words: #10142A; --on-home: #10142A;
     --letter-listening: #8FDBE6;
     --rec: #F0AE4A; --rec-soft: #3A2B12; --on-rec: #231503;
@@ -68,6 +76,7 @@
   --grid: #1B2032;
   --accent: #8E9AF2; --accent-2: #C4CBFF; --accent-hover: #A9B2FF; --on-accent: #10142A;
   --sec-reading: #39C2C8; --sec-listening: #93A2FF; --sec-writing: #F2A347; --sec-speaking: #FF6F66; --sec-words: #B48DFF; --sec-home: #8E9AF2;
+  --text-reading: initial; --text-writing: initial; --text-speaking: initial;
   --on-reading: #10142A; --on-listening: #10142A; --on-writing: #10142A; --on-speaking: #10142A; --on-words: #10142A; --on-home: #10142A;
   --letter-listening: #8FDBE6;
   --rec: #F0AE4A; --rec-soft: #3A2B12; --on-rec: #231503;
@@ -76,12 +85,12 @@
   --shadow: 0 14px 36px rgba(0, 0, 0, .45);
   color-scheme: dark;
 }
-body[data-section="reading"], [data-sec="reading"] { --sec: var(--sec-reading); --on-sec: var(--on-reading); }
-body[data-section="listening"], [data-sec="listening"] { --sec: var(--sec-listening); --on-sec: var(--on-listening); }
-body[data-section="writing"], [data-sec="writing"] { --sec: var(--sec-writing); --on-sec: var(--on-writing); }
-body[data-section="speaking"], [data-sec="speaking"] { --sec: var(--sec-speaking); --on-sec: var(--on-speaking); }
-body[data-section="words"], [data-sec="words"] { --sec: var(--sec-words); --on-sec: var(--on-words); }
-body[data-section="home"], [data-sec="home"] { --sec: var(--sec-home); --on-sec: var(--on-home); }
+body[data-section="reading"], [data-sec="reading"] { --sec: var(--sec-reading); --on-sec: var(--on-reading); --sec-text: var(--text-reading, var(--sec-reading)); }
+body[data-section="listening"], [data-sec="listening"] { --sec: var(--sec-listening); --on-sec: var(--on-listening); --sec-text: var(--text-listening, var(--sec-listening)); }
+body[data-section="writing"], [data-sec="writing"] { --sec: var(--sec-writing); --on-sec: var(--on-writing); --sec-text: var(--text-writing, var(--sec-writing)); }
+body[data-section="speaking"], [data-sec="speaking"] { --sec: var(--sec-speaking); --on-sec: var(--on-speaking); --sec-text: var(--text-speaking, var(--sec-speaking)); }
+body[data-section="words"], [data-sec="words"] { --sec: var(--sec-words); --on-sec: var(--on-words); --sec-text: var(--text-words, var(--sec-words)); }
+body[data-section="home"], [data-sec="home"] { --sec: var(--sec-home); --on-sec: var(--on-home); --sec-text: var(--text-home, var(--sec-home)); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -133,26 +142,9 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 svg.i.ms { width: 22px; height: 22px; fill: currentColor; stroke: none; }
 .icon-btn svg.i.ms { width: 24px; height: 24px; }
 
-/* the ring that lights up on hover (the user's "glowing outline button"): a conic gradient turns once around the
-   2px ring and then stays still, so the GPU is not kept busy while the pointer rests on a button */
-@property --glow-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.btn.primary, .icon-btn { position: relative; isolation: isolate; }
-.btn.primary::before, .icon-btn::before {
-  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
-  background: conic-gradient(from var(--glow-turn), var(--glow-a, var(--surface)), var(--glow-b, var(--accent-2)), var(--glow-a, var(--surface)), var(--glow-b, var(--accent-2)), var(--glow-a, var(--surface)));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
-  opacity: 0; transition: opacity .3s;
-}
-@media (any-hover: hover) {
-  .btn.primary:hover:not(:disabled)::before, .icon-btn:hover::before { opacity: 1; }
-}
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn.primary:hover:not(:disabled)::before, .icon-btn:hover::before { animation: glow-turn 2.4s linear 1; }
-}
-.btn.primary:focus-visible::before, .icon-btn:focus-visible::before { opacity: 1; }
-@keyframes glow-turn { to { --glow-turn: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .btn.primary::before, .icon-btn::before { transition: none; } }
+/* v10.12: the ring that turned around the main button on hover is gone (no glowing decoration); the hover only changes
+   the color (.btn.primary:hover) */
+.btn.primary:focus-visible, .icon-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
 
 .notice {
   border-radius: 12px; padding: 12px 14px; border: 1px solid var(--line);
@@ -367,7 +359,7 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
 .mode-group { display: grid; gap: 6px; flex: none; align-content: start; }
 .mode-group.mode-home { align-content: end; }   /* v7.0: no caption above Home, so it lines up with the other buttons in the phone row */
 .modes-cap { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: .8rem; color: var(--muted); padding-left: 4px; }
-.modes-cap i { width: 8px; height: 8px; border-radius: 2px; background: var(--sec); box-shadow: 0 0 10px color-mix(in srgb, var(--sec) 70%, transparent); flex: none; }
+.modes-cap i { width: 8px; height: 8px; border-radius: 2px; background: var(--sec); flex: none; }
 .mode-row { display: flex; gap: 6px; }
 .mode-btn {
   appearance: none; position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; text-align: left;
@@ -409,7 +401,7 @@ footer { color: var(--muted); font-size: .76rem; text-align: center; }
   .mode-btn[aria-current="page"] { background: linear-gradient(90deg, color-mix(in srgb, var(--sec) 20%, transparent), transparent 88%); }
   .mode-btn[aria-current="page"]::before {
     content: ""; position: absolute; left: -18px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
-    background: var(--sec); box-shadow: 0 0 12px var(--sec);
+    background: var(--sec);
   }
   .wrap { margin: 0 auto; width: 100%; max-width: 860px; padding-left: 40px; padding-right: 40px; }
 }
@@ -716,7 +708,7 @@ details.help ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px;
 .bs-num.full { color: var(--ink); background: color-mix(in srgb, var(--sec) 22%, var(--surface)); }
 .bs-num.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
 .bs-num.miss { color: var(--miss); border-color: var(--miss); background: var(--miss-soft); }
-.bs-num.now { border: 2px solid var(--sec); color: var(--ink); box-shadow: 0 0 10px color-mix(in srgb, var(--sec) 40%, transparent); }
+.bs-num.now { border: 2px solid var(--sec); color: var(--ink); }
 .bs-tile:not(.used), .bs-slot.filled { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .bs-tile.dragging, .bs-slot.dragging { opacity: .3; }
 .bs-slot.drop-here, .bs-bank.drop-here { outline: 2px dashed var(--sec); outline-offset: 3px; }
@@ -815,8 +807,8 @@ body {
 .brand-line .brand-mark { width: 18px; height: 18px; }
 .brand h1 { display: block; font-family: var(--font-display); font-stretch: 75%; font-weight: 800; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.7rem); line-height: 1.02; letter-spacing: 0; margin: 2px 0 0; }
 .brand .sub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; }
-.sec-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-stretch: 88%; font-weight: 700; font-size: .8rem; color: var(--sec); }
-.sec-tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--sec); box-shadow: 0 0 10px color-mix(in srgb, var(--sec) 70%, transparent); }
+.sec-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-stretch: 88%; font-weight: 700; font-size: .8rem; color: var(--sec-text, var(--sec)); }
+.sec-tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--sec); }
 @media (min-width: 1040px) { .brand-line { display: none; } }
 .top-actions { align-items: flex-end; gap: 10px; }
 .meter { display: grid; justify-items: end; gap: 3px; margin-right: 8px; }
@@ -826,7 +818,7 @@ body {
 .meter .bars { display: flex; gap: 3px; align-items: flex-end; height: 22px; }
 .meter .bars i { width: 7px; border-radius: 2px; background: var(--line); }
 .meter .bars i.half { background: color-mix(in srgb, var(--sec) 45%, var(--line)); }
-.meter .bars i.on { background: var(--sec); box-shadow: 0 0 8px color-mix(in srgb, var(--sec) 55%, transparent); }
+.meter .bars i.on { background: var(--sec); }
 @media (max-width: 560px) { .meter .lbl { display: none; } .meter .n { font-size: 1.4rem; } }
 .icon-btn { border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
 .chip { border-width: 1px; background: var(--surface); }
@@ -842,10 +834,10 @@ body {
 .booth > .booth-head::after { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 20px; }
 .stage { background: var(--surface-2); border-radius: 14px; }
 .lamp i { width: 10px; height: 10px; }
-.lamp[data-state="listen"] i { background: var(--sec); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec) 20%, transparent), 0 0 12px var(--sec); }
-.lamp[data-state="ok"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent), 0 0 12px var(--ok); }
-.lamp[data-state="miss"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--miss) 20%, transparent), 0 0 12px var(--miss); }
-.lamp[data-state="speak"] i { box-shadow: 0 0 12px var(--rec); }
+.lamp[data-state="listen"] i { background: var(--sec); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec) 20%, transparent); }
+.lamp[data-state="ok"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
+.lamp[data-state="miss"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--miss) 20%, transparent); }
+.lamp[data-state="speak"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rec) 20%, transparent); }
 .pill { border-radius: 7px; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--font-display); font-stretch: 90%; font-weight: 600; font-size: .76rem; padding: 1px 8px; }
 
 /* buttons: the main one keeps the glowing ring; the others are quieter panels */
@@ -1099,7 +1091,7 @@ button.modes-cap:focus-visible { outline: 2px solid var(--sec); outline-offset: 
 .fc-mark-tip svg.i.ms { width: 16px; height: 16px; vertical-align: -3px; }
 .wb-done-list .row-w.gone .e { text-decoration: line-through; opacity: .55; }
 .wb-gone { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-.wb-undo { appearance: none; font: inherit; font-weight: 700; color: var(--sec); background: transparent; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+.wb-undo { appearance: none; font: inherit; font-weight: 700; color: var(--sec-text, var(--sec)); background: transparent; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
 .fc-left, .fc-nonstop-line { margin: 0; }
 /* ---------- v8.1 Flashcards: a deck of index cards ---------- */
 .fc-stage { gap: 12px; }
@@ -1199,13 +1191,14 @@ body[data-view="home"] .brand .sub { display: none; }
 .meter .n { font-family: var(--font-display); font-weight: 400; font-stretch: normal; }
 
 /* ---------- the menu: icons and names, the section's dot and colour, the chosen one filled with it ---------- */
-.modes-cap { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; font-size: .84rem; color: var(--sec); }
+.modes-cap { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; font-size: .84rem; color: var(--sec-text, var(--sec)); }
 .modes-cap i { width: 8px; height: 8px; border-radius: 50%; box-shadow: none; }
-button.modes-cap:hover, button.modes-cap[aria-current="page"] { color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
+button.modes-cap:hover, button.modes-cap[aria-current="page"] { color: var(--sec-text, var(--sec)); text-decoration: underline; text-underline-offset: 3px; }
 button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sec) 28%, transparent); }
 .mode-btn { border-color: var(--line); background: var(--surface); }
 .mode-btn b { font-family: var(--font-ui); font-stretch: normal; font-weight: 700; font-size: .9rem; letter-spacing: -.005em; color: var(--ink); }
-.mode-btn .tile { background: color-mix(in srgb, var(--sec) 14%, transparent); color: var(--sec); }
+/* v10.12: the icons without the tinted squares (the user: 案A, 12/16 night) */
+.mode-btn .tile { background: transparent; color: var(--sec); }
 .mode-btn[aria-current="page"] { border-color: var(--sec); background: var(--sec); }
 .mode-btn[aria-current="page"] b { color: var(--on-sec); }
 .mode-btn[aria-current="page"] .tile { background: transparent; color: var(--on-sec); }
@@ -1248,7 +1241,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 /* ---------- panels, buttons, tabs, pills ---------- */
 .booth { border: 2px solid var(--pen); border-radius: 18px; background: var(--surface); box-shadow: none; }
 .booth::before, .booth::after, .booth > .booth-head::before, .booth > .booth-head::after { display: none; }
-.lamp .tag { font-family: var(--font-ui); font-stretch: normal; font-weight: 800; }
+.lamp .tag { font-family: var(--font-ja); font-stretch: normal; font-weight: 800; font-size: .88rem; letter-spacing: .04em; }
 .stage { background: var(--surface-2); border-radius: 12px; }
 .iv-card { border: 2px solid var(--pen); border-radius: 18px; }
 .pill { font-family: var(--font-ui); font-stretch: normal; font-weight: 700; border: 1.5px dashed var(--line); background: var(--surface); color: var(--ink); }
@@ -1310,18 +1303,18 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   :root:not([data-theme="light"]) .hm-cheer[data-mood="cool"] { --splat: rgba(90, 140, 255, .55); --cheer: #DCE7FF; }
 }
 .hm-counts { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; margin-top: 4px; }
-.hm-total { display: flex; align-items: baseline; justify-content: center; gap: 4px; min-width: 112px; padding: 12px 18px 8px; border: 2px solid var(--pen); border-radius: 16px; background: var(--surface); }
+.hm-total { display: flex; align-items: baseline; justify-content: center; gap: 4px; min-width: 112px; padding: 12px 18px 8px; border-radius: 14px; background: var(--surface); }
 .hm-total b { font-family: var(--font-display); font-weight: 400; font-size: 2.9rem; line-height: 1; color: var(--sec-speaking); }
 .hm-total span { font-weight: 900; font-size: 1.2rem; }
-.hm-count { position: relative; display: grid; align-content: center; gap: 6px; min-width: 84px; padding: 16px 12px 8px 14px; border: 2px solid var(--sec); border-radius: 14px; background: var(--surface); }
-.hm-letter { position: absolute; left: 10px; top: -13px; padding: 0 5px; background: var(--bg); color: var(--sec); font-family: var(--font-display); font-size: 1.2rem; line-height: 1.1; }
+.hm-count { position: relative; display: grid; align-content: center; gap: 4px; min-width: 84px; padding: 10px 12px 8px 14px; border-radius: 14px; background: var(--surface); }
+.hm-letter { color: var(--sec-text, var(--sec)); font-family: var(--font-display); font-size: 1.2rem; line-height: 1.1; }
 .hm-count[data-sec="listening"] .hm-letter { color: var(--letter-listening); }
 .hm-n { font-family: var(--font-display); font-size: .98rem; line-height: 1.2; color: var(--ink); }
 .hm-n small { font-family: var(--font-ja); font-weight: 900; font-size: .78rem; }
 .hm-name { font-family: var(--font-ui); font-weight: 700; font-size: .7rem; color: var(--muted); }
-.hm-secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px 24px; padding-top: 14px; }
-.hm-sec { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; padding: 32px 18px 18px; border: 2px solid var(--pen); border-radius: 18px; background: var(--surface); }
-.hm-sec-title { position: absolute; left: 10px; top: -24px; margin: 0; padding: 0 22px 0 2px; background: var(--bg); line-height: 1; }
+.hm-secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; padding-top: 6px; }
+.hm-sec { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; padding: 14px 18px 18px; border-radius: 18px; background: var(--surface); }
+.hm-sec-title { margin: 0; padding: 0; line-height: 1; }
 .hm-title-btn { appearance: none; border: 0; background: none; padding: 4px 2px 6px; cursor: pointer; color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; letter-spacing: .01em; border-radius: 8px; }
 .hm-title-btn .fl { color: var(--sec); font-size: 1.1em; }
 .hm-sec[data-sec="listening"] .hm-title-btn .fl { color: var(--letter-listening); }
@@ -1354,7 +1347,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 .hm-wtoday .big { font-family: var(--font-display); font-size: 2.9rem; line-height: 1; margin: 0 4px; }
 .hm-wnote { margin: 0; padding: 12px; border-radius: 6px; background: var(--mint); color: var(--muted); font-size: .86rem; }
 .hm-pill { appearance: none; justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 2px 14px 2px 10px; border: 2px solid var(--sec); border-radius: 999px;
-  background: color-mix(in srgb, var(--sec) 10%, var(--surface)); color: var(--sec); font-weight: 900; font-size: .88rem; cursor: pointer; }
+  background: color-mix(in srgb, var(--sec) 10%, var(--surface)); color: var(--sec-text, var(--sec)); font-weight: 900; font-size: .88rem; cursor: pointer; }
 .hm-pill svg.i.ms { width: 17px; height: 17px; }
 .hm-pill:hover { background: color-mix(in srgb, var(--sec) 18%, var(--surface)); }
 .hm-wlist { display: grid; gap: 2px; padding: 8px 13px 10px; border-radius: 4px; background: var(--mint); }
@@ -1362,7 +1355,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 .hm-wrow .en { font-family: var(--font-ui); font-weight: 700; font-size: .9rem; overflow-wrap: anywhere; }
 .hm-wrow .ja { color: var(--muted); font-size: .86rem; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
 .hm-wlink { appearance: none; justify-self: end; border: 0; background: none; padding: 4px 0 0; color: var(--link); font-weight: 900; font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; letter-spacing: .02em; }
-.hm-chart { position: relative; display: grid; gap: 12px; padding: 20px 26px 16px; border: 2px solid var(--pen); border-radius: 24px; background: var(--surface); }
+.hm-chart { position: relative; display: grid; gap: 12px; padding: 20px 26px 16px; border-radius: 24px; background: var(--surface); }
 .hm-tabs { display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .hm-tab { appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 20px; border: 2px solid var(--pen); border-radius: 999px; background: var(--surface);
   color: var(--ink); font-family: var(--font-ui); font-weight: 700; font-size: .94rem; cursor: pointer; }
@@ -1612,6 +1605,51 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 .site-moved .sm-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .site-moved .sm-go { text-decoration: none; flex: 0 1 auto; min-height: 46px; font-size: 1rem; padding: 9px 20px; }
 
+/* v10.12: the explanation before starting (準備の説明・やり方) is not a box inside the card any more */
+.stage:has(> .iv-gate), .stage:has(> .howto) { background: transparent; padding: 4px 0; min-height: 0; }
+
+/* ---------- v10.12 案2 (the user, 12/17): cards lifted by a soft shadow instead of frames (Quizlet-like), one layer in a
+   card; the paper (方眼紙), the marker under the title and the fonts stay ---------- */
+:root { --card: var(--surface); --card-shadow: 0 1px 2px rgba(30, 35, 80, .06), 0 6px 20px rgba(30, 35, 80, .10); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --card: #232A42; --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35); }
+}
+:root[data-theme="dark"] { --card: #232A42; --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35); }
+.booth, .iv-card, .wb-add, .hub-card, .hub-hero, .chart-card, .log-day, .rack-bar, .notice,
+.hm-sec, .hm-count, .hm-total, .hm-chart { border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--card-shadow); }
+.hub-card:hover { border: 0; box-shadow: 0 2px 4px rgba(30, 35, 80, .08), 0 10px 28px rgba(30, 35, 80, .16); }
+.rack-bar.open { box-shadow: 0 0 0 2px var(--sec-words), var(--card-shadow); }
+/* nothing boxed inside a card */
+.stage { background: transparent; border-radius: 0; padding-inline: 0; }
+/* the second buttons: only a line */
+.btn:not(.primary) { background: transparent; }
+/* the tabs: words, the chosen one underlined */
+.tabs { background: transparent; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; overflow: visible; box-shadow: none; }
+.tab { border-right: 0; background: transparent; }
+.tab[aria-selected="true"] { background: transparent; box-shadow: inset 0 -4px 0 var(--accent-2); }
+/* the menu: no boxes; the page you are on is a soft band */
+.mode-btn { border-color: transparent; background: transparent; box-shadow: none; }
+.mode-btn[aria-current="page"] { border-color: transparent; background: color-mix(in srgb, var(--sec) 16%, transparent); }
+.mode-btn[aria-current="page"] b, .mode-btn[aria-current="page"] small { color: var(--ink); }
+.mode-btn[aria-current="page"] .tile { background: transparent; color: var(--sec); }
+@media (max-width: 1040px) { .mode-btn[aria-current="page"] { background: color-mix(in srgb, var(--sec) 16%, transparent); } }
+/* Flashcards: the card alone, big */
+/* the booth is a card like on every page; only while a card is on the screen, the card alone (no card in a card).
+   v10.12 (12/17): it was transparent always, so the start and the result floated on the paper (the user: 「Flashcardだけなんか変」) */
+#fcView .booth:has(.fc-deck) { background: transparent; box-shadow: none; padding-inline: 0; }
+.fc-card { min-height: 360px; border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--card-shadow); font-size: 1.15rem; }
+.fc-card::before { display: none; }
+/* the choices: tiles, two by two (one column on a phone) */
+.qz-opts { grid-template-columns: 1fr 1fr; gap: 14px; }
+.qz-opt { border-radius: 12px; padding: 18px; min-height: 64px; background: transparent; }
+@media (max-width: 560px) { .qz-opts { grid-template-columns: 1fr; gap: 10px; } .qz-opt { min-height: 0; padding: 14px; } }
+/* the tabs keep one line under the chosen one (the inset line above; no second line, no marker) */
+.tab[aria-selected="true"]::after { display: none; }
+#wbTabs .tab[aria-selected="true"] .lb { background: none; }
+/* a card inside a practice card (the example of Email Phrases, a result inside the booth): an outline like the choices,
+   not a second lifted card */
+.booth .iv-card, .booth .notice { box-shadow: none; background: transparent; border: 2px solid var(--line); }
+
 </style>
 </head>
 <body>
@@ -1639,7 +1677,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <span><b><span class="long">Read in Daily Life</span><span class="short">Daily</span></b><small>メールやお知らせを読む</small></span>
       </button>
       <button class="mode-btn" type="button" data-view="passage">
-        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-99.85-45-52.84-16-108.15-16-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-54.27 0-106.14 16Q554-207 508-178q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM276-489Zm284-119q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-640q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-610 700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-5.81 4.02-11.94 4.03-6.12 8.98-8.06 30-11 61.34-16.5 31.33-5.5 65.91-5.5 21.61 0 42.68 2.5T784-420q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-390 700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-530q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-500 700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z"/></svg></span>
+        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-564v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-600q-38 0-73 9.5T560-564Zm0 220v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-380q-38 0-73 9t-67 27Zm0-110v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-490q-38 0-73 9.5T560-454ZM260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 118q-48-38-104-59t-116-21q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-60 0-116 21t-104 59ZM280-473 148-545l132-72 132 72v96h-27v-81.3L280-473Zm0 72L196-446.6v-45l84 45.6 84-45.6v45L280-401Z"/></svg></span>
         <span><b><span class="long">Academic Passage</span><span class="short">Passage</span></b><small>論説文を読んで答える</small></span>
       </button>
     </div>
@@ -1681,7 +1719,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <span><b><span class="long">Academic Discussion</span><span class="short">Discuss</span></b><small>10分で意見を書く・AI採点</small></span>
       </button>
       <button class="mode-btn" type="button" data-view="phrase">
-        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M370-102q-11 0-20.5-8t-9.5-22v-149h-10q-106 0-178-76.5T80-540q0-109 75.5-184.5T340-800h53l-56-57q-8-9-8.5-21t8.5-21q9-9 21-9t21 9l108 108q5 5 7 10t2 11q0 6-2 11t-7 10L379-641q-9 9-21 9t-21-9q-9-9-8.5-21t8.5-21l56-57h-53q-83 0-141.5 58.5T140-540q0 82 54.5 141T330-340h70v135l136-135h85q83 0 141-58.5T820-541q0-83-58.5-141T620-740q-13 0-21.5-8.5T590-770q0-13 8.5-21.5T620-800q108 0 184 75.5T880-541q0 109-75.5 185T621-280h-60L391-111q-5 5-10.5 7t-10.5 2Z"/></svg></span>
+        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-400V-480h280v80H160Zm0-160V-640H600v80H160ZM160-720V-800H600V-720H160Zm360 560V-282.8l221.2-220q8.8-8.8 20-12.8T783.2-520q12 0 22.8 4.4q10.8 4.4 20 13.6l37.2 37.2q8 8.8 12.4 20T880-422.8t-4 22.4T863.2-380L643.2-160H520Zm300-263.2L783.2-460l36.8 36.8Zm-240 203.2h38l121.2-122l-18-18.8l-19.2-18L580-258V-220Zm141.2-141.2l-19.2-18l37.2 36.8l-18-18.8Z"/></svg></span>
         <span><b><span class="long">Email Phrases</span><span class="short">Phrases</span></b><small>メールの一文・AIがレベルアップ</small></span>
       </button>
     </div>
@@ -1707,11 +1745,11 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         <span><b><span class="long">Wordbook</span><span class="short">Words</span></b><small>わからなかった単語を覚える</small></span>
       </button>
       <button class="mode-btn" type="button" data-view="phrasebook">
-        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="m275-287 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T458-480L329-255q-4 8-11.5 11.5T302-240q-18 0-27-15.5t0-31.5Zm360 0 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T818-480L689-255q-4 8-11.5 11.5T662-240q-18 0-27-15.5t0-31.5ZM376.5-503.5Q400-527 400-560t-23.5-56.5Q353-640 320-640t-56.5 23.5Q240-593 240-560t23.5 56.5Q287-480 320-480t56.5-23.5Zm360 0Q760-527 760-560t-23.5-56.5Q713-640 680-640t-56.5 23.5Q600-593 600-560t23.5 56.5Q647-480 680-480t56.5-23.5ZM680-560Zm-360 0Z"/></svg></span>
+        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M40-199.2v-200H120v120H840v-120h80v200H40ZM382-360V-394H379.2q-12.8 20-35.2 31.6T294-350.8q-49.2 0-76.8-25.6t-28-69.6q0-42 32.4-68.4t83.6-26.4q23.2 0 42.4 3.6q19.6 3.6 33.6 11.6V-540q0-27.2-18.4-43.2T312-599.2q-21.2 0-39.6 9.2T241.2-564L198-596q19.2-27.2 48-41.2Q275.2-651.2 313.2-651.2q62 0 95.2 29.6t32.8 85.6V-360H382ZM316-494q-32 0-48.8 12.4T250-446q0 20 15.2 32.4T304-400.8q32 0 54.4-22.4t22.4-54.4q-14-8-32-12q-18-4-32.8-4ZM501.2-360V-761.2h62V-648L560-608h3.2q2.8-5.2 24-25.6t66-20.4q64 0 101.2 46t37.2 106t-36.4 105.6q-36.4 45.6-101.6 45.6q-40.8 0-62.4-18t-27.6-28H560V-360H501.2ZM644-598q-40 0-62 29.6Q560-539.2 560-502.8q0 37.2 22 66T644-408t62.4-28.8t22.4-66T706.4-569.2T644-598Z"/></svg></span>
         <span><b><span class="long">Phrasebook</span><span class="short">Phrases</span></b><small>熟語・決まった言い方を覚える</small></span>
       </button>
       <button class="mode-btn" type="button" data-view="flashcards">
-        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M431-500H250q-12.75 0-21.37-8.63Q220-517.25 220-530v-181q0-12.75 8.63-21.38Q237.25-741 250-741h181q12.75 0 21.38 8.62Q461-723.75 461-711v181q0 12.75-8.62 21.37Q443.75-500 431-500Zm0 281H250q-12.75 0-21.37-8.63Q220-236.25 220-249v-181q0-12.75 8.63-21.38Q237.25-460 250-460h181q12.75 0 21.38 8.62Q461-442.75 461-430v181q0 12.75-8.62 21.37Q443.75-219 431-219Zm280-281H530q-12.75 0-21.37-8.63Q500-517.25 500-530v-181q0-12.75 8.63-21.38Q517.25-741 530-741h181q12.75 0 21.38 8.62Q741-723.75 741-711v181q0 12.75-8.62 21.37Q723.75-500 711-500Zm0 281H530q-12.75 0-21.37-8.63Q500-236.25 500-249v-181q0-12.75 8.63-21.38Q517.25-460 530-460h181q12.75 0 21.38 8.62Q741-442.75 741-430v181q0 12.75-8.62 21.37Q723.75-219 711-219ZM280-560h121v-121H280v121Zm280 0h121v-121H560v121ZM280-279h121v-121H280v121Zm280 0h121v-121H560v121ZM401-560Zm159 0Zm0 160Zm-159 0ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Z"/></svg></span>
+        <span class="tile"><svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M130-189.2L81.2-546Q76-578 96.4-604T149.2-634.8L210-200l283.2-40H760q-8 20.8-24.4 35.6q-16.4 14.4-40.4 17.6L218-120.8Q185.2-116 160-136T130-189.2ZM320-316q-32.8 0-56.4-23.6Q240-362.8 240-396V-760Q240-793.2 263.6-816.4T320-840H800q33.2 0 56.4 23.6T880-760v364q0 32.8-23.6 56.4T800-316H320Zm0-80H800V-760H320v364Zm0 0V-760v364ZM210-200ZM400-600h320V-680H400V-600Zm0 120h200V-560H400v80Z"/></svg></span>
         <span><b><span class="long">Flashcards</span><span class="short">Cards</span></b><small>カードをめくって思い出す</small></span>
       </button>
     </div>
@@ -1764,7 +1802,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <section class="booth" aria-label="練習ブース">
     <div class="booth-head">
       <div class="lamp" id="lamp" data-state="idle">
-        <i></i><span class="tag" id="lampTag">READY</span>
+        <i></i><span class="tag" id="lampTag" data-tag="READY">準備</span>
       </div>
       <div class="meta"><span class="pill level" id="levelPill">5語</span><span class="pill" id="accentPill" hidden></span><span class="pill" id="modePill">本番モード</span></div>
     </div>
@@ -1804,7 +1842,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <div class="view" id="interviewView" hidden>
     <section class="booth" aria-label="インタビュー">
       <div class="booth-head">
-        <div class="lamp" id="ivLamp" data-state="idle"><i></i><span class="tag" id="ivTag">INTERVIEW</span></div>
+        <div class="lamp" id="ivLamp" data-state="idle"><i></i><span class="tag" id="ivTag" data-tag="INTERVIEW">準備</span></div>
         <div class="meta" id="ivMeta"></div>
       </div>
       <p class="status-big" id="ivStatus" aria-live="polite"></p>
@@ -1822,7 +1860,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="tabs" id="qzTabs" role="tablist" aria-label="アカデミックの形式" hidden></div>
     <section class="booth" aria-label="選択式の問題">
       <div class="booth-head">
-        <div class="lamp" id="qzLamp" data-state="idle"><i></i><span class="tag" id="qzTag">ANNOUNCEMENT</span></div>
+        <div class="lamp" id="qzLamp" data-state="idle"><i></i><span class="tag" id="qzTag" data-tag="ANNOUNCEMENT">準備</span></div>
         <div class="meta" id="qzMeta"></div>
       </div>
       <p class="status-big" id="qzStatus" aria-live="polite"></p>
@@ -1835,7 +1873,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <div class="view" id="rsView" hidden>
     <section class="booth" aria-label="Listen and Choose a Response">
       <div class="booth-head">
-        <div class="lamp" id="rsLamp" data-state="idle"><i></i><span class="tag" id="rsTag">CHOOSE A RESPONSE</span></div>
+        <div class="lamp" id="rsLamp" data-state="idle"><i></i><span class="tag" id="rsTag" data-tag="CHOOSE A RESPONSE">準備</span></div>
         <div class="meta" id="rsMeta"></div>
       </div>
       <p class="status-big" id="rsStatus" aria-live="polite"></p>
@@ -1848,7 +1886,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <div class="view" id="bsView" hidden>
     <section class="booth" aria-label="Build a Sentence">
       <div class="booth-head">
-        <div class="lamp" id="bsLamp" data-state="idle"><i></i><span class="tag" id="bsTag">BUILD A SENTENCE</span></div>
+        <div class="lamp" id="bsLamp" data-state="idle"><i></i><span class="tag" id="bsTag" data-tag="BUILD A SENTENCE">準備</span></div>
         <div class="meta" id="bsMeta"></div>
       </div>
       <p class="status-big" id="bsStatus" aria-live="polite"></p>
@@ -1861,7 +1899,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <div class="view" id="wrView" hidden>
     <section class="booth" aria-label="Writing">
       <div class="booth-head">
-        <div class="lamp" id="wrLamp" data-state="idle"><i></i><span class="tag" id="wrTag">WRITE AN EMAIL</span></div>
+        <div class="lamp" id="wrLamp" data-state="idle"><i></i><span class="tag" id="wrTag" data-tag="WRITE AN EMAIL">準備</span></div>
         <div class="meta" id="wrMeta"></div>
       </div>
       <p class="status-big" id="wrStatus" aria-live="polite"></p>
@@ -1878,7 +1916,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   <div class="view" id="epView" hidden>
     <section class="booth" aria-label="Email Phrases">
       <div class="booth-head">
-        <div class="lamp" id="epLamp" data-state="idle"><i></i><span class="tag" id="epTag">EMAIL PHRASES</span></div>
+        <div class="lamp" id="epLamp" data-state="idle"><i></i><span class="tag" id="epTag" data-tag="EMAIL PHRASES">準備</span></div>
         <div class="meta" id="epMeta"></div>
       </div>
       <p class="status-big" id="epStatus" aria-live="polite"></p>
@@ -1895,7 +1933,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="tabs" id="cwTabs" role="tablist" aria-label="Complete the Words の難易度"></div>
     <section class="booth" aria-label="Complete the Words">
       <div class="booth-head">
-        <div class="lamp" id="cwLamp" data-state="idle"><i></i><span class="tag" id="cwTag">COMPLETE THE WORDS</span></div>
+        <div class="lamp" id="cwLamp" data-state="idle"><i></i><span class="tag" id="cwTag" data-tag="COMPLETE THE WORDS">準備</span></div>
         <div class="meta" id="cwMeta"></div>
       </div>
       <p class="status-big" id="cwStatus" aria-live="polite"></p>
@@ -1910,7 +1948,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="wb-rack" id="wbRack" hidden></div>
     <section class="booth" aria-label="単語帳">
       <div class="booth-head">
-        <div class="lamp" id="wbLamp" data-state="idle"><i></i><span class="tag" id="wbTag">WORDBOOK</span></div>
+        <div class="lamp" id="wbLamp" data-state="idle"><i></i><span class="tag" id="wbTag" data-tag="WORDBOOK">準備</span></div>
         <div class="booth-side">
           <div class="meta" id="wbMeta"></div>
           <button class="icon-btn mute" id="wbMute" type="button" aria-pressed="false" aria-label="音を消す" title="音を消す（M）"></button>
@@ -1940,7 +1978,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="wb-rack" id="fcRack" hidden></div>
     <section class="booth" aria-label="フラッシュカード">
       <div class="booth-head">
-        <div class="lamp" id="fcLamp" data-state="idle"><i></i><span class="tag" id="fcTag">FLASHCARDS</span></div>
+        <div class="lamp" id="fcLamp" data-state="idle"><i></i><span class="tag" id="fcTag" data-tag="FLASHCARDS">準備</span></div>
         <div class="booth-side">
           <div class="meta" id="fcMeta"></div>
           <button class="icon-btn mute" id="fcMute" type="button" aria-pressed="false" aria-label="音を消す" title="音を消す（M）"></button>
@@ -1953,7 +1991,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     <div class="iv-result" id="fcResult" hidden></div>
   </div>
 
-  <footer>En Skill Enhancer v10.10　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#tokusho">特定商取引法に基づく表記</a>・<a href="#contact">問い合わせ</a></span></footer>
+  <footer>En Skill Enhancer v10.13　英文の読み上げと音声認識はブラウザの機能を使ってるよ<span class="foot-links"><a href="#terms">利用規約</a>・<a href="#privacy">プライバシーポリシー</a>・<a href="#tokusho">特定商取引法に基づく表記</a>・<a href="#contact">問い合わせ</a></span></footer>
 </div>
 </div>
 
@@ -2412,6 +2450,19 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
 
   // ---------- small helpers ----------
   function $(s) { return document.querySelector(s); }
+  // v10.12: the label of a practice card in short Japanese (it was a small English word: READY, RECALL… — one of the things
+  // that look made by AI). The English word stays in data-tag (the tests read it there).
+  var TAG_JA = {
+    READY: '準備', LISTEN: '聞く', SPEAK: '話す', PERFECT: 'パーフェクト', OK: 'できた', CHECK: '確かめる', ANSWER: '答え',
+    RESULT: '結果', WRITE: '書く', SCORING: '採点中', SCORED: '採点ずみ', TYPE: '打つ', LEARN: '覚える', CHOOSE: '選ぶ',
+    CORRECT: '正解', MISS: 'まちがい', NEXT: '次へ', OFFLINE: 'オフライン', ERROR: 'エラー', RECALL: '思い出す', QUESTION: '問題',
+    BUILD: '並べる', 'LISTEN & CHOOSE': '聞いて選ぶ'
+  };
+  function tagSet(el, t) {
+    if (!el) return;
+    el.dataset.tag = t;
+    el.textContent = TAG_JA[t] || '準備';   // the names of the practices (WORDBOOK, WRITE AN EMAIL…): before starting
+  }
   function mk(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -4367,7 +4418,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       }
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     renderIvResult();
     renderIvHistory();
@@ -5068,7 +5119,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       }
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     if (qz.state === 'done') qzRenderSaveLine();
   }
@@ -5468,11 +5519,16 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       if (typeof wb !== 'undefined') wb.loadedAt = 0;   // the wordbook changed: read it again next time
       if (typeof wbTapsSaved === 'function') wbTapsSaved(batch);
       if (tapOutbox.length) tapFlush();
+      tapRetry = 0;
     }).catch(function () {
       tapFlight = null;   // stays queued; sent the next time the app talks to the sheet
       if (typeof wbTapsSaved === 'function') wbTapsSaved(null);
+      // v10.12: and tried again by itself a little later (the sheet can be busy for a moment: its lock; 2 s, 4 s … 60 s)
+      tapRetry = Math.min(60000, (tapRetry || 1000) * 2);
+      if (!tapRetryTimer) tapRetryTimer = setTimeout(function () { tapRetryTimer = null; tapFlush(); }, tapRetry);
     });
   }
+  var tapRetry = 0, tapRetryTimer = null;
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.tw') : null;
     if (!el || !el.hasAttribute('data-k')) return;
@@ -5600,6 +5656,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function wbLastNew() { return wbP() ? wb.lastNewP : wb.lastNew; }
 
   // ---------- reading the sheet ----------
+  // v10.11: why the wordbook could not be read (shown under 「単語帳を読み込めなかった」)
+  function wbWhy(e) { return String((e && (e.code || e.message)) || e || '').slice(0, 80); }
   function wbLoad(force) {
     if (!wbServer()) return Promise.resolve(false);
     if (wb.load === 'loading') return wb.loadP;
@@ -5609,13 +5667,15 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       var who = acct.user.uid;
       wb.loadP = ivGet('action=words').then(function (d) {
         if (!wbAcct() || acct.user.uid !== who) return false;
+        if (!d || !Array.isArray(d.words)) throw new Error('BAD_WORDS');
+        wb.loadWhy = '';
         wbSetWords(d.words, Number(d.total) || 0, String(d.lastNew || ''), false, Date.now(), String(d.lastNewP || ''));
         wb.canAdd = wb.canStar = wb.canCards = wb.canMark = true;
         wb.load = 'ok';
         wb.loadedAt = Date.now();
         wbMarkFlush();
         return true;
-      }).catch(function () { wb.load = 'err'; return false; });
+      }).catch(function (e) { wb.load = 'err'; wb.loadWhy = wbWhy(e); return false; });
       return wb.loadP;
     }
     var url = settings.sheetUrl;
@@ -6576,7 +6636,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     wbRenderTabs();
     wbRenderMute();
     if (typeof wbaRenderRacks === 'function') wbaRenderRacks();   // v10.5: which wordbook (洋服掛け)
-    if (wbAcct() && !wb.words && wb.load !== 'loading') wbLoad(false).then(function () { if (wbIsView()) renderWordbook(); });
+    // v10.11: once only: a read that failed is not asked again by itself (it was, without end: 12/16 a laptop's Firefox
+    // froze with ~50 GB of memory). 「読み込み直す」 asks again.
+    if (wbAcct() && !wb.words && wb.load !== 'loading' && wb.load !== 'err') wbLoad(false).then(function () { if (wbIsView()) renderWordbook(); });
     var lamp = $('#wbLamp'), tag = $('#wbTag'), status = $('#wbStatus'), meta = $('#wbMeta'), stage = $('#wbStage'), ctl = $('#wbControls');
     var res = $('#wbResult');
     stage.innerHTML = ''; ctl.innerHTML = ''; meta.innerHTML = ''; res.innerHTML = ''; res.hidden = true;
@@ -6596,6 +6658,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         box.appendChild(list);
       }
       if (gate === 'loading') box.appendChild(mk('span', 'spinner'));
+      if (gate === 'loadErr' && wb.loadWhy) box.appendChild(mk('p', 'hint', 'くわしく：' + wb.loadWhy));
       stage.appendChild(box);
       if (gate === 'noSheet' || gate === 'sheetErr') ctl.appendChild(ivButton('スプレッドシートにつなぐ', 'primary', function () { openSettings(true); }));
       if (gate === 'login') ctl.appendChild(ivButton('設定を開く', 'primary', function () { openSettings(false); }, 'wbLogin'));
@@ -6729,7 +6792,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     } else if (wb.state === 'done' && wb.result) {
       var R = wb.result;
       lampState = R.right === R.items.length ? 'ok' : 'idle'; tagText = 'RESULT';
-      st = R.items.length + '個中' + R.right + '個、' + (R.spell === false ? '4択で一発正解！' : '一発で打てた！') + (R.right && R.right / R.items.length >= 0.8 ? 'Good!!' : '');
+      st = R.items.length + '個中' + R.right + '個、' + (R.spell === false ? '4択で一発正解！' : '一発で打てた！');   // v10.12: no 「Good!!」
       sticky = true;
       var sum = mk('div', 'qz-score');
       sum.appendChild(mk('span', 'big', R.right + ' / ' + R.items.length));
@@ -6870,7 +6933,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         var tp = mk('p', 'hint wb-other');
         tp.id = 'wbToPb';
         tp.appendChild(document.createTextNode('2語以上のフレーズ（stand apart など）は Phrasebook にあるよ（' + WB_TABS_P.filter(function (t) { return t[0] === tab; })[0][1] + ' ' + nPh + '個）。'));
-        tp.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="m275-287 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T458-480L329-255q-4 8-11.5 11.5T302-240q-18 0-27-15.5t0-31.5Zm360 0 67-115q-5 1-11 1.5t-11 .5q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 21-5.5 41T818-480L689-255q-4 8-11.5 11.5T662-240q-18 0-27-15.5t0-31.5ZM376.5-503.5Q400-527 400-560t-23.5-56.5Q353-640 320-640t-56.5 23.5Q240-593 240-560t23.5 56.5Q287-480 320-480t56.5-23.5Zm360 0Q760-527 760-560t-23.5-56.5Q713-640 680-640t-56.5 23.5Q600-593 600-560t23.5 56.5Q647-480 680-480t56.5-23.5ZM680-560Zm-360 0Z"/></svg>Phrasebook を開く', 'small', function () { settings.pbTab = tab; saveSettings(); setView('phrasebook'); }, 'wbGoPb'));
+        tp.appendChild(ivButton('<svg class="i ms" viewBox="0 -960 960 960" aria-hidden="true"><path d="M40-199.2v-200H120v120H840v-120h80v200H40ZM382-360V-394H379.2q-12.8 20-35.2 31.6T294-350.8q-49.2 0-76.8-25.6t-28-69.6q0-42 32.4-68.4t83.6-26.4q23.2 0 42.4 3.6q19.6 3.6 33.6 11.6V-540q0-27.2-18.4-43.2T312-599.2q-21.2 0-39.6 9.2T241.2-564L198-596q19.2-27.2 48-41.2Q275.2-651.2 313.2-651.2q62 0 95.2 29.6t32.8 85.6V-360H382ZM316-494q-32 0-48.8 12.4T250-446q0 20 15.2 32.4T304-400.8q32 0 54.4-22.4t22.4-54.4q-14-8-32-12q-18-4-32.8-4ZM501.2-360V-761.2h62V-648L560-608h3.2q2.8-5.2 24-25.6t66-20.4q64 0 101.2 46t37.2 106t-36.4 105.6q-36.4 45.6-101.6 45.6q-40.8 0-62.4-18t-27.6-28H560V-360H501.2ZM644-598q-40 0-62 29.6Q560-539.2 560-502.8q0 37.2 22 66T644-408t62.4-28.8t22.4-66T706.4-569.2T644-598Z"/></svg>Phrasebook を開く', 'small', function () { settings.pbTab = tab; saveSettings(); setView('phrasebook'); }, 'wbGoPb'));
         stage.appendChild(tp);
       }
       if (plan.items.length && !wbSpellOn()) {
@@ -6902,7 +6965,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     }
     if (wb.state === 'done') $('#wbList').hidden = true;
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     status.classList.toggle('sticky', sticky);   // v9.0: a yellow note for the result and the end of the day
     if (wb.state === 'done') wbRenderSaveLine();
@@ -7633,7 +7696,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     if (!fcIsView()) return;
     fcRenderMute();
     if (typeof wbaRenderRacks === 'function') wbaRenderRacks();   // v10.5: which wordbook (洋服掛け)
-    if (wbAcct() && !wb.words && wb.load !== 'loading') wbLoad(false).then(function () { if (fcIsView() && !fcRunning()) renderFlashcards(); });
+    if (wbAcct() && !wb.words && wb.load !== 'loading' && wb.load !== 'err') wbLoad(false).then(function () { if (fcIsView() && !fcRunning()) renderFlashcards(); });   // v10.11: once (as in renderWordbook)
     var lamp = $('#fcLamp'), tag = $('#fcTag'), status = $('#fcStatus'), meta = $('#fcMeta'), stage = $('#fcStage'), ctl = $('#fcControls'), res = $('#fcResult');
     stage.innerHTML = ''; ctl.innerHTML = ''; meta.innerHTML = ''; res.innerHTML = ''; res.hidden = true;
     stage.className = 'stage fc-stage';
@@ -7650,6 +7713,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         box.appendChild(list);
       }
       if (gate === 'loading') box.appendChild(mk('span', 'spinner'));
+      if (gate === 'loadErr' && wb.loadWhy) box.appendChild(mk('p', 'hint', 'くわしく：' + wb.loadWhy));   // v10.11
       stage.appendChild(box);
       if (gate === 'noSheet' || gate === 'sheetErr') ctl.appendChild(ivButton('スプレッドシートにつなぐ', 'primary', function () { openSettings(true); }));
       if (gate === 'login') ctl.appendChild(ivButton('設定を開く', 'primary', function () { openSettings(false); }, 'fcLogin'));
@@ -7868,7 +7932,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       ctl.appendChild(ivButton('読み込み直す', '', function () { wbLoad(true).then(function () { if (fcIsView() && !fcRunning()) renderFlashcards(); }); renderFlashcards(); }, 'fcReload'));
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     if (fc.state === 'done') fcRenderSave();
   }
@@ -8521,7 +8585,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       }
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     if (cw.state === 'done') cwRenderSaveLine();
   }
@@ -8992,7 +9056,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       });
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     if (rs.state === 'done') rsRenderSaveLine();
   }
@@ -9552,7 +9616,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       });
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     if (bs.state === 'done') bsRenderSaveLine();
   }
@@ -10275,7 +10339,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       ctl.appendChild(taskEndButton(settings.view, 'wrEnd'));
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     wrRenderResult();
     wrRenderHistory();
@@ -10863,7 +10927,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
       ctl.appendChild(ivButton('戻る', d ? 'primary' : '', function () { ep.past = null; ep.state = 'ready'; epRenderView(); }, 'epBack'));
     }
     lamp.dataset.state = lampState;
-    tag.textContent = tagText;
+    tagSet(tag, tagText);
     status.textContent = st;
     epPaintSubmit();
     epPaintNotes();
@@ -11665,7 +11729,8 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
   function chartTipHide(card) { var t = card.querySelector('.chart-tip'); if (t) t.hidden = true; }
   // v9.0: one big chart of the scores, a tab per scored practice (Email Phrases: Coming soon — its marks are 3 levels,
   // a score will come later). The last 10 scores, 0-5, a smooth line; hover, or focus and the arrow keys, show each.
-  var HOME_CHART_TABS = [['interview', 'Interview & Speak'], ['email', 'Write an Email'], ['discuss', 'Academic Discussion'], ['phrase', 'Email Phrases']];
+  // v10.12: the tab of Email Phrases (「Coming soon」, it could not be pressed) is gone
+  var HOME_CHART_TABS = [['interview', 'Interview & Speak'], ['email', 'Write an Email'], ['discuss', 'Academic Discussion']];
   function homeRenderCharts(box) {
     var d = home.data;
     var sec = mk('section', 'hm-chart');
@@ -14238,7 +14303,13 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     wba.out.forEach(function (o) { wbaApplyOp(o); });
   }
   function wbaApplyOp(o) {
+    if (!o || typeof o.d !== 'string') return;
+    // v10.11: a change of the wordbook's settings (wbaMetaPatch: ln/lnp after a round of new words, the decks) not sent
+    // yet. It was read as a word's change (o.d.split('/')[1] = undefined) and the reading failed every time on that
+    // device: 12/16 「can't access property "charAt", c is undefined」 on a laptop's Firefox
+    if (o.d === 'meta') { if (o.v && typeof o.v === 'object') wba.meta = Object.assign(wba.meta || {}, o.v); return; }
     var c = o.d.split('/')[1];
+    if (!c) return;
     if (c.charAt(0) === 'e') {
       if (o.v === null) { delete wba.ent[o.k]; delete wba.chunkOf[o.k]; } else { wba.ent[o.k] = o.v; wba.chunkOf[o.k] = c; }
     } else if (o.v === null) delete wba.prog[o.k]; else wba.prog[o.k] = o.v;
@@ -14258,7 +14329,9 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
     var ops = wba.out.slice(0, 300), u = wba.uid;
     var docs = {}, metaPatch = null;
     ops.forEach(function (o) {
+      if (!o || typeof o.d !== 'string') return;
       if (o.d === 'meta') { metaPatch = Object.assign(metaPatch || {}, o.v); return; }
+      if (!/^wb[ep]\/[^/]+$/.test(o.d)) return;   // v10.12: (a broken one: skipped, as when reading)
       (docs[o.d] = docs[o.d] || {})[o.k] = o.v;
     });
     wba.flushing = true;
@@ -15634,7 +15707,7 @@ button.modes-cap[aria-current="page"] i { box-shadow: 0 0 0 3px color-mix(in srg
         break;
     }
     D.lamp.dataset.state = lampState;
-    D.lampTag.textContent = tag;
+    tagSet(D.lampTag, tag);
     D.status.textContent = status;
     renderStage();
     renderResult();
